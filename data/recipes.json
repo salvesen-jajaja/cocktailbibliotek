@@ -2749,52 +2749,6 @@
   ],
   "teknikk": "Stirred"
  },
- "si-guey": {
-  "familie": "Spirit-forward",
-  "garnityr": "",
-  "glass": "",
-  "ingredienser": [
-   {
-    "enhet": "ml",
-    "kat": "Brennevin",
-    "mengde": 60,
-    "navn": "Tequila",
-    "valgfri": false
-   },
-   {
-    "enhet": "ml",
-    "kat": "Likør",
-    "mengde": 7.5,
-    "navn": "Dry Curaçao",
-    "valgfri": false
-   },
-   {
-    "enhet": "dash",
-    "kat": "Bitter",
-    "mengde": 4,
-    "navn": "Appelsinbitter",
-    "valgfri": false
-   },
-   {
-    "enhet": "",
-    "kat": "Brennevin",
-    "mengde": "float",
-    "merke": "flyt på toppen",
-    "navn": "Scotch",
-    "valgfri": false
-   }
-  ],
-  "kilde": "Drinkbibliotek (Apple Notater)",
-  "metode": "",
-  "navn": "Si Guey",
-  "notater": "",
-  "provd": true,
-  "servering": "On the rocks",
-  "tags": [
-   "stirred"
-  ],
-  "teknikk": "Stirred"
- },
  "sidecar": {
   "familie": "Sour",
   "garnityr": "Sukkerkant",
