@@ -311,6 +311,25 @@ html,body{overflow-x:clip;overscroll-behavior-x:none}
 .setnote{font-size:.9rem;line-height:1.5}.setnote ol{padding-left:1.2em;margin:.4em 0}.setnote li{margin:.25em 0}
 .setnote a{color:var(--brass);text-underline-offset:2px}
 .syncst{font-family:var(--f-mono);font-size:.78rem;letter-spacing:.04em}
+
+/* ---------- bla mellom drinker + forslag ---------- */
+.inspo{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;background:var(--surface);border:1px solid var(--brass-soft);border-radius:var(--r);padding:14px 16px;margin:2px 0 14px}
+.inspo .t{display:grid;gap:2px;min-width:0}
+.inspo .t span{font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--brass);font-weight:600}
+.inspo .t b{font-family:var(--f-display);font-style:italic;font-weight:500;font-size:1.35rem;line-height:1.15}
+.inspo .btn{display:inline-flex;align-items:center;gap:8px}
+.inspo svg{width:18px;height:18px}
+.deck{position:sticky;bottom:0;z-index:2;display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:6px;padding:8px max(10px,env(safe-area-inset-left,0px)) calc(8px + env(safe-area-inset-bottom,0px));background:color-mix(in srgb,var(--surface) 92%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-top:1px solid var(--brass-soft)}
+.deck button{display:flex;align-items:center;gap:6px;min-width:0;border:0;background:none;color:inherit;cursor:pointer;padding:8px 6px;border-radius:10px;font-size:.9rem}
+.deck button:hover{background:var(--surface-2)}
+.deck .nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-family:var(--f-display);font-style:italic;font-size:1.02rem}
+.deck .ar{flex:none;color:var(--brass);font-size:1.25rem;line-height:1}
+.deck .nx{justify-content:flex-end;text-align:right}
+.deck .mid{text-align:center;font-family:var(--f-mono);font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);line-height:1.35;max-width:38vw}
+.deck .mid b{display:block;color:var(--brass);font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.deck .again{justify-content:flex-end;color:var(--brass);font-weight:500}
+#sheet.swiping{transition:none!important}
+#sheet.glide{transition:transform .2s ease,opacity .2s ease}
 </style>
 
 <header class="counter">
@@ -339,6 +358,7 @@ html,body{overflow-x:clip;overscroll-behavior-x:none}
         <div class="chips" id="filters"></div>
         <div class="groupby" id="groupby" role="group" aria-label="Grupper etter"></div>
       </div>
+      <div class="inspo" id="inspo" hidden></div>
       <nav class="secnav" id="secnav" aria-label="Hopp til gruppe" hidden></nav>
       <div id="menu"></div>
     </section>
@@ -512,7 +532,7 @@ function renderGroupBy(){
 function renderMenu(){
   const n=state.recipes.length;
   $("#count").textContent = !state.loaded.r ? "Laster bibliotek …" : `${n} ${n===1?"oppskrift":"oppskrifter"} · ${state.have.size} i baren`;
-  renderFilters();
+  renderFilters(); renderInspo();
   const el=$("#menu");
   if(!state.loaded.r){el.innerHTML=`<div class="empty" style="grid-column:1/-1"><h2>Henter oppskriftene</h2><p>Biblioteket lastes fra lagringen din.</p></div>`;return}
   if(!n){el.innerHTML=`<div class="empty" style="grid-column:1/-1"><h2>Ingen oppskrifter ennå</h2><p>Oppskriftene fra notatet ditt havner her. Du kan også legge inn en selv med «+ Ny».</p></div>`;return}
@@ -544,7 +564,7 @@ function renderMenu(){
 /* ---------- detail sheet ---------- */
 let serv=1, confirmDel=false, popKey=null;
 function openSheet(html){$("#sheet").innerHTML=html;$("#scrim").hidden=false;document.body.style.overflow="hidden";const f=$("#sheet").querySelector("[autofocus]");if(f)f.focus()}
-function closeSheet(){$("#scrim").hidden=true;$("#sheet").innerHTML="";$("#sheet").dataset.flask="";document.body.style.overflow=""}
+function closeSheet(){deck=null;$("#sheet").style.transform="";$("#sheet").style.opacity="";$("#scrim").hidden=true;$("#sheet").innerHTML="";$("#sheet").dataset.flask="";document.body.style.overflow=""}
 function showRecipe(id){
   const r=state.recipes.find(x=>x.id===id); if(!r) return;
   confirmDel=false;
@@ -578,7 +598,7 @@ function showRecipe(id){
         <button class="btn ghost danger" data-act="del" data-id="${esc(r.id)}">Slett</button>
         <button class="btn" data-act="edit" data-id="${esc(r.id)}">Rediger</button>
       </div>
-    </div>`);
+    </div>${deckHTML(id)}`);
   $("#sheet").dataset.id=id;
 }
 
@@ -1260,7 +1280,7 @@ $("#secnav").addEventListener("click",e=>{const b=e.target.closest("[data-sec]")
 $("#groupby").addEventListener("click",e=>{const b=e.target.closest("[data-g]");if(!b)return;state.group=b.dataset.g;state.section=null;try{localStorage.setItem("cb-group",state.group)}catch{};renderMenu()});
 $("#filters").addEventListener("click",e=>{const b=e.target.closest("[data-f]");if(!b)return;state.filter=(state.filter===b.dataset.f&&b.dataset.f!=="alle")?"alle":b.dataset.f;renderMenu()});
 $("#menu").addEventListener("keydown",e=>{if((e.key==="Enter"||e.key===" ")&&e.target.classList.contains("drink")){e.preventDefault();e.target.click()}});
-$("#menu").addEventListener("click",e=>{const st=e.target.closest(".star");if(st){toggleFav(st.dataset.fav);return}const b=e.target.closest(".drink");if(b){const r=state.recipes.find(x=>x.id===b.dataset.id);serv=r?.porsjoner||1;showRecipe(b.dataset.id)}});
+$("#menu").addEventListener("click",e=>{const st=e.target.closest(".star");if(st){toggleFav(st.dataset.fav);return}const b=e.target.closest(".drink");if(b){deck=deckFromCard(b);const r=state.recipes.find(x=>x.id===b.dataset.id);serv=r?.porsjoner||1;showRecipe(b.dataset.id)}});
 $("#new").onclick=()=>showForm(null);
 $("#shelf").addEventListener("click",e=>{const b=e.target.closest(".bottle");if(!b)return;const k=b.dataset.k;if(flasksWithSub(k).length){showCabinet(k);return}state.have.has(k)?state.have.delete(k):state.have.add(k);b.setAttribute("aria-pressed",state.have.has(k));queuePantry();renderMenu();
   $("#pan-sum").textContent=`${state.have.size} ingredienser · ${state.recipes.filter(r=>missing(r).length===0).length} drinker klare`;
@@ -1303,6 +1323,93 @@ $("#sheet").addEventListener("change",e=>{ // auto-pick category when choosing a
   if(e.target.id?.startsWith("in-n-")){const row=e.target.closest("[data-row]");row.querySelector("select.cat").value=catOf(e.target.value)}
 });
 
+
+
+/* ---------- bla mellom drinker i samme gruppe (sveip) ---------- */
+let deck=null; /* {ids, label, kind} */
+function deckFromCard(card){
+  const ids=[...card.closest(".menu").querySelectorAll(".drink")].map(x=>x.dataset.id);
+  const sec=card.closest(".msec")?.querySelector("header h2")?.textContent;
+  const f=$("#filters [aria-pressed='true']"); const fl=f&&f.dataset.f!=="alle"?f.firstChild.textContent.replace("★ ",""):"";
+  const label=sec||fl||(state.q?"Søk":"Alle drinker");
+  return ids.length>1?{ids,label,kind:state.group==="ingen"?"":GROUPS[state.group]?.navn||""}:null;
+}
+const nameOf=id=>state.recipes.find(x=>x.id===id)?.navn||"";
+function deckHTML(id){
+  if(!deck) return "";
+  deck.ids=deck.ids.filter(x=>state.recipes.some(r=>r.id===x));
+  const i=deck.ids.indexOf(id), n=deck.ids.length; if(i<0||n<2) return "";
+  const prev=deck.ids[(i-1+n)%n], next=deck.ids[(i+1)%n];
+  if(deck.kind==="forslag") return `<nav class="deck" aria-label="Forslag"><button class="pv" data-deck="-1" aria-label="Forrige forslag: ${esc(nameOf(prev))}"><span class="ar">‹</span><span class="nm">${esc(nameOf(prev))}</span></button>
+    <div class="mid"><b>Forslag</b>${esc(deck.label)}</div><button class="nx again" data-deck="1"><span class="nm" style="font-style:normal;font-family:inherit">Nytt forslag</span><span class="ar">›</span></button></nav>`;
+  return `<nav class="deck" aria-label="Bla i ${esc(deck.label)}"><button class="pv" data-deck="-1" aria-label="Forrige: ${esc(nameOf(prev))}"><span class="ar">‹</span><span class="nm">${esc(nameOf(prev))}</span></button>
+    <div class="mid"><b>${esc(deck.label)}</b>${i+1} av ${n}</div>
+    <button class="nx" data-deck="1" aria-label="Neste: ${esc(nameOf(next))}"><span class="nm">${esc(nameOf(next))}</span><span class="ar">›</span></button></nav>`;
+}
+const reduceMotion=matchMedia("(prefers-reduced-motion: reduce)").matches;
+function stepDeck(dir){
+  const sh=$("#sheet"), cur=sh.dataset.id; if(!deck||!cur) return;
+  const i=deck.ids.indexOf(cur), n=deck.ids.length; if(i<0) return;
+  const id=deck.ids[(i+dir+n)%n];
+  const swap=()=>{const r=state.recipes.find(x=>x.id===id);serv=r?.porsjoner||1;showRecipe(id);sh.scrollTop=0;if(deck.kind==="forslag")try{localStorage.setItem("cb-sist-forslag",id)}catch{}};
+  if(reduceMotion){swap();return}
+  const w=sh.offsetWidth;
+  sh.classList.remove("swiping");sh.classList.add("glide");
+  sh.style.transform=`translateX(${-dir*w*.6}px)`;sh.style.opacity="0";
+  setTimeout(()=>{sh.classList.remove("glide");swap();sh.style.transform=`translateX(${dir*w*.35}px)`;
+    requestAnimationFrame(()=>requestAnimationFrame(()=>{sh.classList.add("glide");sh.style.transform="";sh.style.opacity=""}));
+    setTimeout(()=>sh.classList.remove("glide"),260)},190);
+}
+$("#sheet").addEventListener("click",e=>{const b=e.target.closest("[data-deck]");if(b){e.stopPropagation();stepDeck(Number(b.dataset.deck))}},true);
+document.addEventListener("keydown",e=>{if($("#scrim").hidden||!deck||!$(".deck"))return;if(e.target.closest?.("input,textarea,select"))return;
+  if(e.key==="ArrowRight"){e.preventDefault();stepDeck(1)}else if(e.key==="ArrowLeft"){e.preventDefault();stepDeck(-1)}});
+(()=>{ /* sveip */
+  const sh=$("#sheet"); let t=null;
+  sh.addEventListener("touchstart",e=>{
+    if(!deck||!$(".deck")||e.touches.length!==1||e.target.closest("input,textarea,select,svg[data-btl]")) {t=null;return}
+    const p=e.touches[0]; t={x:p.clientX,y:p.clientY,dx:0,lock:null,t0:Date.now()};
+  },{passive:true});
+  sh.addEventListener("touchmove",e=>{
+    if(!t) return; const p=e.touches[0]; const dx=p.clientX-t.x, dy=p.clientY-t.y;
+    if(!t.lock&&(Math.abs(dx)>10||Math.abs(dy)>10)) t.lock=Math.abs(dx)>Math.abs(dy)*1.2?"x":"y";
+    if(t.lock!=="x") return;
+    e.preventDefault(); t.dx=dx; sh.classList.add("swiping");
+    sh.style.transform=`translateX(${dx}px) rotate(${dx/60}deg)`; sh.style.opacity=String(Math.max(.35,1-Math.abs(dx)/(sh.offsetWidth*1.4)));
+  },{passive:false});
+  const end=()=>{
+    if(!t) return; const {dx,lock,t0}=t; t=null; sh.classList.remove("swiping"); if(lock!=="x") return;
+    const fast=Math.abs(dx)/(Date.now()-t0)>.5;
+    if(Math.abs(dx)>Math.min(90,sh.offsetWidth*.22)||(fast&&Math.abs(dx)>35)) stepDeck(dx<0?1:-1);
+    else{sh.classList.add("glide");sh.style.transform="";sh.style.opacity="";setTimeout(()=>sh.classList.remove("glide"),220)}
+  };
+  sh.addEventListener("touchend",end); sh.addEventListener("touchcancel",end);
+})();
+
+/* ---------- foreslå en drink ---------- */
+const DICE=`<svg viewBox="0 0 20 20" aria-hidden="true"><rect x="2.5" y="2.5" width="15" height="15" rx="3.5" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="6.8" cy="6.8" r="1.3" fill="currentColor"/><circle cx="13.2" cy="13.2" r="1.3" fill="currentColor"/><circle cx="10" cy="10" r="1.3" fill="currentColor"/><circle cx="13.2" cy="6.8" r="1.3" fill="currentColor"/><circle cx="6.8" cy="13.2" r="1.3" fill="currentColor"/></svg>`;
+function renderInspo(){
+  const el=$("#inspo"); if(!el) return;
+  if(!state.loaded.r||!state.recipes.length){el.hidden=true;return}
+  const klar=state.recipes.filter(r=>missing(r).length===0).length, en=state.recipes.filter(r=>missing(r).length===1).length;
+  el.hidden=false;
+  el.innerHTML=`<div class="t"><span>Hva skal vi lage?</span><b>${klar?`${klar} ${klar===1?"drink kan":"drinker kan"} lages nå`:`${en} drinker mangler bare én ting`}</b></div><button class="btn primary" id="suggest" type="button">${DICE}Foreslå en drink</button>`;
+}
+function weightedShuffle(list){ /* favoritter og uprøvde litt oftere først */
+  return list.map(r=>({r,k:Math.pow(Math.random(),1/(1+(r.favoritt?1:0)+(r.provd===false?.6:0)))})).sort((a,b)=>b.k-a.k).map(x=>x.r);
+}
+function suggestDrink(){
+  let pool=state.recipes.filter(r=>missing(r).length===0), label="Kan lages nå";
+  if(!pool.length){pool=state.recipes.filter(r=>missing(r).length===1);label="Mangler én ting"}
+  if(!pool.length){pool=state.recipes.slice();label="Fra hele biblioteket"}
+  let ids=weightedShuffle(pool).map(r=>r.id);
+  let last=null;try{last=localStorage.getItem("cb-sist-forslag")}catch{}
+  if(ids.length>1&&ids[0]===last) ids.push(ids.shift());
+  deck={ids,label,kind:"forslag"};
+  const r=state.recipes.find(x=>x.id===ids[0]); serv=r?.porsjoner||1;
+  try{localStorage.setItem("cb-sist-forslag",ids[0])}catch{}
+  showRecipe(ids[0]);
+}
+$("#inspo").addEventListener("click",e=>{if(e.target.closest("#suggest"))suggestDrink()});
 
 /* ---------- synk og innstillinger ---------- */
 const SYNC_TXT={ok:"Synket",saving:"Lagrer",error:"Feil",offline:"Offline",readonly:"Kun lesing",idle:"Synk"};
