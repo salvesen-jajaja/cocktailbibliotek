@@ -487,10 +487,10 @@
   "provd": true,
   "servering": "Long",
   "tags": [
-   "lang",
-   "bygget"
+   "long",
+   "built"
   ],
-  "teknikk": "Bygget"
+  "teknikk": "Built"
  },
  "blabaerspokels": {
   "bilde": "images/0fffa1d59b5d55472a4ac64258b37a49.jpg",
@@ -816,7 +816,7 @@
   "provd": true,
   "servering": "Long",
   "tags": [
-   "lang",
+   "long",
    "skummende"
   ],
   "teknikk": "Ristet"
@@ -983,10 +983,10 @@
   "provd": true,
   "servering": "Long",
   "tags": [
-   "lang",
-   "bygget"
+   "long",
+   "built"
   ],
-  "teknikk": "Bygget"
+  "teknikk": "Built"
  },
  "daiquiri": {
   "familie": "Daiquiri",
@@ -1105,10 +1105,10 @@
   "provd": true,
   "servering": "Long",
   "tags": [
-   "lang",
-   "bygget"
+   "long",
+   "built"
   ],
-  "teknikk": "Bygget"
+  "teknikk": "Built"
  },
  "dry-martini": {
   "familie": "Spritforward",
@@ -1198,10 +1198,10 @@
   "provd": true,
   "servering": "Long",
   "tags": [
-   "lang",
-   "bygget"
+   "long",
+   "built"
   ],
-  "teknikk": "Bygget"
+  "teknikk": "Built"
  },
  "gin-basil-gimlet": {
   "familie": "Gimlet",
@@ -1383,9 +1383,9 @@
   "provd": true,
   "servering": "Long",
   "tags": [
-   "lang"
+   "long"
   ],
-  "teknikk": "Bygget"
+  "teknikk": "Built"
  },
  "gin-og-tonic": {
   "familie": "Highball",
@@ -1414,10 +1414,10 @@
   "provd": true,
   "servering": "Long",
   "tags": [
-   "lang",
-   "bygget"
+   "long",
+   "built"
   ],
-  "teknikk": "Bygget"
+  "teknikk": "Built"
  },
  "gin-sour": {
   "familie": "Sour",
@@ -1597,10 +1597,10 @@
   "samlinger": [],
   "servering": "Long",
   "tags": [
-   "lang",
-   "bygget"
+   "long",
+   "built"
   ],
-  "teknikk": "Bygget"
+  "teknikk": "Built"
  },
  "hemingway-daiquiri": {
   "bilde": "images/827f5cb3927370e3aef19a93bfd88722.jpg",
@@ -2460,10 +2460,10 @@
   "provd": true,
   "servering": "Long",
   "tags": [
-   "lang",
-   "bygget"
+   "long",
+   "built"
   ],
-  "teknikk": "Bygget"
+  "teknikk": "Built"
  },
  "paloma-sour": {
   "familie": "Highball",
@@ -2508,7 +2508,7 @@
   "provd": true,
   "servering": "Long",
   "tags": [
-   "lang",
+   "long",
    "ristet"
   ],
   "teknikk": "Ristet"
@@ -2570,7 +2570,7 @@
   "provd": true,
   "servering": "Long",
   "tags": [
-   "lang",
+   "long",
    "ristet"
   ],
   "teknikk": "Ristet"
@@ -2698,10 +2698,10 @@
   "provd": true,
   "servering": "Long",
   "tags": [
-   "lang",
-   "bygget"
+   "long",
+   "built"
   ],
-  "teknikk": "Bygget"
+  "teknikk": "Built"
  },
  "rusty-nail": {
   "familie": "Spritforward",
@@ -3141,9 +3141,9 @@
   "servering": "Long",
   "tags": [
    "klassiker",
-   "lang"
+   "long"
   ],
-  "teknikk": "Bygget"
+  "teknikk": "Built"
  },
  "whisky-sour": {
   "familie": "Sour",
