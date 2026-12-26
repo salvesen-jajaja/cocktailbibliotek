@@ -431,7 +431,8 @@ function toast(t){const el=$("#toast");el.textContent=t;el.hidden=false;clearTim
 /* ---------- derived data ---------- */
 function required(r){return (r.ingredienser||[]).filter(i=>!i.valgfri && i.navn)}
 function missing(r){return required(r).filter(i=>!state.have.has(key(i.navn)))}
-function baseOf(r){const b=(r.ingredienser||[]).find(i=>i.kat==="Brennevin");return r.base||(b?b.navn:"")}
+function baseOf(r){const ing=r.ingredienser||[];const b=ing.find(i=>i.kat==="Brennevin");if(r.base)return r.base;if(b)return b.navn;
+  return (r.tags||[]).some(t=>/alkoholfri|mocktail/i.test(t))||!ing.some(i=>["Likør","Vermut & aperitiff"].includes(i.kat))?"Mocktails":""}
 function catOf(name){
   const k=key(name);
   if(state.cats[k]) return state.cats[k];
@@ -503,7 +504,7 @@ const GROUPS={
     beskr:{"Margarita":"Tequila eller mezcal, lime og appelsinlikør, med alle variantene","Sour":"Sprit, sitrus og sødme, ofte med eggehvite","Daiquiri":"Rom, lime og sukker","Gimlet":"Gin og lime, ristet og silt","Smash":"Muddlede urter, sitrus og sprit","Fizz":"En sour toppet med soda","Highball":"Sprit og mixer over is i høyt glass","Mule & Buck":"Sprit, lime og ingefærøl","Old Fashioned":"Sprit, sukker og bitter, rørt over is","Spritforward":"Rørte drinker der spriten bærer","Punch & Tiki":"Rom, sitrus, sukker og krydder","Cremet & dessert":"Fløte eller likør i hovedrollen","Komponenter":"Skum, sirup og annet som brukes i andre drinker","Infusjoner":"Hjemmelaget sprit med smak av frukt, urter eller krydder"}},
   servering:{navn:"Servering",felt:"servering",orden:["Served up","On the rocks","Long"],
     beskr:{"Served up":"Silt uten is, i coupe, stettglass eller kjølt lavt glass","On the rocks":"Over is i lavt glass","Long":"Høyt glass, toppet med mixer"}},
-  sprit:{navn:"Sprit",felt:null,orden:[],beskr:{}},
+  sprit:{navn:"Sprit",felt:null,orden:[],beskr:{"Mocktails":"Alkoholfrie drinker"}},
   teknikk:{navn:"Teknikk",felt:"teknikk",orden:["Ristet","Rørt","Bygget"],
     beskr:{"Ristet":"Shakes med is","Rørt":"Røres med is i blandeglass eller i glasset","Bygget":"Bygges rett i glasset"}},
   samling:{navn:"Samling",felt:"samlinger",orden:["3-ingredient drinks"],beskr:{"3-ingredient drinks":"Klassikere med tre hovedingredienser"}},
@@ -542,7 +543,7 @@ function renderMenu(){
   const g=state.group;
   if(g==="ingen"){$("#secnav").hidden=true;el.innerHTML=`<div class="menu">${list.map(cardHTML).join("")}</div>`;return}
   const by=new Map(); for(const r of list) for(const k0 of groupsOf(r,g)){const k=k0||"Uten kategori";if(!by.has(k))by.set(k,[]);by.get(k).push(r)}
-  const ord=GROUPS[g].orden; const keys=[...by.keys()].sort((a,b)=>{const ia=ord.indexOf(a),ib=ord.indexOf(b);if(a==="Uten kategori"||a==="Uten samling")return 1;if(b==="Uten kategori"||b==="Uten samling")return -1;if(ia<0&&ib<0)return a.localeCompare(b,"nb");if(ia<0)return 1;if(ib<0)return -1;return ia-ib});
+  const ord=GROUPS[g].orden; const keys=[...by.keys()].sort((a,b)=>{const ia=ord.indexOf(a),ib=ord.indexOf(b);const last=x=>x==="Uten kategori"||x==="Uten samling"?2:x==="Mocktails"?1:0;if(last(a)!==last(b))return last(a)-last(b);if(ia<0&&ib<0)return a.localeCompare(b,"nb");if(ia<0)return 1;if(ib<0)return -1;return ia-ib});
   if(state.section&&!keys.includes(state.section)) state.section=null;
   const nav=$("#secnav"); nav.hidden=keys.length<2&&!state.section;
   nav.innerHTML=`<button class="chip" data-sec="" aria-pressed="${!state.section}">Alle<span class="n">${list.length}</span></button>`+keys.map(k=>`<button class="chip" data-sec="${esc(k)}" aria-pressed="${state.section===k}">${esc(k)}<span class="n">${by.get(k).length}</span></button>`).join("");
