@@ -1,0 +1,45 @@
+{
+ "grupper": [
+  {
+   "navn": "Gin",
+   "produkter": [
+    "Hendrick's",
+    "Bareksten Double Gin",
+    "Bareksten Botanical",
+    "Lyng",
+    "Harahorn",
+    "Tanqueray"
+   ]
+  },
+  {
+   "navn": "Tonic",
+   "produkter": [
+    "Fever-Tree",
+    "Fentimans",
+    "Nordic Aroma (Stig Bareksten) fra Gulating"
+   ]
+  },
+  {
+   "navn": "Whisky",
+   "produkter": [
+    "Lagavulin 16",
+    "Laphroaig (husker ikke hvilken)",
+    "Talisker Storm"
+   ]
+  },
+  {
+   "navn": "Rom",
+   "produkter": [
+    "Goslings Black Seal",
+    "Plantation Double Aged"
+   ]
+  },
+  {
+   "navn": "Mixere",
+   "produkter": [
+    "Coca-Cola Signature Mixers Spicy",
+    "Coca-Cola Signature Mixers Woody"
+   ]
+  }
+ ]
+}

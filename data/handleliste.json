@@ -1,0 +1,117 @@
+{
+ "items": [
+  {
+   "for": [],
+   "id": "smvirxuregn5",
+   "key": "amaretto",
+   "kjopt": false,
+   "navn": "Disaronno Amaretto",
+   "sted": "taxfree",
+   "vmp": {
+    "cl": 50,
+    "navn": "Disaronno Originale",
+    "pris": 287.9,
+    "sjekket": "25.12.2026",
+    "url": "https://www.vinmonopolet.no/Land/Italia/Disaronno-Originale/p/4322802"
+   }
+  },
+  {
+   "for": [],
+   "id": "smviry6g6b4t",
+   "key": "sitronjuice",
+   "kjopt": false,
+   "navn": "Sitronjuice",
+   "sted": "butikk"
+  },
+  {
+   "for": [],
+   "id": "smvjea67rp7u",
+   "key": "bourbon",
+   "kjopt": false,
+   "navn": "Buffalo Trace",
+   "sted": "taxfree",
+   "vmp": {
+    "cl": 70,
+    "navn": "Buffalo Trace Kentucky Straight Bourbon Whiskey",
+    "pris": 499.9,
+    "sjekket": "25.12.2026",
+    "url": "https://www.vinmonopolet.no/Land/USA/Kentucky/Buffalo-Trace-Kentucky-Straight-Bourbon-Whiskey/p/9224401"
+   }
+  },
+  {
+   "for": [
+    "Spicy Mezcalrita"
+   ],
+   "id": "smvjeaj5zp5m",
+   "key": "mezcal",
+   "kjopt": false,
+   "navn": "Mezcal",
+   "sted": "taxfree",
+   "vmp": {
+    "cl": 70,
+    "navn": "Montelobos Mezcal Joven",
+    "pris": 649.9,
+    "sjekket": "25.12.2026",
+    "url": "https://www.vinmonopolet.no/Land/Mexico/Montelobos-Mezcal-Joven/p/10879701",
+    "utgatt": true
+   }
+  },
+  {
+   "for": [
+    "Paloma Tonic"
+   ],
+   "id": "smvjzlytuvdq",
+   "key": "grapefruktjuice",
+   "kjopt": false,
+   "navn": "Grapefruktjuice",
+   "sted": "butikk"
+  },
+  {
+   "for": [
+    "Grapefrukt & Hylleblomst G&T"
+   ],
+   "id": "smvtlfdvdao8",
+   "key": "tonic",
+   "kjopt": false,
+   "navn": "Tonic",
+   "sted": "butikk"
+  },
+  {
+   "for": [
+    "Grapefrukt & Hylleblomst G&T"
+   ],
+   "id": "smvtlfkelu15",
+   "key": "rosmarin",
+   "kjopt": false,
+   "navn": "Rosmarin",
+   "sted": "butikk"
+  },
+  {
+   "for": [
+    "Spicy Mezcalrita"
+   ],
+   "id": "smw431z5ah26",
+   "key": "dry curaçao",
+   "kjopt": false,
+   "navn": "Dry Curaçao",
+   "sted": "taxfree",
+   "vmp": {
+    "cl": 70,
+    "navn": "Ferrand Dry Curacao",
+    "pris": 514.9,
+    "sjekket": "25.12.2026",
+    "url": "https://www.vinmonopolet.no/p/1908801"
+   }
+  },
+  {
+   "for": [
+    "Smuggler's Cove Barbados Rum Punch"
+   ],
+   "id": "smxah8wejjak",
+   "key": "limejuice",
+   "kjopt": false,
+   "navn": "Limejuice",
+   "sted": "butikk"
+  }
+ ]
+}

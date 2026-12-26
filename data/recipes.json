@@ -1,0 +1,3204 @@
+{
+ "alkoholfri-iste": {
+  "bilde": "images/b9ab3db4df1f187a588b33837979f8a2.jpg",
+  "familie": "Sour",
+  "fokus": {
+   "x0": 0.22,
+   "x1": 0.77,
+   "y0": 0.41,
+   "y1": 0.85
+  },
+  "garnityr": "Blomster fra teblandingen",
+  "glass": "",
+  "ingredienser": [
+   {
+    "enhet": "g",
+    "kat": "Annet",
+    "mengde": 3,
+    "merke": "brygget i vannet",
+    "navn": "Te",
+    "valgfri": false
+   },
+   {
+    "enhet": "g",
+    "kat": "Annet",
+    "mengde": 100,
+    "navn": "Vann",
+    "valgfri": false
+   },
+   {
+    "enhet": "ml",
+    "kat": "Sirup",
+    "mengde": 20,
+    "navn": "Sirup",
+    "valgfri": false
+   },
+   {
+    "enhet": "ml",
+    "kat": "Frukt & juice",
+    "mengde": 25,
+    "merke": "sitronsaft",
+    "navn": "Sitronjuice",
+    "valgfri": false
+   }
+  ],
+  "kilde": "",
+  "metode": "Brygg teen i vannet.\nShake shake shake.\nNam nam nam.",
+  "navn": "Alkoholfri iste",
+  "notater": "Skummet oppstår naturlig når den ristes.",
+  "oppdatert": "2026-12-07T18:50:00.000Z",
+  "provd": true,
+  "samlinger": [],
+  "servering": "On the rocks",
+  "tags": [
+   "alkoholfri"
+  ],
+  "teknikk": "Ristet"
+ },
+ "amaretto-gimlet": {
+  "familie": "Gimlet",
+  "garnityr": "",
+  "glass": "",
+  "ingredienser": [
+   {
+    "enhet": "ml",
+    "kat": "Brennevin",
+    "mengde": 40,
+    "navn": "Gin",
+    "valgfri": false
+   },
+   {
+    "enhet": "ml",
+    "kat": "Likør",
+    "mengde": 20,
+    "navn": "Amaretto",
+    "valgfri": false
+   },
+   {
+    "enhet": "ml",
+    "kat": "Frukt & juice",
+    "mengde": 30,
+    "navn": "Limejuice",
+    "valgfri": false
+   },
+   {
+    "enhet": "ml",
+    "kat": "Sirup",
+    "mengde": 20,
+    "navn": "Sukkerlake",
+    "valgfri": false
+   }
+  ],
+  "kilde": "Drinkbibliotek (Apple Notater)",
+  "metode": "",
+  "navn": "Amaretto Gimlet",
+  "notater": "Stod med spørsmålstegn i notatet (Amaretto Gimlet?).",
+  "provd": true,
+  "servering": "Served up",
+  "tags": [
+   "sur",
+   "ristet"
+  ],
+  "teknikk": "Ristet"
+ },
+ "amaretto-sour": {
+  "bilde": "images/f3aeff358fb2bd37240563c8b83f4ddb.jpg",
+  "familie": "Sour",
+  "fokus": {
+   "x0": 0.2,
+   "x1": 0.8,
+   "y0": 0.44,
+   "y1": 0.91
+  },
+  "garnityr": "3 dråper Angostura, cocktailbær og sitronskall",
+  "glass": "Lowball, uten is",
+  "ingredienser": [
+   {
+    "enhet": "ml",
+    "kat": "Likør",
+    "mengde": 60,
+    "merke": "Disaronno",
+    "navn": "Amaretto",
+    "valgfri": false
+   },
+   {
+    "enhet": "ml",
+    "kat": "Frukt & juice",
+    "mengde": 40,
+    "merke": "fersk",
+    "navn": "Sitronjuice",
+    "valgfri": false
+   },
+   {
+    "enhet": "ml",
+    "kat": "Brennevin",
+    "mengde": 20,
+    "merke": "eller rye",
+    "navn": "Bourbon",
+    "valgfri": false
+   },
+   {
+    "enhet": "ml",
+    "kat": "Likør",
+    "mengde": 5,
+    "merke": "Luxardo, kan skippes",
+    "navn": "Maraschino",
+    "valgfri": true
+   },
+   {
+    "enhet": "ml",
+    "kat": "Sirup",
+    "mengde": 5,
+    "merke": "semi rich",
+    "navn": "Sukkerlake",
+    "valgfri": false
+   },
+   {
+    "enhet": "dash",
+    "kat": "Bitter",
+    "mengde": 2,
+    "merke": "Angostura Orange",
+    "navn": "Appelsinbitter",
+    "valgfri": false
+   },
+   {
+    "enhet": "dråper",
+    "kat": "Annet",
+    "mengde": 5,
+    "navn": "80/20 Saline Solution",
+    "valgfri": false
+   },
+   {
+    "enhet": "dråper",
+    "kat": "Annet",
+    "mengde": 3,
+    "navn": "Foamee",
+    "valgfri": false
+   },
+   {
+    "enhet": "dråper",
+    "kat": "Bitter",
+    "mengde": 3,
+    "merke": "på toppen",
+    "navn": "Angostura bitter",
+    "valgfri": true
+   },
+   {
+    "enhet": "",
+    "kat": "Frukt & juice",
+    "mengde": null,
+    "merke": "maraschino",
+    "navn": "Cocktailbær",
+    "valgfri": true
+   }
+  ],
+  "kilde": "Drinkbibliotek (Apple Notater)",
+  "metode": "Dry shake the ingredients with a strainer spring for 5 seconds. Hard!\nFill shaker with ice and shake vigorously for 10 seconds.\nDouble strain into lowball glass, no ice. Spritz lemon oil over the drink.",
+  "navn": "Amaretto Sour",
+  "notater": "",
+  "oppdatert": "2026-11-20T22:05:54.668Z",
+  "provd": true,
+  "samlinger": [],
+  "servering": "Served up",
+  "tags": [
+   "sur",
+   "skummende"
+  ],
+  "teknikk": "Ristet"
+ },
+ "anejo-amontillado-egg-nog": {
+  "familie": "Cremet & dessert",
+  "garnityr": "Fersk muskatnøtt",
+  "glass": "Små, kalde kopper",
+  "ingredienser": [
+   {
+    "enhet": "stk",
+    "kat": "Annet",
+    "mengde": 2,
+    "merke": "store",
+    "navn": "Egg",
+    "valgfri": false
+   },
+   {
+    "enhet": "g",
+    "kat": "Annet",
+    "mengde": 75,
+    "merke": "finkornet (ikke melis), eller 90 ml",
+    "navn": "Sukker",
+    "valgfri": false
+   },
+   {
+    "enhet": "ml",
+    "kat": "Brennevin",
+    "mengde": 60,
+    "merke": "añejo",
+    "navn": "Tequila",
+    "valgfri": false
+   },
+   {
+    "enhet": "ml",
+    "kat": "Vermut & aperitiff",
+    "mengde": 75,
+    "navn": "Amontillado sherry",
+    "valgfri": false
+   },
+   {
+    "enhet": "ml",
+    "kat": "Annet",
+    "mengde": 180,
+    "navn": "Helmelk",
+    "valgfri": false
+   },
+   {
+    "enhet": "ml",
+    "kat": "Annet",
+    "mengde": 120,
+    "navn": "Kremfløte",
+    "valgfri": false
+   },
+   {
+    "enhet": "",
+    "kat": "Annet",
+    "mengde": null,
+    "merke": "fersk, til garnityr",
+    "navn": "Muskatnøtt",
+    "valgfri": true
+   }
+  ],
+  "kilde": "Lagt inn 16.12.2026",
+  "metode": "Pisk eggene glatte på lav hastighet i kjøkkenmaskin eller blender.\nTilsett sukkeret litt etter litt til det er rørt inn og oppløst.\nTilsett sherry, tequila, melk og fløte, litt om gangen.\nSett i kjøleskapet over natten, og server i små, kalde kopper.\nRiv over fersk muskatnøtt før servering.",
+  "navn": "Añejo Tequila and Amontillado Sherry Egg Nog",
+  "notater": "Originaloppskriften er til 12 porsjoner i kjøkkenmaskin. Denne er delt på 6, så den gir to porsjoner og passer i en vanlig blender. Inneholder rå egg.",
+  "porsjoner": 2,
+  "provd": false,
+  "samlinger": [],
+  "servering": "Served up",
+  "tags": [
+   "jul",
+   "eggnog",
+   "kremet"
+  ],
+  "teknikk": ""
+ },
+ "basil-agave-smash": {
+  "bilde": "images/99e0d0e841296e41b73e6a42d3b29061.jpg",
+  "familie": "Smash",
+  "fokus": {
+   "x0": 0.24,
+   "x1": 0.72,
+   "y0": 0.32,
+   "y1": 0.88
+  },
+  "garnityr": "Basilikumblad",
+  "glass": "Coupe",
+  "ingredienser": [
+   {
+    "enhet": "ml",
+    "kat": "Brennevin",
+    "mengde": 60,
+    "navn": "Gin",
+    "valgfri": false
+   },
+   {
+    "enhet": "ml",
+    "kat": "Frukt & juice",
+    "mengde": 30,
+    "merke": "ferskpresset",
+    "navn": "Sitronjuice",
+    "valgfri": false
+   },
+   {
+    "enhet": "ml",
+    "kat": "Sirup",
+    "mengde": 20,
+    "navn": "Agavesirup",
+    "valgfri": false
+   },
+   {
+    "enhet": "blader",
+    "kat": "Frukt & juice",
+    "mengde": "6–8",
+    "merke": "ferske",
+    "navn": "Basilikum",
+    "valgfri": false
+   },
+   {
+    "enhet": "stk",
+    "kat": "Frukt & juice",
+    "mengde": 1,
+    "navn": "Eggehvite",
+    "valgfri": false
+   },
+   {
+    "enhet": "blader",
+    "kat": "Frukt & juice",
+    "mengde": 1,
+    "merke": "til pynt",
+    "navn": "Basilikum",
+    "valgfri": true
+   }
+  ],
+  "kilde": "Lagt inn 23.10.2026",
+  "metode": "Muddle basilikum med sirupen.\nHiv oppi resten.\nReverse dry shake: shake først med is, sil fra isen, og shake så igjen uten is for et fast skum.",
+  "navn": "Basil Agave Smash",
+  "notater": "",
+  "provd": true,
+  "samlinger": [],
+  "servering": "Served up",
+  "tags": [
+   "urtete",
+   "skummende"
+  ],
+  "teknikk": "Ristet"
+ },
+ "basilberry-flower": {
+  "bilde": "images/845d441e9191dcf3a1906a09b9c6d180.jpg",
+  "familie": "Sour",
+  "fokus": {
+   "x0": 0.22,
+   "x1": 0.82,
+   "y0": 0.32,
+   "y1": 0.82
+  },
+  "garnityr": "Bær",
+  "glass": "Rocks",
+  "ingredienser": [
+   {
+    "enhet": "ml",
+    "kat": "Brennevin",
+    "mengde": 45,
+    "navn": "Gin",
+    "valgfri": false
+   },
+   {
+    "enhet": "ml",
+    "kat": "Sirup",
+    "mengde": 15,
+    "navn": "Bærsirup",
+    "valgfri": false
+   },
+   {
+    "enhet": "ml",
+    "kat": "Sirup",
+    "mengde": 20,
+    "navn": "Basilikumsirup",
+    "valgfri": false
+   },
+   {
+    "enhet": "ml",
+    "kat": "Likør",
+    "mengde": 10,
+    "merke": "St-Germain",
+    "navn": "Hylleblomstlikør",
+    "valgfri": false
+   },
+   {
+    "enhet": "ml",
+    "kat": "Frukt & juice",
+    "mengde": 20,
+    "navn": "Sitronjuice",
+    "valgfri": false
+   },
+   {
+    "enhet": "",
+    "kat": "Brennevin",
+    "mengde": null,
+    "merke": "spray i glass og på isbit",
+    "navn": "Absint",
+    "valgfri": false
+   },
+   {
+    "enhet": "ml",
+    "kat": "Mixere",
+    "mengde": 10,
+    "merke": "topp",
+    "navn": "Soda",
+    "valgfri": false
+   },
+   {
+    "enhet": "",
+    "kat": "Frukt & juice",
+    "mengde": null,
+    "merke": "garnityr",
+    "navn": "Bær",
+    "valgfri": true
+   }
+  ],
+  "kilde": "Lagt inn 23.10.2026",
+  "metode": "Shake!\nSpray absint i glasset og på isbiten før du heller over.\nTopp med 10 ml sodavann.\nRør forsiktig.",
+  "navn": "Basilberry Flower",
+  "notater": "Variant av Gin Basil Smash, med bær og hylleblomst.",
+  "oppdatert": "2026-10-22T23:16:02.088Z",
+  "provd": true,
+  "samlinger": [],
+  "servering": "On the rocks",
+  "tags": [
+   "urtete",
+   "bær"
+  ],
+  "teknikk": "Ristet"
+ },
+ "batanga": {
+  "bilde": "images/7117fd7da1eaad6b14a7a76c9bc1199c.jpg",
+  "familie": "Highball",
+  "fokus": {
+   "x0": 0.19,
+   "x1": 0.83,
+   "y0": 0.37,
+   "y1": 0.95
+  },
+  "garnityr": "Havsalt på kanten",
+  "glass": "",
+  "ingredienser": [
+   {
+    "enhet": "ml",
+    "kat": "Brennevin",
+    "mengde": 40,
+    "navn": "Tequila",
+    "valgfri": false
+   },
+   {
+    "enhet": "ml",
+    "kat": "Frukt & juice",
+    "mengde": 20,
+    "navn": "Limejuice",
+    "valgfri": false
+   },
+   {
+    "enhet": "ml",
+    "kat": "Mixere",
+    "mengde": 150,
+    "navn": "Cola",
+    "valgfri": false
+   },
+   {
+    "enhet": "",
+    "kat": "Annet",
+    "mengde": null,
+    "merke": "til rimming",
+    "navn": "Havsalt",
+    "valgfri": true
+   }
+  ],
+  "kilde": "Drinkbibliotek (Apple Notater)",
+  "metode": "Blandes i et glass rimmet med havsalt.",
+  "navn": "Batanga",
+  "notater": "",
+  "provd": true,
+  "servering": "Long",
+  "tags": [
+   "lang",
+   "bygget"
+  ],
+  "teknikk": "Bygget"
+ },
+ "blabaerspokels": {
+  "bilde": "images/0fffa1d59b5d55472a4ac64258b37a49.jpg",
+  "familie": "Margarita",
+  "fokus": {
+   "x0": 0.2,
+   "x1": 0.82,
+   "y0": 0.39,
+   "y1": 0.84
+  },
+  "garnityr": "Blåbær og saltkant",
+  "glass": "Coupe",
+  "ingredienser": [
+   {
+    "enhet": "ml",
+    "kat": "Brennevin",
+    "mengde": 120,
+    "merke": "JC Silver",
+    "navn": "Tequila",
+    "valgfri": false
+   },
+   {
+    "enhet": "ml",
+    "kat": "Frukt & juice",
+    "mengde": 90,
+    "navn": "Limejuice",
+    "valgfri": false
+   },
+   {
+    "enhet": "ml",
+    "kat": "Likør",
+    "mengde": 60,
+    "navn": "Triple sec",
+    "valgfri": false
+   },
+   {
+    "enhet": "ml",
+    "kat": "Sirup",
+    "mengde": 40,
+    "navn": "Sukkerlake",
+    "valgfri": false
+   },
+   {
+    "enhet": "",
+    "kat": "Frukt & juice",
+    "mengde": null,
+    "merke": "en god neve, frosne",
+    "navn": "Blåbær",
+    "valgfri": false
+   },
+   {
+    "enhet": "dråper",
+    "kat": "Annet",
+    "mengde": 12,
+    "merke": "Blåbær & Ghost Chili",
+    "navn": "Sterk saus",
+    "valgfri": false
+   }
+  ],
+  "kilde": "Margarita Nights (Apple Notater)",
+  "metode": "",
+  "navn": "Blåbærspøkels",
+  "notater": "Tasting notes: Nå er vi der vi skal værra!!\nForbedret versjon med mer blåbær og spice. Mengdene ser ut til å gi tre drinker.",
+  "porsjoner": 3,
+  "provd": true,
+  "servering": "Served up",
+  "tags": [
+   "margarita",
+   "frukt",
+   "spicy"
+  ],
+  "teknikk": "Ristet"
+ },
+ "booze-cruise": {
+  "bilde": "images/b562bd9e40cd2e37712a06dba8961f91.jpg",
+  "familie": "Margarita",
+  "fokus": {
+   "x0": 0.21,
+   "x1": 0.81,
+   "y0": 0.34,
+   "y1": 0.96
+  },
+  "garnityr": "Margaritaskum, saltkant",
+  "glass": "",
+  "ingredienser": [
+   {
+    "enhet": "ml",
+    "kat": "Brennevin",
+    "mengde": 80,
+    "merke": "JC Silver",
+    "navn": "Tequila",
+    "valgfri": false
+   },
+   {
+    "enhet": "ml",
+    "kat": "Frukt & juice",
+    "mengde": 35,
+    "navn": "Limejuice",
+    "valgfri": false
+   },
+   {
+    "enhet": "ml",
+    "kat": "Likør",
+    "mengde": 20,
+    "navn": "Triple sec",
+    "valgfri": false
+   },
+   {
+    "enhet": "dråper",
+    "kat": "Annet",
+    "mengde": 6,
+    "navn": "80/20 Saline Solution",
+    "valgfri": false
+   },
+   {
+    "enhet": "ml",
+    "kat": "Sirup",
+    "mengde": 20,
+    "merke": "50/50 agavesirup og vann",
+    "navn": "Agavesirup",
+    "valgfri": false
+   }
+  ],
+  "kilde": "Margarita Nights (Apple Notater)",
+  "metode": "",
+  "navn": "Booze Cruise",
+  "notater": "Tasting notes: Litt for mye tequila, evt. litt for lite av det andre. God på smak, og fin for å teste hva tequilaen din er god for!\n\nServert med Margaritaskum på toppen.",
+  "porsjoner": 2,
+  "provd": true,
+  "servering": "On the rocks",
+  "tags": [
+   "margarita",
+   "skummende"
+  ],
+  "teknikk": "Ristet"
+ },
+ "bright-margarita": {
+  "familie": "Margarita",
+  "garnityr": "Havsalt på kanten",
+  "glass": "",
+  "ingredienser": [
+   {
+    "enhet": "ml",
+    "kat": "Brennevin",
+    "mengde": 80,
+    "merke": "blanco/reposado, 100 % agave",
+    "navn": "Tequila",
+    "valgfri": false
+   },
+   {
+    "enhet": "ml",
+    "kat": "Frukt & juice",
+    "mengde": 50,
+    "navn": "Limejuice",
+    "valgfri": false
+   },
+   {
+    "enhet": "ml",
+    "kat": "Likør",
+    "mengde": 20,
+    "navn": "Dry Curaçao",
+    "valgfri": false
+   },
+   {
+    "enhet": "ml",
+    "kat": "Sirup",
+    "mengde": 20,
+    "merke": "eller sukkerlake",
+    "navn": "Agavesirup",
+    "valgfri": false
+   },
+   {
+    "enhet": "",
+    "kat": "Annet",
+    "mengde": "litt",
+    "merke": "eller litt salt",
+    "navn": "80/20 Saline Solution",
+    "valgfri": false
+   },
+   {
+    "enhet": "",
+    "kat": "Annet",
+    "mengde": null,
+    "merke": "til rimming",
+    "navn": "Havsalt",
+    "valgfri": true
+   }
+  ],
+  "kilde": "Drinkbibliotek (Apple Notater)",
+  "metode": "Double strain onto a large ice in your glass.",
+  "navn": "Bright Margarita",
+  "notater": "",
+  "provd": true,
+  "servering": "On the rocks",
+  "tags": [
+   "sur",
+   "ristet"
+  ],
+  "teknikk": "Ristet"
+ },
+ "bringebaermargarita": {
+  "bilde": "images/f24c801008dd72c4263f790b3dcb8b00.jpg",
+  "familie": "Margarita",
+  "fokus": {
+   "x0": 0.26,
+   "x1": 0.74,
+   "y0": 0.34,
+   "y1": 0.91
+  },
+  "garnityr": "Bringebær",
+  "glass": "Coupe",
+  "ingredienser": [
+   {
+    "enhet": "ml",
+    "kat": "Brennevin",
+    "mengde": 40,
+    "merke": "JC Silver",
+    "navn": "Tequila",
+    "valgfri": false
+   },
+   {
+    "enhet": "",
+    "kat": "Frukt & juice",
+    "mengde": null,
+    "merke": "en neve, frosne",
+    "navn": "Bringebær",
+    "valgfri": false
+   },
+   {
+    "enhet": "ml",
+    "kat": "Frukt & juice",
+    "mengde": 30,
+    "navn": "Limejuice",
+    "valgfri": false
+   },
+   {
+    "enhet": "ml",
+    "kat": "Sirup",
+    "mengde": 20,
+    "merke": "2:1",
+    "navn": "Sukkerlake",
+    "valgfri": false
+   },
+   {
+    "enhet": "ml",
+    "kat": "Likør",
+    "mengde": 20,
+    "navn": "Triple sec",
+    "valgfri": false
+   },
+   {
+    "enhet": "",
+    "kat": "Annet",
+    "mengde": "litt",
+    "navn": "Salt",
+    "valgfri": false
+   }
+  ],
+  "kilde": "Margarita Nights (Apple Notater)",
+  "metode": "",
+  "navn": "Bringebærmargarita",
+  "notater": "Stod uten navn i notatet, rett før Blåbærspøkels.",
+  "provd": true,
+  "servering": "Served up",
+  "tags": [
+   "margarita",
+   "frukt"
+  ],
+  "teknikk": "Ristet"
+ },
+ "campari-gin-fizz": {
+  "familie": "Fizz",
+  "garnityr": "",
+  "glass": "",
+  "ingredienser": [
+   {
+    "enhet": "cl",
+    "kat": "Brennevin",
+    "mengde": 4,
+    "navn": "Gin",
+    "valgfri": false
+   },
+   {
+    "enhet": "cl",
+    "kat": "Vermut & aperitiff",
+    "mengde": 2,
+    "navn": "Campari",
+    "valgfri": false
+   },
+   {
+    "enhet": "cl",
+    "kat": "Frukt & juice",
+    "mengde": 2,
+    "navn": "Sitronjuice",
+    "valgfri": false
+   },
+   {
+    "enhet": "cl",
+    "kat": "Sirup",
+    "mengde": 1.5,
+    "navn": "Sukkerlake",
+    "valgfri": false
+   },
+   {
+    "enhet": "stk",
+    "kat": "Frukt & juice",
+    "mengde": 1,
+    "navn": "Eggehvite",
+    "valgfri": false
+   },
+   {
+    "enhet": "topp",
+    "kat": "Mixere",
+    "mengde": null,
+    "navn": "Soda",
+    "valgfri": false
+   }
+  ],
+  "kilde": "Drinkbibliotek (Apple Notater)",
+  "metode": "Shake uten is.\nHa oppi is og shake igjen.\nSil og topp opp med sodavann.",
+  "navn": "Campari Gin Fizz",
+  "notater": "",
+  "provd": true,
+  "servering": "Long",
+  "tags": [
+   "lang",
+   "skummende"
+  ],
+  "teknikk": "Ristet"
+ },
+ "campos-de-fresas": {
+  "bilde": "images/3a1566fb195a21bcadd350bccfc2da54.jpg",
+  "familie": "Margarita",
+  "fokus": {
+   "x0": 0.18,
+   "x1": 0.82,
+   "y0": 0.36,
+   "y1": 0.93
+  },
+  "garnityr": "Jordbær",
+  "glass": "",
+  "ingredienser": [
+   {
+    "enhet": "ml",
+    "kat": "Brennevin",
+    "mengde": 80,
+    "merke": "JC Reposado",
+    "navn": "Tequila",
+    "valgfri": false
+   },
+   {
+    "enhet": "ml",
+    "kat": "Frukt & juice",
+    "mengde": 40,
+    "navn": "Limejuice",
+    "valgfri": false
+   },
+   {
+    "enhet": "ml",
+    "kat": "Likør",
+    "mengde": 20,
+    "navn": "Triple sec",
+    "valgfri": false
+   },
+   {
+    "enhet": "ml",
+    "kat": "Frukt & juice",
+    "mengde": 60,
+    "merke": "blendet, ca. 6 stk",
+    "navn": "Jordbær",
+    "valgfri": false
+   },
+   {
+    "enhet": "ml",
+    "kat": "Sirup",
+    "mengde": 40,
+    "merke": "1:1",
+    "navn": "Sukkerlake",
+    "valgfri": false
+   },
+   {
+    "enhet": "dråper",
+    "kat": "Annet",
+    "mengde": 6,
+    "navn": "80/20 Saline Solution",
+    "valgfri": false
+   }
+  ],
+  "kilde": "Margarita Nights (Apple Notater)",
+  "metode": "",
+  "navn": "Campos de Fresas",
+  "notater": "Tasting notes: VELDIG GOD!",
+  "porsjoner": 2,
+  "provd": true,
+  "servering": "On the rocks",
+  "tags": [
+   "margarita",
+   "frukt"
+  ],
+  "teknikk": "Ristet"
+ },
+ "cranberry-old-fashioned": {
+  "bilde": "images/0168d978f162b60e942dc57a50fea2a2.jpg",
+  "familie": "Old Fashioned",
+  "fokus": {
+   "x0": 0.07,
+   "x1": 0.95,
+   "y0": 0.33,
+   "y1": 0.89
+  },
+  "garnityr": "Appelsinskall",
+  "glass": "",
+  "ingredienser": [
+   {
+    "enhet": "ml",
+    "kat": "Brennevin",
+    "mengde": 50,
+    "merke": "eller rye",
+    "navn": "Bourbon",
+    "valgfri": false
+   },
+   {
+    "enhet": "ml",
+    "kat": "Sirup",
+    "mengde": 10,
+    "merke": "hjemmelaget",
+    "navn": "Tranebærsirup",
+    "valgfri": false
+   },
+   {
+    "enhet": "dash",
+    "kat": "Bitter",
+    "mengde": 2,
+    "merke": "eller appelsinbitter",
+    "navn": "Angostura bitter",
+    "valgfri": false
+   },
+   {
+    "enhet": "",
+    "kat": "Frukt & juice",
+    "mengde": null,
+    "merke": "skall",
+    "navn": "Appelsin",
+    "valgfri": true
+   }
+  ],
+  "kilde": "Drinkbibliotek (Apple Notater)",
+  "metode": "",
+  "navn": "Cranberry Old Fashioned",
+  "notater": "Søt og god! Gøy med hjemmelaget tranebærsirup!",
+  "provd": true,
+  "servering": "On the rocks",
+  "tags": [
+   "rørt",
+   "høst"
+  ],
+  "teknikk": "Rørt"
+ },
+ "cuba-libre": {
+  "familie": "Highball",
+  "garnityr": "",
+  "glass": "",
+  "ingredienser": [
+   {
+    "enhet": "ml",
+    "kat": "Brennevin",
+    "mengde": 40,
+    "navn": "Mørk rom",
+    "valgfri": false
+   },
+   {
+    "enhet": "stk",
+    "kat": "Frukt & juice",
+    "mengde": 0.5,
+    "navn": "Lime",
+    "valgfri": false
+   },
+   {
+    "enhet": "topp",
+    "kat": "Mixere",
+    "mengde": null,
+    "navn": "Cola",
+    "valgfri": false
+   }
+  ],
+  "kilde": "Drinkbibliotek (Apple Notater)",
+  "metode": "Over én svær isbit.",
+  "navn": "Cuba Libre",
+  "notater": "Også kjent som Cubby Lib Lib.",
+  "provd": true,
+  "servering": "Long",
+  "tags": [
+   "lang",
+   "bygget"
+  ],
+  "teknikk": "Bygget"
+ },
+ "daiquiri": {
+  "familie": "Daiquiri",
+  "garnityr": "",
+  "glass": "",
+  "ingredienser": [
+   {
+    "enhet": "cl",
+    "kat": "Brennevin",
+    "mengde": 6,
+    "navn": "Mørk rom",
+    "valgfri": false
+   },
+   {
+    "enhet": "cl",
+    "kat": "Frukt & juice",
+    "mengde": 3,
+    "navn": "Limejuice",
+    "valgfri": false
+   },
+   {
+    "enhet": "cl",
+    "kat": "Sirup",
+    "mengde": 3,
+    "merke": "50/50",
+    "navn": "Demerarasirup",
+    "valgfri": false
+   }
+  ],
+  "kilde": "Drinkbibliotek (Apple Notater)",
+  "metode": "Shakes med is, dobbeltsiles og serveres uten is.",
+  "navn": "Daiquiri",
+  "notater": "Demerarasirup: 50/50 demerarasukker og vann, varmes til sukkeret er rørt ut.",
+  "provd": true,
+  "servering": "Served up",
+  "tags": [
+   "sur",
+   "ristet"
+  ],
+  "teknikk": "Ristet"
+ },
+ "daiquiri-rum-sour": {
+  "familie": "Daiquiri",
+  "garnityr": "",
+  "glass": "Coupe",
+  "ingredienser": [
+   {
+    "enhet": "ml",
+    "kat": "Brennevin",
+    "mengde": 60,
+    "navn": "Lys rom",
+    "valgfri": false
+   },
+   {
+    "enhet": "ml",
+    "kat": "Sirup",
+    "mengde": 30,
+    "merke": "«simple suerez» i notatet",
+    "navn": "Sukkerlake",
+    "valgfri": false
+   },
+   {
+    "enhet": "ml",
+    "kat": "Frukt & juice",
+    "mengde": 30,
+    "navn": "Limejuice",
+    "valgfri": false
+   }
+  ],
+  "kilde": "Lagt inn 23.10.2026",
+  "metode": "Shake and strain.",
+  "navn": "Daiquiri (Rum Sour)",
+  "notater": "Rom var ikke spesifisert; lagt inn som lys rom.",
+  "provd": true,
+  "samlinger": [
+   "3-ingredient drinks"
+  ],
+  "servering": "Served up",
+  "tags": [
+   "klassiker",
+   "sur"
+  ],
+  "teknikk": "Ristet"
+ },
+ "dark-og-stormy": {
+  "familie": "Mule & Buck",
+  "garnityr": "",
+  "glass": "",
+  "ingredienser": [
+   {
+    "enhet": "cl",
+    "kat": "Brennevin",
+    "mengde": 6,
+    "navn": "Mørk rom",
+    "valgfri": false
+   },
+   {
+    "enhet": "stk",
+    "kat": "Frukt & juice",
+    "mengde": 0.5,
+    "navn": "Lime",
+    "valgfri": false
+   },
+   {
+    "enhet": "topp",
+    "kat": "Mixere",
+    "mengde": null,
+    "navn": "Ingefærøl",
+    "valgfri": false
+   }
+  ],
+  "kilde": "Drinkbibliotek (Apple Notater)",
+  "metode": "Over én svær isbit.",
+  "navn": "Dark & Stormy",
+  "notater": "",
+  "provd": true,
+  "servering": "Long",
+  "tags": [
+   "lang",
+   "bygget"
+  ],
+  "teknikk": "Bygget"
+ },
+ "dry-martini": {
+  "familie": "Spritforward",
+  "garnityr": "Oliven eller sitron",
+  "glass": "Martiniglass",
+  "ingredienser": [
+   {
+    "enhet": "cl",
+    "kat": "Brennevin",
+    "mengde": 4,
+    "navn": "Gin",
+    "valgfri": false
+   },
+   {
+    "enhet": "cl",
+    "kat": "Vermut & aperitiff",
+    "mengde": 0.5,
+    "navn": "Tørr vermut",
+    "valgfri": false
+   },
+   {
+    "enhet": "dråper",
+    "kat": "Bitter",
+    "mengde": 1,
+    "navn": "Appelsinbitter",
+    "valgfri": false
+   },
+   {
+    "enhet": "",
+    "kat": "Frukt & juice",
+    "mengde": null,
+    "merke": "eller sitron",
+    "navn": "Oliven",
+    "valgfri": true
+   }
+  ],
+  "kilde": "Drinkbibliotek (Apple Notater)",
+  "metode": "Kjøl ned martiniglass med isbiter og vann.\nBland i blandeglass med isbiter og rør i 30 sek.\nTøm martiniglassene.\nHell over og pynt med oliven/sitron.",
+  "navn": "Dry Martini",
+  "notater": "",
+  "provd": true,
+  "servering": "Served up",
+  "tags": [
+   "rørt",
+   "klassiker"
+  ],
+  "teknikk": "Rørt"
+ },
+ "el-diablo": {
+  "familie": "Mule & Buck",
+  "garnityr": "",
+  "glass": "Highball",
+  "ingredienser": [
+   {
+    "enhet": "ml",
+    "kat": "Brennevin",
+    "mengde": 45,
+    "navn": "Tequila",
+    "valgfri": false
+   },
+   {
+    "enhet": "ml",
+    "kat": "Frukt & juice",
+    "mengde": 22,
+    "navn": "Limejuice",
+    "valgfri": false
+   },
+   {
+    "enhet": "ml",
+    "kat": "Likør",
+    "mengde": 15,
+    "navn": "Crème de cassis",
+    "valgfri": false
+   },
+   {
+    "enhet": "ml",
+    "kat": "Mixere",
+    "mengde": 100,
+    "navn": "Ingefærøl",
+    "valgfri": false
+   }
+  ],
+  "kilde": "Drinkbibliotek (Apple Notater)",
+  "metode": "Build over ice i highball-glass.",
+  "navn": "El Diablo",
+  "notater": "",
+  "provd": true,
+  "servering": "Long",
+  "tags": [
+   "lang",
+   "bygget"
+  ],
+  "teknikk": "Bygget"
+ },
+ "gin-basil-gimlet": {
+  "familie": "Gimlet",
+  "garnityr": "",
+  "glass": "",
+  "ingredienser": [
+   {
+    "enhet": "blader",
+    "kat": "Frukt & juice",
+    "mengde": 4,
+    "navn": "Basilikum",
+    "valgfri": false
+   },
+   {
+    "enhet": "cl",
+    "kat": "Brennevin",
+    "mengde": 4,
+    "navn": "Gin",
+    "valgfri": false
+   },
+   {
+    "enhet": "cl",
+    "kat": "Frukt & juice",
+    "mengde": 1,
+    "navn": "Limejuice",
+    "valgfri": false
+   },
+   {
+    "enhet": "cl",
+    "kat": "Sirup",
+    "mengde": 1,
+    "navn": "Sukkerlake",
+    "valgfri": false
+   }
+  ],
+  "kilde": "Drinkbibliotek (Apple Notater)",
+  "metode": "Mos basilikum med gin i shakeren.\nShake and strain.",
+  "navn": "Gin Basil Gimlet",
+  "notater": "",
+  "provd": false,
+  "servering": "Served up",
+  "tags": [
+   "urtete",
+   "ristet"
+  ],
+  "teknikk": "Ristet"
+ },
+ "gin-basil-smash": {
+  "familie": "Smash",
+  "garnityr": "",
+  "glass": "Lavt glass",
+  "ingredienser": [
+   {
+    "enhet": "blader",
+    "kat": "Frukt & juice",
+    "mengde": "8–10",
+    "navn": "Basilikum",
+    "valgfri": false
+   },
+   {
+    "enhet": "cl",
+    "kat": "Sirup",
+    "mengde": 1,
+    "navn": "Sukkerlake",
+    "valgfri": false
+   },
+   {
+    "enhet": "cl",
+    "kat": "Brennevin",
+    "mengde": 4,
+    "navn": "Gin",
+    "valgfri": false
+   },
+   {
+    "enhet": "cl",
+    "kat": "Frukt & juice",
+    "mengde": 1,
+    "navn": "Sitronjuice",
+    "valgfri": false
+   }
+  ],
+  "kilde": "Drinkbibliotek (Apple Notater)",
+  "metode": "Mos basilikum i shakeren.\nTilsett resten og is, shake det kaldt.\nSil over i lavt glass.",
+  "navn": "Gin Basil Smash",
+  "notater": "",
+  "provd": false,
+  "servering": "On the rocks",
+  "tags": [
+   "urtete",
+   "ristet"
+  ],
+  "teknikk": "Ristet"
+ },
+ "gin-gimlet": {
+  "familie": "Gimlet",
+  "garnityr": "",
+  "glass": "",
+  "ingredienser": [
+   {
+    "enhet": "ml",
+    "kat": "Brennevin",
+    "mengde": 60,
+    "navn": "Gin",
+    "valgfri": false
+   },
+   {
+    "enhet": "ml",
+    "kat": "Frukt & juice",
+    "mengde": 30,
+    "navn": "Limejuice",
+    "valgfri": false
+   },
+   {
+    "enhet": "ml",
+    "kat": "Sirup",
+    "mengde": 20,
+    "navn": "Sukkerlake",
+    "valgfri": false
+   }
+  ],
+  "kilde": "Drinkbibliotek (Apple Notater)",
+  "metode": "",
+  "navn": "Gin Gimlet",
+  "notater": "",
+  "provd": true,
+  "servering": "Served up",
+  "tags": [
+   "sur",
+   "ristet"
+  ],
+  "teknikk": "Ristet"
+ },
+ "gin-gin-mule": {
+  "familie": "Mule & Buck",
+  "garnityr": "",
+  "glass": "Kobberkopp",
+  "ingredienser": [
+   {
+    "enhet": "blader",
+    "kat": "Frukt & juice",
+    "mengde": 4,
+    "merke": "«4 jækler»",
+    "navn": "Mynte",
+    "valgfri": false
+   },
+   {
+    "enhet": "cl",
+    "kat": "Frukt & juice",
+    "mengde": 1,
+    "navn": "Limejuice",
+    "valgfri": false
+   },
+   {
+    "enhet": "cl",
+    "kat": "Sirup",
+    "mengde": 1,
+    "navn": "Sukkerlake",
+    "valgfri": false
+   },
+   {
+    "enhet": "cl",
+    "kat": "Brennevin",
+    "mengde": 4,
+    "navn": "Gin",
+    "valgfri": false
+   },
+   {
+    "enhet": "cl",
+    "kat": "Mixere",
+    "mengde": 4,
+    "navn": "Ingefærøl",
+    "valgfri": false
+   }
+  ],
+  "kilde": "Drinkbibliotek (Apple Notater)",
+  "metode": "Mos mynten i glasset med limejuice og sukkerlake.\nTilsett gin og isbiter, topp med ingefærøl.",
+  "navn": "Gin Gin Mule",
+  "notater": "",
+  "provd": true,
+  "servering": "Long",
+  "tags": [
+   "lang"
+  ],
+  "teknikk": "Bygget"
+ },
+ "gin-og-tonic": {
+  "familie": "Highball",
+  "garnityr": "Agurk + pepper, einebær, jordbær og blåbær, rosmarin, mynte eller lime",
+  "glass": "",
+  "ingredienser": [
+   {
+    "enhet": "",
+    "kat": "Brennevin",
+    "mengde": null,
+    "navn": "Gin",
+    "valgfri": false
+   },
+   {
+    "enhet": "",
+    "kat": "Mixere",
+    "mengde": null,
+    "navn": "Tonic",
+    "valgfri": false
+   }
+  ],
+  "kilde": "Drinkbibliotek (Apple Notater)",
+  "metode": "",
+  "navn": "Gin & Tonic",
+  "notater": "Gode kombinasjoner:\n• Roku – Fever-Tree hylleblomst, rosa pepper og rosmarin\n• Hendrick's Neptune – god med Fever-Tree Mediterranean, agurk og pepper\n• Kinobi – Fever-Tree hylleblomst, einebær og sitron, eller einebær og rosa pepper",
+  "provd": true,
+  "servering": "Long",
+  "tags": [
+   "lang",
+   "bygget"
+  ],
+  "teknikk": "Bygget"
+ },
+ "gin-sour": {
+  "familie": "Sour",
+  "garnityr": "",
+  "glass": "",
+  "ingredienser": [
+   {
+    "enhet": "cl",
+    "kat": "Brennevin",
+    "mengde": 4,
+    "navn": "Gin",
+    "valgfri": false
+   },
+   {
+    "enhet": "cl",
+    "kat": "Frukt & juice",
+    "mengde": 2,
+    "navn": "Sitronjuice",
+    "valgfri": false
+   },
+   {
+    "enhet": "cl",
+    "kat": "Sirup",
+    "mengde": 1,
+    "navn": "Sukkerlake",
+    "valgfri": false
+   },
+   {
+    "enhet": "stk",
+    "kat": "Frukt & juice",
+    "mengde": 1,
+    "navn": "Eggehvite",
+    "valgfri": false
+   },
+   {
+    "enhet": "dråper",
+    "kat": "Bitter",
+    "mengde": 3,
+    "merke": "på toppen",
+    "navn": "Angostura bitter",
+    "valgfri": true
+   }
+  ],
+  "kilde": "Drinkbibliotek (Apple Notater)",
+  "metode": "Shake uten is.\nShake med is.\nSil og drypp tre dråper Angostura bitters på toppen av skummet.",
+  "navn": "Gin Sour",
+  "notater": "",
+  "provd": true,
+  "servering": "Served up",
+  "tags": [
+   "sur",
+   "skummende"
+  ],
+  "teknikk": "Ristet"
+ },
+ "ginfusion": {
+  "bilde": "images/e382636fca9a37de220766c72261c981.jpg",
+  "familie": "Infusjoner",
+  "fokus": {
+   "x0": 0.25,
+   "x1": 0.76,
+   "y0": 0.15,
+   "y1": 0.87
+  },
+  "garnityr": "",
+  "glass": "",
+  "ingredienser": [
+   {
+    "enhet": "ml",
+    "kat": "Brennevin",
+    "mengde": 400,
+    "merke": "Lyng",
+    "navn": "Gin",
+    "valgfri": false
+   },
+   {
+    "enhet": "stk",
+    "kat": "Frukt & juice",
+    "mengde": 1,
+    "merke": "bare zest, ikke det hvite",
+    "navn": "Appelsin",
+    "valgfri": false
+   },
+   {
+    "enhet": "blader",
+    "kat": "Frukt & juice",
+    "mengde": "10–15",
+    "navn": "Basilikum",
+    "valgfri": false
+   },
+   {
+    "enhet": "blader",
+    "kat": "Frukt & juice",
+    "mengde": "10–15",
+    "navn": "Mynte",
+    "valgfri": false
+   },
+   {
+    "enhet": "g",
+    "kat": "Frukt & juice",
+    "mengde": 100,
+    "navn": "Blåbær",
+    "valgfri": false
+   },
+   {
+    "enhet": "g",
+    "kat": "Frukt & juice",
+    "mengde": 100,
+    "navn": "Bringebær",
+    "valgfri": false
+   }
+  ],
+  "kilde": "Lagt inn 23.10.2026",
+  "metode": "Ha alt oppi en iSi Whip.\nBruk to patroner.\nSlipp trykket ut forsiktig.\nLa flasken stå åpen til det ikke bobler lenger.",
+  "navn": "Ginfusion",
+  "notater": "Hjemmelaget infusjon, ikke en drink. Gir ca. 400 ml smakssatt gin.",
+  "provd": true,
+  "samlinger": [],
+  "servering": "",
+  "tags": [
+   "infusjon",
+   "iSi"
+  ],
+  "teknikk": ""
+ },
+ "grapefrukt-hylleblomst-gt": {
+  "familie": "Highball",
+  "garnityr": "1 skive grapefrukt og 1–2 kvaster rosmarin",
+  "glass": "",
+  "ingredienser": [
+   {
+    "enhet": "cl",
+    "kat": "Brennevin",
+    "mengde": 4,
+    "merke": "Hendrick's eller Tanqueray No. 10",
+    "navn": "Gin",
+    "valgfri": false
+   },
+   {
+    "enhet": "cl",
+    "kat": "Frukt & juice",
+    "mengde": 2,
+    "navn": "Grapefruktjuice",
+    "valgfri": false
+   },
+   {
+    "enhet": "ml",
+    "kat": "Mixere",
+    "mengde": 200,
+    "merke": "Fever-Tree Elderflower",
+    "navn": "Tonic",
+    "valgfri": false
+   },
+   {
+    "enhet": "skiver",
+    "kat": "Frukt & juice",
+    "mengde": 1,
+    "merke": "til pynt",
+    "navn": "Grapefrukt",
+    "valgfri": false
+   },
+   {
+    "enhet": "stk",
+    "kat": "Frukt & juice",
+    "mengde": "1–2",
+    "merke": "kvaster, til pynt",
+    "navn": "Rosmarin",
+    "valgfri": false
+   }
+  ],
+  "kilde": "Drinkbibliotek (Apple Notater)",
+  "metode": "Fyll glasset med masse isbiter. Hell over gin og grapefruktjuice, og topp med elderflower tonic. Pynt med en skive grapefrukt og 1–2 kvaster rosmarin.",
+  "navn": "Grapefrukt & Hylleblomst G&T",
+  "notater": "Oppskriften hadde ikke noe navn – gi den gjerne et eget.",
+  "oppdatert": "2026-10-29T13:25:00.000Z",
+  "provd": true,
+  "samlinger": [],
+  "servering": "Long",
+  "tags": [
+   "lang",
+   "bygget"
+  ],
+  "teknikk": "Bygget"
+ },
+ "hemingway-daiquiri": {
+  "bilde": "images/827f5cb3927370e3aef19a93bfd88722.jpg",
+  "familie": "Daiquiri",
+  "fokus": {
+   "x0": 0.18,
+   "x1": 0.72,
+   "y0": 0.31,
+   "y1": 0.9
+  },
+  "garnityr": "Cocktailbær",
+  "glass": "Coupe",
+  "ingredienser": [
+   {
+    "enhet": "ml",
+    "kat": "Brennevin",
+    "mengde": 45,
+    "navn": "Lys rom",
+    "valgfri": false
+   },
+   {
+    "enhet": "ml",
+    "kat": "Frukt & juice",
+    "mengde": 22.5,
+    "navn": "Limejuice",
+    "valgfri": false
+   },
+   {
+    "enhet": "ml",
+    "kat": "Sirup",
+    "mengde": 15,
+    "navn": "Sukkerlake",
+    "valgfri": false
+   },
+   {
+    "enhet": "ml",
+    "kat": "Frukt & juice",
+    "mengde": 7.5,
+    "navn": "Grapefruktjuice",
+    "valgfri": false
+   },
+   {
+    "enhet": "ml",
+    "kat": "Sirup",
+    "mengde": 7.5,
+    "merke": "lake fra cocktailbær",
+    "navn": "Maraschinosirup",
+    "valgfri": false
+   },
+   {
+    "enhet": "",
+    "kat": "Frukt & juice",
+    "mengde": null,
+    "merke": "et stykke skall, også i shakeren",
+    "navn": "Grapefrukt",
+    "valgfri": true
+   }
+  ],
+  "kilde": "Drinkbibliotek (Apple Notater)",
+  "metode": "Shake med et stykke grapefruktskall i shakeren.",
+  "navn": "Hemingway Daiquiri",
+  "notater": "",
+  "provd": true,
+  "servering": "Served up",
+  "tags": [
+   "sur",
+   "ristet"
+  ],
+  "teknikk": "Ristet"
+ },
+ "high-five": {
+  "bilde": "images/1b6935cd76344cfb77f505264353938c.jpg",
+  "familie": "Sour",
+  "fokus": {
+   "x0": 0.09,
+   "x1": 0.81,
+   "y0": 0.36,
+   "y1": 1
+  },
+  "garnityr": "",
+  "glass": "",
+  "ingredienser": [
+   {
+    "enhet": "ml",
+    "kat": "Brennevin",
+    "mengde": 45,
+    "navn": "Gin",
+    "valgfri": false
+   },
+   {
+    "enhet": "ml",
+    "kat": "Frukt & juice",
+    "mengde": 30,
+    "navn": "Grapefruktjuice",
+    "valgfri": false
+   },
+   {
+    "enhet": "ml",
+    "kat": "Frukt & juice",
+    "mengde": 15,
+    "navn": "Limejuice",
+    "valgfri": false
+   },
+   {
+    "enhet": "ml",
+    "kat": "Sirup",
+    "mengde": 15,
+    "navn": "Sukkerlake",
+    "valgfri": false
+   },
+   {
+    "enhet": "ml",
+    "kat": "Vermut & aperitiff",
+    "mengde": 15,
+    "navn": "Aperol",
+    "valgfri": false
+   }
+  ],
+  "kilde": "Drinkbibliotek (Apple Notater)",
+  "metode": "Shake med is.",
+  "navn": "High Five",
+  "notater": "",
+  "provd": true,
+  "servering": "On the rocks",
+  "tags": [
+   "ristet"
+  ],
+  "teknikk": "Ristet"
+ },
+ "i-spilled-mango-on-my-linens": {
+  "bilde": "images/d161151cc1ff23117099c2d94084ee70.jpg",
+  "familie": "Sour",
+  "fokus": {
+   "x0": 0.25,
+   "x1": 0.74,
+   "y0": 0.39,
+   "y1": 0.84
+  },
+  "garnityr": "Agurkbånd langs glasset og sitronskall",
+  "glass": "Rocks, stor isbit",
+  "ingredienser": [
+   {
+    "enhet": "",
+    "kat": "Frukt & juice",
+    "mengde": null,
+    "merke": "til muddling og pynt",
+    "navn": "Agurk",
+    "valgfri": false
+   },
+   {
+    "enhet": "ml",
+    "kat": "Brennevin",
+    "mengde": 45,
+    "merke": "Tanqueray",
+    "navn": "Gin",
+    "valgfri": false
+   },
+   {
+    "enhet": "ml",
+    "kat": "Frukt & juice",
+    "mengde": 30,
+    "navn": "Sitronjuice",
+    "valgfri": false
+   },
+   {
+    "enhet": "ml",
+    "kat": "Likør",
+    "mengde": 15,
+    "navn": "Hylleblomstlikør",
+    "valgfri": false
+   },
+   {
+    "enhet": "ml",
+    "kat": "Sirup",
+    "mengde": 15,
+    "navn": "Mangosirup",
+    "valgfri": false
+   },
+   {
+    "enhet": "dråper",
+    "kat": "Annet",
+    "mengde": 2,
+    "navn": "80/20 Saline Solution",
+    "valgfri": false
+   }
+  ],
+  "kilde": "Lagt inn 23.10.2026",
+  "metode": "Muddle agurk i shakeren.\nHa i resten med is.\nShake.\nDouble strain.",
+  "navn": "I Spilled Mango On My Linens",
+  "notater": "",
+  "provd": true,
+  "samlinger": [],
+  "servering": "On the rocks",
+  "tags": [
+   "frisk",
+   "frukt"
+  ],
+  "teknikk": "Ristet"
+ },
+ "lemon-pie-cocktail": {
+  "bilde": "images/c56ca151d06ac82c9c66b2dcae3bdb69.jpg",
+  "familie": "Cremet & dessert",
+  "fokus": {
+   "x0": 0.23,
+   "x1": 0.82,
+   "y0": 0.28,
+   "y1": 0.93
+  },
+  "garnityr": "",
+  "glass": "",
+  "ingredienser": [
+   {
+    "enhet": "ml",
+    "kat": "Brennevin",
+    "mengde": 60,
+    "navn": "Gin",
+    "valgfri": false
+   },
+   {
+    "enhet": "ml",
+    "kat": "Frukt & juice",
+    "mengde": 30,
+    "merke": "fersk",
+    "navn": "Sitronjuice",
+    "valgfri": false
+   },
+   {
+    "enhet": "ml",
+    "kat": "Sirup",
+    "mengde": 22.5,
+    "merke": "juster etter smak",
+    "navn": "Sukkerlake",
+    "valgfri": false
+   },
+   {
+    "enhet": "ml",
+    "kat": "Annet",
+    "mengde": 30,
+    "navn": "Kremfløte",
+    "valgfri": false
+   }
+  ],
+  "kilde": "Drinkbibliotek (Apple Notater)",
+  "metode": "Shake uten is, shake med is.",
+  "navn": "Lemon Pie Cocktail",
+  "notater": "",
+  "provd": true,
+  "servering": "Served up",
+  "tags": [
+   "kremet",
+   "dessert"
+  ],
+  "teknikk": "Ristet"
+ },
+ "mango-furioso": {
+  "bilde": "images/81b503c6109586589c955acf699d9871.jpg",
+  "familie": "Margarita",
+  "fokus": {
+   "x0": 0.16,
+   "x1": 0.93,
+   "y0": 0.38,
+   "y1": 0.85
+  },
+  "garnityr": "Chili",
+  "glass": "",
+  "ingredienser": [
+   {
+    "enhet": "ml",
+    "kat": "Brennevin",
+    "mengde": 90,
+    "navn": "Tequila",
+    "valgfri": false
+   },
+   {
+    "enhet": "ml",
+    "kat": "Frukt & juice",
+    "mengde": 160,
+    "merke": "blendet",
+    "navn": "Mango",
+    "valgfri": false
+   },
+   {
+    "enhet": "ml",
+    "kat": "Likør",
+    "mengde": 30,
+    "navn": "Dry Curaçao",
+    "valgfri": false
+   },
+   {
+    "enhet": "ml",
+    "kat": "Sirup",
+    "mengde": 30,
+    "navn": "Agavesirup",
+    "valgfri": false
+   },
+   {
+    "enhet": "ml",
+    "kat": "Frukt & juice",
+    "mengde": 30,
+    "navn": "Limejuice",
+    "valgfri": false
+   },
+   {
+    "enhet": "",
+    "kat": "Frukt & juice",
+    "mengde": "litt",
+    "navn": "Chili",
+    "valgfri": false
+   },
+   {
+    "enhet": "dråper",
+    "kat": "Annet",
+    "mengde": 6,
+    "navn": "80/20 Saline Solution",
+    "valgfri": false
+   }
+  ],
+  "kilde": "Margarita Nights (Apple Notater)",
+  "metode": "",
+  "navn": "Mango Furioso",
+  "notater": "Mengdene ser ut til å gi to drinker (bildet viser to glass).",
+  "provd": true,
+  "servering": "Served up",
+  "tags": [
+   "margarita",
+   "frukt",
+   "spicy"
+  ],
+  "teknikk": "Ristet"
+ },
+ "mangorita": {
+  "bilde": "images/2ec4fd4717b36af44fb0b68de154f15a.jpg",
+  "familie": "Margarita",
+  "fokus": {
+   "x0": 0.31,
+   "x1": 0.69,
+   "y0": 0.5,
+   "y1": 0.96
+  },
+  "garnityr": "",
+  "glass": "",
+  "ingredienser": [
+   {
+    "enhet": "ml",
+    "kat": "Brennevin",
+    "mengde": 40,
+    "merke": "JC Silver eller Reposado",
+    "navn": "Tequila",
+    "valgfri": false
+   },
+   {
+    "enhet": "ml",
+    "kat": "Frukt & juice",
+    "mengde": 20,
+    "navn": "Limejuice",
+    "valgfri": false
+   },
+   {
+    "enhet": "ml",
+    "kat": "Likør",
+    "mengde": 10,
+    "navn": "Dry Curaçao",
+    "valgfri": false
+   },
+   {
+    "enhet": "ml",
+    "kat": "Sirup",
+    "mengde": 20,
+    "merke": "1:1",
+    "navn": "Mangosirup",
+    "valgfri": false
+   },
+   {
+    "enhet": "",
+    "kat": "Annet",
+    "mengde": "litt",
+    "navn": "Salt",
+    "valgfri": false
+   }
+  ],
+  "kilde": "Margarita Nights (Apple Notater)",
+  "metode": "",
+  "navn": "Mangorita",
+  "notater": "Også kalt Margorita / Margarhytta.\nDobbel porsjon med JC Reposado: Veldig velbalansert! Nam!",
+  "provd": true,
+  "servering": "Served up",
+  "tags": [
+   "margarita",
+   "frukt"
+  ],
+  "teknikk": "Ristet"
+ },
+ "manhattan": {
+  "familie": "Spritforward",
+  "garnityr": "Orange twist eller cherry",
+  "glass": "Coupe",
+  "ingredienser": [
+   {
+    "enhet": "ml",
+    "kat": "Brennevin",
+    "mengde": 60,
+    "navn": "Rye whiskey",
+    "valgfri": false
+   },
+   {
+    "enhet": "ml",
+    "kat": "Vermut & aperitiff",
+    "mengde": 30,
+    "navn": "Søt vermut",
+    "valgfri": false
+   },
+   {
+    "enhet": "dash",
+    "kat": "Bitter",
+    "mengde": 2,
+    "navn": "Angostura bitter",
+    "valgfri": false
+   },
+   {
+    "enhet": "",
+    "kat": "Frukt & juice",
+    "mengde": null,
+    "merke": "twist",
+    "navn": "Appelsin",
+    "valgfri": true
+   },
+   {
+    "enhet": "",
+    "kat": "Frukt & juice",
+    "mengde": null,
+    "merke": "eller cherry",
+    "navn": "Cocktailbær",
+    "valgfri": true
+   }
+  ],
+  "kilde": "Lagt inn 23.10.2026",
+  "metode": "Stir over ice and strain.",
+  "navn": "Manhattan",
+  "notater": "",
+  "provd": true,
+  "samlinger": [
+   "3-ingredient drinks"
+  ],
+  "servering": "Served up",
+  "tags": [
+   "klassiker"
+  ],
+  "teknikk": "Rørt"
+ },
+ "maple-og-soy-sauce-old-fashioned": {
+  "familie": "Old Fashioned",
+  "garnityr": "",
+  "glass": "Rocks",
+  "ingredienser": [
+   {
+    "enhet": "ml",
+    "kat": "Brennevin",
+    "mengde": 60,
+    "navn": "Bourbon",
+    "valgfri": false
+   },
+   {
+    "enhet": "ml",
+    "kat": "Sirup",
+    "mengde": 5,
+    "navn": "Lønnesirup",
+    "valgfri": false
+   },
+   {
+    "enhet": "dråper",
+    "kat": "Bitter",
+    "mengde": "4–5",
+    "navn": "Angostura bitter",
+    "valgfri": false
+   },
+   {
+    "enhet": "dråper",
+    "kat": "Annet",
+    "mengde": 3,
+    "navn": "Soyasaus",
+    "valgfri": false
+   }
+  ],
+  "kilde": "Drinkbibliotek (Apple Notater)",
+  "metode": "",
+  "navn": "Maple & Soy Sauce Old Fashioned",
+  "notater": "",
+  "provd": true,
+  "servering": "On the rocks",
+  "tags": [
+   "rørt"
+  ],
+  "teknikk": "Rørt"
+ },
+ "margaritaskum": {
+  "familie": "Komponenter",
+  "garnityr": "",
+  "glass": "",
+  "ingredienser": [
+   {
+    "enhet": "ml",
+    "kat": "Frukt & juice",
+    "mengde": 150,
+    "navn": "Limejuice",
+    "valgfri": false
+   },
+   {
+    "enhet": "ml",
+    "kat": "Brennevin",
+    "mengde": 100,
+    "merke": "JC Silver",
+    "navn": "Tequila",
+    "valgfri": false
+   },
+   {
+    "enhet": "ml",
+    "kat": "Likør",
+    "mengde": 50,
+    "navn": "Cointreau",
+    "valgfri": false
+   },
+   {
+    "enhet": "ml",
+    "kat": "Sirup",
+    "mengde": 30,
+    "navn": "Sukkerlake",
+    "valgfri": false
+   },
+   {
+    "enhet": "stk",
+    "kat": "Frukt & juice",
+    "mengde": 2,
+    "navn": "Eggehvite",
+    "valgfri": false
+   }
+  ],
+  "kilde": "Margarita Nights (Apple Notater)",
+  "metode": "",
+  "navn": "Margaritaskum",
+  "notater": "Skum til å toppe margaritaer, f.eks. Booze Cruise.\nTasting notes: Skummet kunne fint hatt kun 100 ml lime.",
+  "provd": true,
+  "servering": "",
+  "tags": [
+   "margarita",
+   "topping",
+   "skummende"
+  ],
+  "teknikk": ""
+ },
+ "mezcal-hyll-grape": {
+  "familie": "Margarita",
+  "garnityr": "",
+  "glass": "",
+  "ingredienser": [
+   {
+    "enhet": "ml",
+    "kat": "Brennevin",
+    "mengde": 35,
+    "navn": "Mezcal",
+    "valgfri": false
+   },
+   {
+    "enhet": "ml",
+    "kat": "Sirup",
+    "mengde": 30,
+    "merke": "«hyll» i notatet",
+    "navn": "Hylleblomst",
+    "valgfri": false
+   },
+   {
+    "enhet": "ml",
+    "kat": "Frukt & juice",
+    "mengde": 30,
+    "merke": "«greep»",
+    "navn": "Grapefruktjuice",
+    "valgfri": false
+   },
+   {
+    "enhet": "ml",
+    "kat": "Frukt & juice",
+    "mengde": 15,
+    "navn": "Limejuice",
+    "valgfri": false
+   },
+   {
+    "enhet": "ml",
+    "kat": "Sirup",
+    "mengde": 15,
+    "navn": "Agavesirup",
+    "valgfri": false
+   },
+   {
+    "enhet": "",
+    "kat": "Frukt & juice",
+    "mengde": "litt",
+    "navn": "Chili",
+    "valgfri": false
+   }
+  ],
+  "kilde": "Margarita Nights (Apple Notater)",
+  "metode": "",
+  "navn": "Mezcal, hyll og grape",
+  "notater": "Stod uten navn og fremgangsmåte nederst i notatet. Mengdene antatt i ml.",
+  "provd": true,
+  "servering": "On the rocks",
+  "tags": [
+   "margarita",
+   "mezcal",
+   "utkast"
+  ],
+  "teknikk": "Ristet"
+ },
+ "miss-basil": {
+  "bilde": "images/e9c9b1760e8cd8a40384de8f0e4e50c2.jpg",
+  "familie": "Sour",
+  "fokus": {
+   "x0": 0.18,
+   "x1": 0.77,
+   "y0": 0.41,
+   "y1": 0.93
+  },
+  "garnityr": "",
+  "glass": "",
+  "ingredienser": [
+   {
+    "enhet": "stk",
+    "kat": "Frukt & juice",
+    "mengde": 1,
+    "merke": "1 neve",
+    "navn": "Basilikum",
+    "valgfri": false
+   },
+   {
+    "enhet": "cl",
+    "kat": "Brennevin",
+    "mengde": 4,
+    "navn": "Gin",
+    "valgfri": false
+   },
+   {
+    "enhet": "cl",
+    "kat": "Frukt & juice",
+    "mengde": 3,
+    "navn": "Sitronjuice",
+    "valgfri": false
+   },
+   {
+    "enhet": "cl",
+    "kat": "Sirup",
+    "mengde": 2,
+    "navn": "Sukkerlake",
+    "valgfri": false
+   },
+   {
+    "enhet": "stk",
+    "kat": "Frukt & juice",
+    "mengde": 1,
+    "navn": "Eggehvite",
+    "valgfri": false
+   }
+  ],
+  "kilde": "Drinkbibliotek (Apple Notater)",
+  "metode": "Muddle basilikum og sukkerlake. Putt all væske i shaker med egg. Dry shake. Så shake med is.",
+  "navn": "Miss Basil",
+  "notater": "",
+  "provd": true,
+  "servering": "Served up",
+  "tags": [
+   "urtete",
+   "skummende"
+  ],
+  "teknikk": "Ristet"
+ },
+ "negroni": {
+  "familie": "Spritforward",
+  "garnityr": "",
+  "glass": "Rocks",
+  "ingredienser": [
+   {
+    "enhet": "ml",
+    "kat": "Vermut & aperitiff",
+    "mengde": 30,
+    "merke": "1 part",
+    "navn": "Campari",
+    "valgfri": false
+   },
+   {
+    "enhet": "ml",
+    "kat": "Brennevin",
+    "mengde": 30,
+    "merke": "1 part, dry gin",
+    "navn": "Gin",
+    "valgfri": false
+   },
+   {
+    "enhet": "ml",
+    "kat": "Vermut & aperitiff",
+    "mengde": 30,
+    "merke": "1 part",
+    "navn": "Søt vermut",
+    "valgfri": false
+   }
+  ],
+  "kilde": "Lagt inn 23.10.2026",
+  "metode": "Stir.",
+  "navn": "Negroni",
+  "notater": "",
+  "provd": true,
+  "samlinger": [
+   "3-ingredient drinks"
+  ],
+  "servering": "On the rocks",
+  "tags": [
+   "klassiker",
+   "bitter"
+  ],
+  "teknikk": "Rørt"
+ },
+ "old-fashioned": {
+  "familie": "Old Fashioned",
+  "garnityr": "Orange twist",
+  "glass": "Rocks",
+  "ingredienser": [
+   {
+    "enhet": "ml",
+    "kat": "Brennevin",
+    "mengde": 60,
+    "merke": "Rittenhouse",
+    "navn": "Rye whiskey",
+    "valgfri": false
+   },
+   {
+    "enhet": "ml",
+    "kat": "Sirup",
+    "mengde": 7,
+    "merke": "rich 2:1",
+    "navn": "Demerarasirup",
+    "valgfri": false
+   },
+   {
+    "enhet": "dash",
+    "kat": "Bitter",
+    "mengde": 3,
+    "navn": "Angostura bitter",
+    "valgfri": false
+   },
+   {
+    "enhet": "dråper",
+    "kat": "Annet",
+    "mengde": 3,
+    "navn": "80/20 Saline Solution",
+    "valgfri": false
+   },
+   {
+    "enhet": "",
+    "kat": "Frukt & juice",
+    "mengde": null,
+    "merke": "twist",
+    "navn": "Appelsin",
+    "valgfri": true
+   }
+  ],
+  "kilde": "Drinkbibliotek (Apple Notater)",
+  "metode": "Mix and stir on rocks in the glass.\nOrange peel spritz.",
+  "navn": "Old Fashioned",
+  "notater": "",
+  "provd": true,
+  "servering": "On the rocks",
+  "tags": [
+   "rørt",
+   "klassiker"
+  ],
+  "teknikk": "Rørt"
+ },
+ "old-fashioned-bourbon": {
+  "familie": "Old Fashioned",
+  "garnityr": "Orange twist",
+  "glass": "Rocks",
+  "ingredienser": [
+   {
+    "enhet": "ml",
+    "kat": "Brennevin",
+    "mengde": 60,
+    "navn": "Bourbon",
+    "valgfri": false
+   },
+   {
+    "enhet": "ml",
+    "kat": "Sirup",
+    "mengde": 8,
+    "navn": "Sukkerlake",
+    "valgfri": false
+   },
+   {
+    "enhet": "dash",
+    "kat": "Bitter",
+    "mengde": 2,
+    "navn": "Angostura bitter",
+    "valgfri": false
+   },
+   {
+    "enhet": "",
+    "kat": "Frukt & juice",
+    "mengde": null,
+    "merke": "twist",
+    "navn": "Appelsin",
+    "valgfri": true
+   }
+  ],
+  "kilde": "Lagt inn 23.10.2026",
+  "metode": "Stir over ice.",
+  "navn": "Old Fashioned (bourbon)",
+  "notater": "",
+  "provd": true,
+  "samlinger": [
+   "3-ingredient drinks"
+  ],
+  "servering": "On the rocks",
+  "tags": [
+   "klassiker"
+  ],
+  "teknikk": "Rørt"
+ },
+ "paloma": {
+  "familie": "Highball",
+  "garnityr": "",
+  "glass": "",
+  "ingredienser": [
+   {
+    "enhet": "ml",
+    "kat": "Brennevin",
+    "mengde": 40,
+    "merke": "JC Especial",
+    "navn": "Tequila",
+    "valgfri": false
+   },
+   {
+    "enhet": "ml",
+    "kat": "Frukt & juice",
+    "mengde": 10,
+    "navn": "Limejuice",
+    "valgfri": false
+   },
+   {
+    "enhet": "ml",
+    "kat": "Mixere",
+    "mengde": 80,
+    "merke": "Fever-Tree Pink Grapefruit",
+    "navn": "Grapefruktbrus",
+    "valgfri": false
+   }
+  ],
+  "kilde": "Drinkbibliotek (Apple Notater)",
+  "metode": "Blandes i glasset.",
+  "navn": "Paloma",
+  "notater": "",
+  "provd": true,
+  "servering": "Long",
+  "tags": [
+   "lang",
+   "bygget"
+  ],
+  "teknikk": "Bygget"
+ },
+ "paloma-2": {
+  "familie": "Highball",
+  "garnityr": "Limehjul eller grapefruktskall",
+  "glass": "",
+  "ingredienser": [
+   {
+    "enhet": "ml",
+    "kat": "Brennevin",
+    "mengde": 45,
+    "navn": "Tequila",
+    "valgfri": false
+   },
+   {
+    "enhet": "ml",
+    "kat": "Frukt & juice",
+    "mengde": 20,
+    "navn": "Limejuice",
+    "valgfri": false
+   },
+   {
+    "enhet": "ml",
+    "kat": "Sirup",
+    "mengde": 20,
+    "merke": "50/50 vann og sukker",
+    "navn": "Sukkerlake",
+    "valgfri": false
+   },
+   {
+    "enhet": "topp",
+    "kat": "Mixere",
+    "mengde": null,
+    "merke": "Fever-Tree Pink Grapefruit",
+    "navn": "Grapefruktbrus",
+    "valgfri": false
+   }
+  ],
+  "kilde": "Drinkbibliotek (Apple Notater)",
+  "metode": "Shake shake shake tequila, lime og sukkerlake.\nHell over i et glass med en stor isbit og topp opp med Fever-Tree Pink Grapefruit.",
+  "navn": "Paloma 2",
+  "notater": "",
+  "provd": true,
+  "servering": "Long",
+  "tags": [
+   "lang",
+   "ristet"
+  ],
+  "teknikk": "Ristet"
+ },
+ "paloma-tonic": {
+  "bilde": "images/e30ebd6aa09b4f168135bfade6c37b1c.jpg",
+  "familie": "Highball",
+  "favoritt": true,
+  "fokus": {
+   "x0": 0.23,
+   "x1": 0.82,
+   "y0": 0.39,
+   "y1": 0.93
+  },
+  "garnityr": "",
+  "glass": "",
+  "ingredienser": [
+   {
+    "enhet": "ml",
+    "kat": "Brennevin",
+    "mengde": 45,
+    "navn": "Tequila",
+    "valgfri": false
+   },
+   {
+    "enhet": "ml",
+    "kat": "Frukt & juice",
+    "mengde": 30,
+    "navn": "Grapefruktjuice",
+    "valgfri": false
+   },
+   {
+    "enhet": "ml",
+    "kat": "Frukt & juice",
+    "mengde": 15,
+    "navn": "Limejuice",
+    "valgfri": false
+   },
+   {
+    "enhet": "ml",
+    "kat": "Sirup",
+    "mengde": 20,
+    "navn": "Sukkerlake",
+    "valgfri": false
+   },
+   {
+    "enhet": "topp",
+    "kat": "Mixere",
+    "mengde": null,
+    "merke": "Fever-Tree Mediterranean",
+    "navn": "Tonic",
+    "valgfri": false
+   }
+  ],
+  "kilde": "Drinkbibliotek (Apple Notater)",
+  "metode": "Shake tequila, juice og sukkerlake.\nTopp opp med Fever-Tree Mediterranean Tonic.",
+  "navn": "Paloma Tonic",
+  "notater": "",
+  "provd": true,
+  "servering": "Long",
+  "tags": [
+   "lang",
+   "ristet"
+  ],
+  "teknikk": "Ristet"
+ },
+ "remington-rosemary": {
+  "bilde": "images/e9700a45c6772c2bfa96e8765ef8544a.jpg",
+  "familie": "Margarita",
+  "fokus": {
+   "x0": 0.21,
+   "x1": 0.8,
+   "y0": 0.34,
+   "y1": 0.93
+  },
+  "garnityr": "Rosmarin, saltkant",
+  "glass": "",
+  "ingredienser": [
+   {
+    "enhet": "ml",
+    "kat": "Brennevin",
+    "mengde": 100,
+    "navn": "Mezcal",
+    "valgfri": false
+   },
+   {
+    "enhet": "ml",
+    "kat": "Frukt & juice",
+    "mengde": 60,
+    "navn": "Limejuice",
+    "valgfri": false
+   },
+   {
+    "enhet": "ml",
+    "kat": "Likør",
+    "mengde": 40,
+    "navn": "Dry Curaçao",
+    "valgfri": false
+   },
+   {
+    "enhet": "ml",
+    "kat": "Sirup",
+    "mengde": 20,
+    "merke": "1:1, eller rosmarinsirup",
+    "navn": "Sukkerlake",
+    "valgfri": false
+   },
+   {
+    "enhet": "ml",
+    "kat": "Sirup",
+    "mengde": 20,
+    "navn": "Habanerosirup",
+    "valgfri": false
+   },
+   {
+    "enhet": "",
+    "kat": "Frukt & juice",
+    "mengde": null,
+    "merke": "fersk",
+    "navn": "Rosmarin",
+    "valgfri": false
+   },
+   {
+    "enhet": "dråper",
+    "kat": "Annet",
+    "mengde": 6,
+    "navn": "80/20 Saline Solution",
+    "valgfri": false
+   },
+   {
+    "enhet": "dråper",
+    "kat": "Brennevin",
+    "mengde": 2,
+    "navn": "Habanerovodka",
+    "valgfri": false
+   }
+  ],
+  "kilde": "Margarita Nights (Apple Notater)",
+  "metode": "Muddle rosmarin med sirupene.\nHa oppi is og resten, og rist.\nRøyk glasset, putt oppi is.\nPynt med rosmarin.",
+  "navn": "Remington Rosemary",
+  "notater": "Tasting notes: Voksen og digg drink!! Glemte rosmarin/saltrim! Kan bytte ut simple syrup med rosmarinsirup!\nLitttt for smoky. Røyk glasset litt mindre. Sikkert lurt å røyke kun isbitene i en zip-loc.",
+  "porsjoner": 2,
+  "provd": true,
+  "servering": "On the rocks",
+  "tags": [
+   "margarita",
+   "røyk",
+   "spicy"
+  ],
+  "teknikk": "Ristet"
+ },
+ "rosemary-gin-og-tonic": {
+  "familie": "Highball",
+  "garnityr": "",
+  "glass": "",
+  "ingredienser": [
+   {
+    "enhet": "ml",
+    "kat": "Brennevin",
+    "mengde": 35,
+    "merke": "Tanqueray",
+    "navn": "Gin",
+    "valgfri": false
+   },
+   {
+    "enhet": "ml",
+    "kat": "Annet",
+    "mengde": 5,
+    "merke": "Harahorn Pink Gin, infusert med rosmarin",
+    "navn": "Rosemary Infused Pink Gin",
+    "valgfri": false
+   },
+   {
+    "enhet": "ml",
+    "kat": "Mixere",
+    "mengde": 160,
+    "merke": "Fever-Tree Mediterranean",
+    "navn": "Tonic",
+    "valgfri": false
+   }
+  ],
+  "kilde": "Drinkbibliotek (Apple Notater)",
+  "metode": "",
+  "navn": "Rosemary Gin & Tonic",
+  "notater": "",
+  "oppdatert": "2026-10-22T23:01:09.930Z",
+  "provd": true,
+  "servering": "Long",
+  "tags": [
+   "lang",
+   "bygget"
+  ],
+  "teknikk": "Bygget"
+ },
+ "rusty-nail": {
+  "familie": "Spritforward",
+  "garnityr": "Lemon twist",
+  "glass": "Rocks",
+  "ingredienser": [
+   {
+    "enhet": "ml",
+    "kat": "Brennevin",
+    "mengde": 60,
+    "navn": "Scotch",
+    "valgfri": false
+   },
+   {
+    "enhet": "ml",
+    "kat": "Likør",
+    "mengde": 40,
+    "navn": "Drambuie",
+    "valgfri": false
+   },
+   {
+    "enhet": "dråper",
+    "kat": "Annet",
+    "mengde": 3,
+    "navn": "80/20 Saline Solution",
+    "valgfri": false
+   },
+   {
+    "enhet": "",
+    "kat": "Frukt & juice",
+    "mengde": null,
+    "merke": "twist",
+    "navn": "Sitron",
+    "valgfri": true
+   }
+  ],
+  "kilde": "Drinkbibliotek (Apple Notater)",
+  "metode": "Mix and stir on rocks in the glass. Spritz with lemon.",
+  "navn": "Rusty Nail",
+  "notater": "",
+  "provd": false,
+  "servering": "On the rocks",
+  "tags": [
+   "rørt"
+  ],
+  "teknikk": "Rørt"
+ },
+ "si-guey": {
+  "familie": "Spritforward",
+  "garnityr": "",
+  "glass": "",
+  "ingredienser": [
+   {
+    "enhet": "ml",
+    "kat": "Brennevin",
+    "mengde": 60,
+    "navn": "Tequila",
+    "valgfri": false
+   },
+   {
+    "enhet": "ml",
+    "kat": "Likør",
+    "mengde": 7.5,
+    "navn": "Dry Curaçao",
+    "valgfri": false
+   },
+   {
+    "enhet": "dash",
+    "kat": "Bitter",
+    "mengde": 4,
+    "navn": "Appelsinbitter",
+    "valgfri": false
+   },
+   {
+    "enhet": "",
+    "kat": "Brennevin",
+    "mengde": "float",
+    "merke": "flyt på toppen",
+    "navn": "Scotch",
+    "valgfri": false
+   }
+  ],
+  "kilde": "Drinkbibliotek (Apple Notater)",
+  "metode": "",
+  "navn": "Si Guey",
+  "notater": "",
+  "provd": true,
+  "servering": "On the rocks",
+  "tags": [
+   "rørt"
+  ],
+  "teknikk": "Rørt"
+ },
+ "sidecar": {
+  "familie": "Sour",
+  "garnityr": "Sukkerkant",
+  "glass": "Coupe",
+  "ingredienser": [
+   {
+    "enhet": "ml",
+    "kat": "Brennevin",
+    "mengde": 40,
+    "navn": "Cognac",
+    "valgfri": false
+   },
+   {
+    "enhet": "ml",
+    "kat": "Likør",
+    "mengde": 20,
+    "navn": "Dry Curaçao",
+    "valgfri": false
+   },
+   {
+    "enhet": "ml",
+    "kat": "Frukt & juice",
+    "mengde": 20,
+    "navn": "Sitronjuice",
+    "valgfri": false
+   },
+   {
+    "enhet": "",
+    "kat": "Annet",
+    "mengde": null,
+    "merke": "til sukkerkant",
+    "navn": "Sukker",
+    "valgfri": true
+   }
+  ],
+  "kilde": "Lagt inn 23.10.2026",
+  "metode": "Shake and strain.",
+  "navn": "Sidecar",
+  "notater": "",
+  "provd": true,
+  "samlinger": [
+   "3-ingredient drinks"
+  ],
+  "servering": "Served up",
+  "tags": [
+   "klassiker",
+   "sur"
+  ],
+  "teknikk": "Ristet"
+ },
+ "smugglers-cove-barbados-rum-punch": {
+  "bilde": "images/92b83bfd79a99466d80961040f92ea7f.jpg",
+  "familie": "Punch & Tiki",
+  "favoritt": true,
+  "fokus": {
+   "x0": 0.19,
+   "x1": 0.79,
+   "y0": 0.34,
+   "y1": 0.92
+  },
+  "garnityr": "Revet muskatnøtt",
+  "glass": "",
+  "ingredienser": [
+   {
+    "enhet": "ml",
+    "kat": "Frukt & juice",
+    "mengde": 30,
+    "navn": "Limejuice",
+    "valgfri": false
+   },
+   {
+    "enhet": "ml",
+    "kat": "Sirup",
+    "mengde": 30,
+    "navn": "Sukkerlake",
+    "valgfri": false
+   },
+   {
+    "enhet": "ml",
+    "kat": "Brennevin",
+    "mengde": 60,
+    "merke": "Havana Club 7",
+    "navn": "Mørk rom",
+    "valgfri": false
+   },
+   {
+    "enhet": "dash",
+    "kat": "Bitter",
+    "mengde": 1,
+    "navn": "Angostura bitter",
+    "valgfri": false
+   },
+   {
+    "enhet": "",
+    "kat": "Annet",
+    "mengde": null,
+    "merke": "revet, til garnityr",
+    "navn": "Muskatnøtt",
+    "valgfri": true
+   }
+  ],
+  "kilde": "Drinkbibliotek (Apple Notater)",
+  "metode": "",
+  "navn": "Smuggler's Cove Barbados Rum Punch",
+  "notater": "",
+  "provd": true,
+  "servering": "On the rocks",
+  "tags": [
+   "sur"
+  ],
+  "teknikk": "Ristet"
+ },
+ "spicy-mezcalrita": {
+  "bilde": "images/f0c4d1f7e31953f8fea06416ad7b246b.jpg",
+  "familie": "Margarita",
+  "favoritt": true,
+  "fokus": {
+   "x0": 0.2,
+   "x1": 0.7,
+   "y0": 0.5,
+   "y1": 1
+  },
+  "garnityr": "Limeskive",
+  "glass": "",
+  "ingredienser": [
+   {
+    "enhet": "ml",
+    "kat": "Brennevin",
+    "mengde": 120,
+    "merke": "Montelobos",
+    "navn": "Mezcal",
+    "valgfri": false
+   },
+   {
+    "enhet": "ml",
+    "kat": "Frukt & juice",
+    "mengde": 60,
+    "navn": "Limejuice",
+    "valgfri": false
+   },
+   {
+    "enhet": "ml",
+    "kat": "Likør",
+    "mengde": 60,
+    "navn": "Dry Curaçao",
+    "valgfri": false
+   },
+   {
+    "enhet": "ml",
+    "kat": "Sirup",
+    "mengde": 30,
+    "navn": "Agavesirup",
+    "valgfri": false
+   },
+   {
+    "enhet": "",
+    "kat": "Annet",
+    "mengde": "litt",
+    "navn": "Salt",
+    "valgfri": false
+   }
+  ],
+  "kilde": "Margarita Nights (Apple Notater)",
+  "metode": "",
+  "navn": "Spicy Mezcalrita",
+  "notater": "",
+  "porsjoner": 2,
+  "provd": true,
+  "servering": "On the rocks",
+  "tags": [
+   "margarita",
+   "mezcal",
+   "spicy"
+  ],
+  "teknikk": "Ristet"
+ },
+ "sunday-service": {
+  "bilde": "images/c802dc1c359c63a32a50f671260a05d9.jpg",
+  "familie": "Sour",
+  "fokus": {
+   "x0": 0.19,
+   "x1": 0.83,
+   "y0": 0.39,
+   "y1": 0.93
+  },
+  "garnityr": "Saltet agurk",
+  "glass": "Double rocks, klar isblokk",
+  "ingredienser": [
+   {
+    "enhet": "ml",
+    "kat": "Brennevin",
+    "mengde": 45,
+    "navn": "Tequila",
+    "valgfri": false
+   },
+   {
+    "enhet": "ml",
+    "kat": "Vermut & aperitiff",
+    "mengde": 15,
+    "navn": "Aperol",
+    "valgfri": false
+   },
+   {
+    "enhet": "ml",
+    "kat": "Sirup",
+    "mengde": 22,
+    "navn": "Ingefærsirup",
+    "valgfri": false
+   },
+   {
+    "enhet": "ml",
+    "kat": "Frukt & juice",
+    "mengde": 22,
+    "navn": "Sitronjuice",
+    "valgfri": false
+   },
+   {
+    "enhet": "skiver",
+    "kat": "Frukt & juice",
+    "mengde": 3,
+    "merke": "cucumber coins",
+    "navn": "Agurk",
+    "valgfri": false
+   }
+  ],
+  "kilde": "Drinkbibliotek (Apple Notater)",
+  "metode": "Muddle cucumbers in a shaking tin. Add ingredients and ice and shake. Double strain into a double rocks glass over a clear block of ice.",
+  "navn": "Sunday Service",
+  "notater": "",
+  "provd": true,
+  "servering": "On the rocks",
+  "tags": [
+   "ristet"
+  ],
+  "teknikk": "Ristet"
+ },
+ "tequila-eastside": {
+  "bilde": "images/b3e7a3d63de9863a52749a3f1bfa5072.jpg",
+  "familie": "Sour",
+  "favoritt": true,
+  "fokus": {
+   "x0": 0.03,
+   "x1": 0.86,
+   "y0": 0.17,
+   "y1": 0.82
+  },
+  "garnityr": "Agurk og myntekvist",
+  "glass": "",
+  "ingredienser": [
+   {
+    "enhet": "skiver",
+    "kat": "Frukt & juice",
+    "mengde": 2,
+    "navn": "Agurk",
+    "valgfri": false
+   },
+   {
+    "enhet": "blader",
+    "kat": "Frukt & juice",
+    "mengde": 8,
+    "navn": "Mynte",
+    "valgfri": false
+   },
+   {
+    "enhet": "ml",
+    "kat": "Sirup",
+    "mengde": 20,
+    "navn": "Sukkerlake",
+    "valgfri": false
+   },
+   {
+    "enhet": "ml",
+    "kat": "Frukt & juice",
+    "mengde": 30,
+    "navn": "Limejuice",
+    "valgfri": false
+   },
+   {
+    "enhet": "ml",
+    "kat": "Brennevin",
+    "mengde": 40,
+    "navn": "Tequila",
+    "valgfri": false
+   }
+  ],
+  "kilde": "Drinkbibliotek (Apple Notater)",
+  "metode": "Muddle agurk, mynte og sukkerlake i shakeren.\nTilsett limejuice og tequila.\nShake med is.\nDouble strain.",
+  "navn": "Tequila Eastside",
+  "notater": "",
+  "provd": true,
+  "servering": "On the rocks",
+  "tags": [
+   "frisk",
+   "ristet"
+  ],
+  "teknikk": "Ristet"
+ },
+ "tom-collins": {
+  "familie": "Fizz",
+  "garnityr": "",
+  "glass": "Highball",
+  "ingredienser": [
+   {
+    "enhet": "ml",
+    "kat": "Brennevin",
+    "mengde": 60,
+    "merke": "2 parts",
+    "navn": "Gin",
+    "valgfri": false
+   },
+   {
+    "enhet": "ml",
+    "kat": "Frukt & juice",
+    "mengde": 30,
+    "merke": "1 part",
+    "navn": "Sitronjuice",
+    "valgfri": false
+   },
+   {
+    "enhet": "ml",
+    "kat": "Sirup",
+    "mengde": 30,
+    "merke": "1 part",
+    "navn": "Sukkerlake",
+    "valgfri": false
+   },
+   {
+    "enhet": "topp",
+    "kat": "Mixere",
+    "mengde": null,
+    "merke": "seltzer",
+    "navn": "Soda",
+    "valgfri": false
+   }
+  ],
+  "kilde": "Lagt inn 23.10.2026",
+  "metode": "Build over ice, top with seltzer.",
+  "navn": "Tom Collins",
+  "notater": "",
+  "provd": true,
+  "samlinger": [
+   "3-ingredient drinks"
+  ],
+  "servering": "Long",
+  "tags": [
+   "klassiker",
+   "lang"
+  ],
+  "teknikk": "Bygget"
+ },
+ "whisky-sour": {
+  "familie": "Sour",
+  "garnityr": "",
+  "glass": "",
+  "ingredienser": [
+   {
+    "enhet": "cl",
+    "kat": "Brennevin",
+    "mengde": 4,
+    "merke": "eller annen whisky",
+    "navn": "Bourbon",
+    "valgfri": false
+   },
+   {
+    "enhet": "cl",
+    "kat": "Frukt & juice",
+    "mengde": 2,
+    "navn": "Sitronjuice",
+    "valgfri": false
+   },
+   {
+    "enhet": "cl",
+    "kat": "Sirup",
+    "mengde": 1,
+    "navn": "Sukkerlake",
+    "valgfri": false
+   },
+   {
+    "enhet": "stk",
+    "kat": "Frukt & juice",
+    "mengde": 1,
+    "navn": "Eggehvite",
+    "valgfri": false
+   },
+   {
+    "enhet": "dråper",
+    "kat": "Bitter",
+    "mengde": 3,
+    "merke": "på toppen",
+    "navn": "Angostura bitter",
+    "valgfri": true
+   }
+  ],
+  "kilde": "Drinkbibliotek (Apple Notater)",
+  "metode": "Shake uten is.\nShake med is.\nSil og drypp tre dråper Angostura bitters på toppen av skummet.",
+  "navn": "Whisky Sour",
+  "notater": "",
+  "provd": true,
+  "servering": "Served up",
+  "tags": [
+   "sur",
+   "skummende",
+   "klassiker"
+  ],
+  "teknikk": "Ristet"
+ }
+}
