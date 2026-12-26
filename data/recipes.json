@@ -53,7 +53,7 @@
   "tags": [
    "alkoholfri"
   ],
-  "teknikk": "Ristet"
+  "teknikk": "Shaken"
  },
  "amaretto-gimlet": {
   "familie": "Gimlet",
@@ -97,9 +97,9 @@
   "servering": "Served up",
   "tags": [
    "sur",
-   "ristet"
+   "shaken"
   ],
-  "teknikk": "Ristet"
+  "teknikk": "Shaken"
  },
  "amaretto-sour": {
   "bilde": "images/f3aeff358fb2bd37240563c8b83f4ddb.jpg",
@@ -111,7 +111,7 @@
    "y1": 0.91
   },
   "garnityr": "3 dråper Angostura, cocktailbær og sitronskall",
-  "glass": "Lowball, uten is",
+  "glass": "Rocks, uten is",
   "ingredienser": [
    {
     "enhet": "ml",
@@ -204,7 +204,7 @@
    "sur",
    "skummende"
   ],
-  "teknikk": "Ristet"
+  "teknikk": "Shaken"
  },
  "anejo-amontillado-egg-nog": {
   "familie": "Cremet & dessert",
@@ -349,7 +349,7 @@
    "urtete",
    "skummende"
   ],
-  "teknikk": "Ristet"
+  "teknikk": "Shaken"
  },
  "basilberry-flower": {
   "bilde": "images/845d441e9191dcf3a1906a09b9c6d180.jpg",
@@ -436,7 +436,7 @@
    "urtete",
    "bær"
   ],
-  "teknikk": "Ristet"
+  "teknikk": "Shaken"
  },
  "batanga": {
   "bilde": "images/7117fd7da1eaad6b14a7a76c9bc1199c.jpg",
@@ -562,7 +562,7 @@
    "frukt",
    "spicy"
   ],
-  "teknikk": "Ristet"
+  "teknikk": "Shaken"
  },
  "booze-cruise": {
   "bilde": "images/b562bd9e40cd2e37712a06dba8961f91.jpg",
@@ -625,7 +625,7 @@
    "margarita",
    "skummende"
   ],
-  "teknikk": "Ristet"
+  "teknikk": "Shaken"
  },
  "bright-margarita": {
   "familie": "Margarita",
@@ -687,9 +687,9 @@
   "servering": "On the rocks",
   "tags": [
    "sur",
-   "ristet"
+   "shaken"
   ],
-  "teknikk": "Ristet"
+  "teknikk": "Shaken"
  },
  "bringebaermargarita": {
   "bilde": "images/f24c801008dd72c4263f790b3dcb8b00.jpg",
@@ -759,7 +759,7 @@
    "margarita",
    "frukt"
   ],
-  "teknikk": "Ristet"
+  "teknikk": "Shaken"
  },
  "campari-gin-fizz": {
   "familie": "Fizz",
@@ -767,30 +767,30 @@
   "glass": "",
   "ingredienser": [
    {
-    "enhet": "cl",
+    "enhet": "ml",
     "kat": "Brennevin",
-    "mengde": 4,
+    "mengde": 40,
     "navn": "Gin",
     "valgfri": false
    },
    {
-    "enhet": "cl",
+    "enhet": "ml",
     "kat": "Vermut & aperitiff",
-    "mengde": 2,
+    "mengde": 20,
     "navn": "Campari",
     "valgfri": false
    },
    {
-    "enhet": "cl",
+    "enhet": "ml",
     "kat": "Frukt & juice",
-    "mengde": 2,
+    "mengde": 20,
     "navn": "Sitronjuice",
     "valgfri": false
    },
    {
-    "enhet": "cl",
+    "enhet": "ml",
     "kat": "Sirup",
-    "mengde": 1.5,
+    "mengde": 15,
     "navn": "Sukkerlake",
     "valgfri": false
    },
@@ -819,7 +819,7 @@
    "long",
    "skummende"
   ],
-  "teknikk": "Ristet"
+  "teknikk": "Shaken"
  },
  "campos-de-fresas": {
   "bilde": "images/3a1566fb195a21bcadd350bccfc2da54.jpg",
@@ -890,7 +890,7 @@
    "margarita",
    "frukt"
   ],
-  "teknikk": "Ristet"
+  "teknikk": "Shaken"
  },
  "cranberry-old-fashioned": {
   "bilde": "images/0168d978f162b60e942dc57a50fea2a2.jpg",
@@ -944,10 +944,10 @@
   "provd": true,
   "servering": "On the rocks",
   "tags": [
-   "rørt",
+   "stirred",
    "høst"
   ],
-  "teknikk": "Rørt"
+  "teknikk": "Stirred"
  },
  "cuba-libre": {
   "familie": "Highball",
@@ -994,23 +994,23 @@
   "glass": "",
   "ingredienser": [
    {
-    "enhet": "cl",
+    "enhet": "ml",
     "kat": "Brennevin",
-    "mengde": 6,
+    "mengde": 60,
     "navn": "Mørk rom",
     "valgfri": false
    },
    {
-    "enhet": "cl",
+    "enhet": "ml",
     "kat": "Frukt & juice",
-    "mengde": 3,
+    "mengde": 30,
     "navn": "Limejuice",
     "valgfri": false
    },
    {
-    "enhet": "cl",
+    "enhet": "ml",
     "kat": "Sirup",
-    "mengde": 3,
+    "mengde": 30,
     "merke": "50/50",
     "navn": "Demerarasirup",
     "valgfri": false
@@ -1024,9 +1024,9 @@
   "servering": "Served up",
   "tags": [
    "sur",
-   "ristet"
+   "shaken"
   ],
-  "teknikk": "Ristet"
+  "teknikk": "Shaken"
  },
  "daiquiri-rum-sour": {
   "familie": "Daiquiri",
@@ -1069,7 +1069,7 @@
    "klassiker",
    "sur"
   ],
-  "teknikk": "Ristet"
+  "teknikk": "Shaken"
  },
  "dark-og-stormy": {
   "familie": "Mule & Buck",
@@ -1077,9 +1077,9 @@
   "glass": "",
   "ingredienser": [
    {
-    "enhet": "cl",
+    "enhet": "ml",
     "kat": "Brennevin",
-    "mengde": 6,
+    "mengde": 60,
     "navn": "Mørk rom",
     "valgfri": false
    },
@@ -1111,21 +1111,21 @@
   "teknikk": "Built"
  },
  "dry-martini": {
-  "familie": "Spritforward",
+  "familie": "Spirit-forward",
   "garnityr": "Oliven eller sitron",
-  "glass": "Martiniglass",
+  "glass": "Martini",
   "ingredienser": [
    {
-    "enhet": "cl",
+    "enhet": "ml",
     "kat": "Brennevin",
-    "mengde": 4,
+    "mengde": 40,
     "navn": "Gin",
     "valgfri": false
    },
    {
-    "enhet": "cl",
+    "enhet": "ml",
     "kat": "Vermut & aperitiff",
-    "mengde": 0.5,
+    "mengde": 5,
     "navn": "Tørr vermut",
     "valgfri": false
    },
@@ -1152,10 +1152,10 @@
   "provd": true,
   "servering": "Served up",
   "tags": [
-   "rørt",
+   "stirred",
    "klassiker"
   ],
-  "teknikk": "Rørt"
+  "teknikk": "Stirred"
  },
  "el-diablo": {
   "familie": "Mule & Buck",
@@ -1216,23 +1216,23 @@
     "valgfri": false
    },
    {
-    "enhet": "cl",
+    "enhet": "ml",
     "kat": "Brennevin",
-    "mengde": 4,
+    "mengde": 40,
     "navn": "Gin",
     "valgfri": false
    },
    {
-    "enhet": "cl",
+    "enhet": "ml",
     "kat": "Frukt & juice",
-    "mengde": 1,
+    "mengde": 10,
     "navn": "Limejuice",
     "valgfri": false
    },
    {
-    "enhet": "cl",
+    "enhet": "ml",
     "kat": "Sirup",
-    "mengde": 1,
+    "mengde": 10,
     "navn": "Sukkerlake",
     "valgfri": false
    }
@@ -1245,14 +1245,14 @@
   "servering": "Served up",
   "tags": [
    "urtete",
-   "ristet"
+   "shaken"
   ],
-  "teknikk": "Ristet"
+  "teknikk": "Shaken"
  },
  "gin-basil-smash": {
   "familie": "Smash",
   "garnityr": "",
-  "glass": "Lavt glass",
+  "glass": "Rocks",
   "ingredienser": [
    {
     "enhet": "blader",
@@ -1262,23 +1262,23 @@
     "valgfri": false
    },
    {
-    "enhet": "cl",
+    "enhet": "ml",
     "kat": "Sirup",
-    "mengde": 1,
+    "mengde": 10,
     "navn": "Sukkerlake",
     "valgfri": false
    },
    {
-    "enhet": "cl",
+    "enhet": "ml",
     "kat": "Brennevin",
-    "mengde": 4,
+    "mengde": 40,
     "navn": "Gin",
     "valgfri": false
    },
    {
-    "enhet": "cl",
+    "enhet": "ml",
     "kat": "Frukt & juice",
-    "mengde": 1,
+    "mengde": 10,
     "navn": "Sitronjuice",
     "valgfri": false
    }
@@ -1291,9 +1291,9 @@
   "servering": "On the rocks",
   "tags": [
    "urtete",
-   "ristet"
+   "shaken"
   ],
-  "teknikk": "Ristet"
+  "teknikk": "Shaken"
  },
  "gin-gimlet": {
   "familie": "Gimlet",
@@ -1330,14 +1330,14 @@
   "servering": "Served up",
   "tags": [
    "sur",
-   "ristet"
+   "shaken"
   ],
-  "teknikk": "Ristet"
+  "teknikk": "Shaken"
  },
  "gin-gin-mule": {
   "familie": "Mule & Buck",
   "garnityr": "",
-  "glass": "Kobberkopp",
+  "glass": "Copper mug",
   "ingredienser": [
    {
     "enhet": "blader",
@@ -1348,30 +1348,30 @@
     "valgfri": false
    },
    {
-    "enhet": "cl",
+    "enhet": "ml",
     "kat": "Frukt & juice",
-    "mengde": 1,
+    "mengde": 10,
     "navn": "Limejuice",
     "valgfri": false
    },
    {
-    "enhet": "cl",
+    "enhet": "ml",
     "kat": "Sirup",
-    "mengde": 1,
+    "mengde": 10,
     "navn": "Sukkerlake",
     "valgfri": false
    },
    {
-    "enhet": "cl",
+    "enhet": "ml",
     "kat": "Brennevin",
-    "mengde": 4,
+    "mengde": 40,
     "navn": "Gin",
     "valgfri": false
    },
    {
-    "enhet": "cl",
+    "enhet": "ml",
     "kat": "Mixere",
-    "mengde": 4,
+    "mengde": 40,
     "navn": "Ingefærøl",
     "valgfri": false
    }
@@ -1425,23 +1425,23 @@
   "glass": "",
   "ingredienser": [
    {
-    "enhet": "cl",
+    "enhet": "ml",
     "kat": "Brennevin",
-    "mengde": 4,
+    "mengde": 40,
     "navn": "Gin",
     "valgfri": false
    },
    {
-    "enhet": "cl",
+    "enhet": "ml",
     "kat": "Frukt & juice",
-    "mengde": 2,
+    "mengde": 20,
     "navn": "Sitronjuice",
     "valgfri": false
    },
    {
-    "enhet": "cl",
+    "enhet": "ml",
     "kat": "Sirup",
-    "mengde": 1,
+    "mengde": 10,
     "navn": "Sukkerlake",
     "valgfri": false
    },
@@ -1471,7 +1471,7 @@
    "sur",
    "skummende"
   ],
-  "teknikk": "Ristet"
+  "teknikk": "Shaken"
  },
  "ginfusion": {
   "bilde": "images/e382636fca9a37de220766c72261c981.jpg",
@@ -1549,17 +1549,17 @@
   "glass": "",
   "ingredienser": [
    {
-    "enhet": "cl",
+    "enhet": "ml",
     "kat": "Brennevin",
-    "mengde": 4,
+    "mengde": 40,
     "merke": "Hendrick's eller Tanqueray No. 10",
     "navn": "Gin",
     "valgfri": false
    },
    {
-    "enhet": "cl",
+    "enhet": "ml",
     "kat": "Frukt & juice",
-    "mengde": 2,
+    "mengde": 20,
     "navn": "Grapefruktjuice",
     "valgfri": false
    },
@@ -1667,9 +1667,9 @@
   "servering": "Served up",
   "tags": [
    "sur",
-   "ristet"
+   "shaken"
   ],
-  "teknikk": "Ristet"
+  "teknikk": "Shaken"
  },
  "high-five": {
   "bilde": "images/1b6935cd76344cfb77f505264353938c.jpg",
@@ -1726,9 +1726,9 @@
   "provd": true,
   "servering": "On the rocks",
   "tags": [
-   "ristet"
+   "shaken"
   ],
-  "teknikk": "Ristet"
+  "teknikk": "Shaken"
  },
  "i-spilled-mango-on-my-linens": {
   "bilde": "images/d161151cc1ff23117099c2d94084ee70.jpg",
@@ -1798,7 +1798,7 @@
    "frisk",
    "frukt"
   ],
-  "teknikk": "Ristet"
+  "teknikk": "Shaken"
  },
  "lemon-pie-cocktail": {
   "bilde": "images/c56ca151d06ac82c9c66b2dcae3bdb69.jpg",
@@ -1853,7 +1853,7 @@
    "kremet",
    "dessert"
   ],
-  "teknikk": "Ristet"
+  "teknikk": "Shaken"
  },
  "mango-furioso": {
   "bilde": "images/81b503c6109586589c955acf699d9871.jpg",
@@ -1929,7 +1929,7 @@
    "frukt",
    "spicy"
   ],
-  "teknikk": "Ristet"
+  "teknikk": "Shaken"
  },
  "mangorita": {
   "bilde": "images/2ec4fd4717b36af44fb0b68de154f15a.jpg",
@@ -1991,11 +1991,11 @@
    "margarita",
    "frukt"
   ],
-  "teknikk": "Ristet"
+  "teknikk": "Shaken"
  },
  "manhattan": {
-  "familie": "Spritforward",
-  "garnityr": "Orange twist eller cherry",
+  "familie": "Spirit-forward",
+  "garnityr": "Orange twist eller cocktailbær",
   "glass": "Coupe",
   "ingredienser": [
    {
@@ -2048,7 +2048,7 @@
   "tags": [
    "klassiker"
   ],
-  "teknikk": "Rørt"
+  "teknikk": "Stirred"
  },
  "maple-og-soy-sauce-old-fashioned": {
   "familie": "Old Fashioned",
@@ -2091,9 +2091,9 @@
   "provd": true,
   "servering": "On the rocks",
   "tags": [
-   "rørt"
+   "stirred"
   ],
-  "teknikk": "Rørt"
+  "teknikk": "Stirred"
  },
  "margaritaskum": {
   "familie": "Komponenter",
@@ -2211,7 +2211,7 @@
    "mezcal",
    "utkast"
   ],
-  "teknikk": "Ristet"
+  "teknikk": "Shaken"
  },
  "miss-basil": {
   "bilde": "images/e9c9b1760e8cd8a40384de8f0e4e50c2.jpg",
@@ -2234,23 +2234,23 @@
     "valgfri": false
    },
    {
-    "enhet": "cl",
+    "enhet": "ml",
     "kat": "Brennevin",
-    "mengde": 4,
+    "mengde": 40,
     "navn": "Gin",
     "valgfri": false
    },
    {
-    "enhet": "cl",
+    "enhet": "ml",
     "kat": "Frukt & juice",
-    "mengde": 3,
+    "mengde": 30,
     "navn": "Sitronjuice",
     "valgfri": false
    },
    {
-    "enhet": "cl",
+    "enhet": "ml",
     "kat": "Sirup",
-    "mengde": 2,
+    "mengde": 20,
     "navn": "Sukkerlake",
     "valgfri": false
    },
@@ -2272,10 +2272,10 @@
    "urtete",
    "skummende"
   ],
-  "teknikk": "Ristet"
+  "teknikk": "Shaken"
  },
  "negroni": {
-  "familie": "Spritforward",
+  "familie": "Spirit-forward",
   "garnityr": "",
   "glass": "Rocks",
   "ingredienser": [
@@ -2317,7 +2317,7 @@
    "klassiker",
    "bitter"
   ],
-  "teknikk": "Rørt"
+  "teknikk": "Stirred"
  },
  "old-fashioned": {
   "familie": "Old Fashioned",
@@ -2370,10 +2370,10 @@
   "provd": true,
   "servering": "On the rocks",
   "tags": [
-   "rørt",
+   "stirred",
    "klassiker"
   ],
-  "teknikk": "Rørt"
+  "teknikk": "Stirred"
  },
  "old-fashioned-bourbon": {
   "familie": "Old Fashioned",
@@ -2422,7 +2422,7 @@
   "tags": [
    "klassiker"
   ],
-  "teknikk": "Rørt"
+  "teknikk": "Stirred"
  },
  "paloma": {
   "familie": "Highball",
@@ -2509,9 +2509,9 @@
   "servering": "Long",
   "tags": [
    "long",
-   "ristet"
+   "shaken"
   ],
-  "teknikk": "Ristet"
+  "teknikk": "Shaken"
  },
  "paloma-tonic": {
   "bilde": "images/e30ebd6aa09b4f168135bfade6c37b1c.jpg",
@@ -2571,9 +2571,9 @@
   "servering": "Long",
   "tags": [
    "long",
-   "ristet"
+   "shaken"
   ],
-  "teknikk": "Ristet"
+  "teknikk": "Shaken"
  },
  "remington-rosemary": {
   "bilde": "images/e9700a45c6772c2bfa96e8765ef8544a.jpg",
@@ -2658,7 +2658,7 @@
    "røyk",
    "spicy"
   ],
-  "teknikk": "Ristet"
+  "teknikk": "Shaken"
  },
  "rosemary-gin-og-tonic": {
   "familie": "Highball",
@@ -2704,7 +2704,7 @@
   "teknikk": "Built"
  },
  "rusty-nail": {
-  "familie": "Spritforward",
+  "familie": "Spirit-forward",
   "garnityr": "Lemon twist",
   "glass": "Rocks",
   "ingredienser": [
@@ -2745,12 +2745,12 @@
   "provd": false,
   "servering": "On the rocks",
   "tags": [
-   "rørt"
+   "stirred"
   ],
-  "teknikk": "Rørt"
+  "teknikk": "Stirred"
  },
  "si-guey": {
-  "familie": "Spritforward",
+  "familie": "Spirit-forward",
   "garnityr": "",
   "glass": "",
   "ingredienser": [
@@ -2791,9 +2791,9 @@
   "provd": true,
   "servering": "On the rocks",
   "tags": [
-   "rørt"
+   "stirred"
   ],
-  "teknikk": "Rørt"
+  "teknikk": "Stirred"
  },
  "sidecar": {
   "familie": "Sour",
@@ -2843,7 +2843,7 @@
    "klassiker",
    "sur"
   ],
-  "teknikk": "Ristet"
+  "teknikk": "Shaken"
  },
  "smugglers-cove-barbados-rum-punch": {
   "bilde": "images/92b83bfd79a99466d80961040f92ea7f.jpg",
@@ -2905,7 +2905,7 @@
   "tags": [
    "sur"
   ],
-  "teknikk": "Ristet"
+  "teknikk": "Shaken"
  },
  "spicy-mezcalrita": {
   "bilde": "images/f0c4d1f7e31953f8fea06416ad7b246b.jpg",
@@ -2969,7 +2969,7 @@
    "mezcal",
    "spicy"
   ],
-  "teknikk": "Ristet"
+  "teknikk": "Shaken"
  },
  "sunday-service": {
   "bilde": "images/c802dc1c359c63a32a50f671260a05d9.jpg",
@@ -3027,9 +3027,9 @@
   "provd": true,
   "servering": "On the rocks",
   "tags": [
-   "ristet"
+   "shaken"
   ],
-  "teknikk": "Ristet"
+  "teknikk": "Shaken"
  },
  "tequila-eastside": {
   "bilde": "images/b3e7a3d63de9863a52749a3f1bfa5072.jpg",
@@ -3088,9 +3088,9 @@
   "servering": "On the rocks",
   "tags": [
    "frisk",
-   "ristet"
+   "shaken"
   ],
-  "teknikk": "Ristet"
+  "teknikk": "Shaken"
  },
  "tom-collins": {
   "familie": "Fizz",
@@ -3151,24 +3151,24 @@
   "glass": "",
   "ingredienser": [
    {
-    "enhet": "cl",
+    "enhet": "ml",
     "kat": "Brennevin",
-    "mengde": 4,
+    "mengde": 40,
     "merke": "eller annen whisky",
     "navn": "Bourbon",
     "valgfri": false
    },
    {
-    "enhet": "cl",
+    "enhet": "ml",
     "kat": "Frukt & juice",
-    "mengde": 2,
+    "mengde": 20,
     "navn": "Sitronjuice",
     "valgfri": false
    },
    {
-    "enhet": "cl",
+    "enhet": "ml",
     "kat": "Sirup",
-    "mengde": 1,
+    "mengde": 10,
     "navn": "Sukkerlake",
     "valgfri": false
    },
@@ -3199,6 +3199,6 @@
    "skummende",
    "klassiker"
   ],
-  "teknikk": "Ristet"
+  "teknikk": "Shaken"
  }
 }

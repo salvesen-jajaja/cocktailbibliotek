@@ -407,7 +407,7 @@ html,body{overflow-x:clip;overscroll-behavior-x:none}
 <script src="store.js"></script>
 <script>
 const CATS = ["Brennevin","Likør","Vermut & aperitiff","Bitter","Sirup","Frukt & juice","Mixere","Garnish","Annet"];
-const UNITS = ["cl","ml","g","dash","dråper","bs","ts","stk","skiver","blader","skvett","topp",""];
+const UNITS = ["ml","cl","g","dash","dråper","bs","ts","stk","skiver","blader","skvett","topp",""];
 const PRESETS = {
   "Brennevin":["Gin","Rosa gin","Vodka","Lys rom","Mørk rom","Bourbon","Rye whiskey","Scotch","Tequila","Mezcal","Cognac","Akevitt"],
   "Likør":["Triple sec","Dry Curaçao","Cointreau","Kaffelikør","Maraschino","Amaretto","Drambuie","Crème de cassis","Grønn Chartreuse"],
@@ -500,13 +500,13 @@ function renderFilters(){
   $("#filters").innerHTML=chips.map(([id,l,n])=>`<button class="chip" data-f="${esc(id)}" aria-pressed="${state.filter===id}">${esc(l)}<span class="n">${n}</span></button>`).join("");
 }
 const GROUPS={
-  familie:{navn:"Familie",felt:"familie",orden:["Margarita","Sour","Daiquiri","Gimlet","Smash","Fizz","Highball","Mule & Buck","Old Fashioned","Spritforward","Punch & Tiki","Cremet & dessert","Komponenter","Infusjoner"],
-    beskr:{"Margarita":"Tequila eller mezcal, lime og appelsinlikør, med alle variantene","Sour":"Sprit, sitrus og sødme, ofte med eggehvite","Daiquiri":"Rom, lime og sukker","Gimlet":"Gin og lime, ristet og silt","Smash":"Muddlede urter, sitrus og sprit","Fizz":"En sour toppet med soda","Highball":"Sprit og mixer over is i høyt glass","Mule & Buck":"Sprit, lime og ingefærøl","Old Fashioned":"Sprit, sukker og bitter, rørt over is","Spritforward":"Rørte drinker der spriten bærer","Punch & Tiki":"Rom, sitrus, sukker og krydder","Cremet & dessert":"Fløte eller likør i hovedrollen","Komponenter":"Skum, sirup og annet som brukes i andre drinker","Infusjoner":"Hjemmelaget sprit med smak av frukt, urter eller krydder"}},
+  familie:{navn:"Familie",felt:"familie",orden:["Margarita","Sour","Daiquiri","Gimlet","Smash","Fizz","Highball","Mule & Buck","Old Fashioned","Spirit-forward","Punch & Tiki","Cremet & dessert","Komponenter","Infusjoner"],
+    beskr:{"Margarita":"Tequila eller mezcal, lime og appelsinlikør, med alle variantene","Sour":"Sprit, sitrus og sødme, ofte med eggehvite","Daiquiri":"Rom, lime og sukker","Gimlet":"Gin og lime, ristet og silt","Smash":"Muddlede urter, sitrus og sprit","Fizz":"En sour toppet med soda","Highball":"Sprit og mixer over is i høyt glass","Mule & Buck":"Sprit, lime og ingefærøl","Old Fashioned":"Sprit, sukker og bitter, rørt over is","Spirit-forward":"Rørte drinker der spriten bærer","Punch & Tiki":"Rom, sitrus, sukker og krydder","Cremet & dessert":"Fløte eller likør i hovedrollen","Komponenter":"Skum, sirup og annet som brukes i andre drinker","Infusjoner":"Hjemmelaget sprit med smak av frukt, urter eller krydder"}},
   servering:{navn:"Servering",felt:"servering",orden:["Served up","On the rocks","Long"],
     beskr:{"Served up":"Silt uten is, i coupe, stettglass eller kjølt lavt glass","On the rocks":"Over is i lavt glass","Long":"Høyt glass, toppet med mixer"}},
   sprit:{navn:"Sprit",felt:null,orden:[],beskr:{"Mocktails":"Alkoholfrie drinker"}},
-  teknikk:{navn:"Teknikk",felt:"teknikk",orden:["Ristet","Rørt","Built"],
-    beskr:{"Ristet":"Shakes med is","Rørt":"Røres med is i blandeglass eller i glasset","Built":"Bygges rett i glasset"}},
+  teknikk:{navn:"Teknikk",felt:"teknikk",orden:["Shaken","Stirred","Built"],
+    beskr:{"Shaken":"Ristes med is","Stirred":"Røres med is i blandeglass eller i glasset","Built":"Bygges rett i glasset"}},
   samling:{navn:"Samling",felt:"samlinger",orden:["3-ingredient drinks"],beskr:{"3-ingredient drinks":"Klassikere med tre hovedingredienser"}},
   ingen:{navn:"Ingen",felt:null,orden:[],beskr:{}}
 };
@@ -608,7 +608,7 @@ function ingRow(i={},idx){
   return `<div class="ingrow" data-row>
     <input class="input" list="ing-list" placeholder="Ingrediens" value="${esc(i.navn||"")}" id="in-n-${idx}" aria-label="Ingrediens">
     <input class="input" inputmode="decimal" placeholder="Mengde" value="${esc(i.mengde==null?"":String(i.mengde).replace(".",","))}" id="in-a-${idx}" aria-label="Mengde">
-    <select class="input" id="in-u-${idx}" aria-label="Enhet">${UNITS.map(u=>`<option value="${u}" ${((i.enhet??"cl")===u)?"selected":""}>${u||"–"}</option>`).join("")}</select>
+    <select class="input" id="in-u-${idx}" aria-label="Enhet">${UNITS.map(u=>`<option value="${u}" ${((i.enhet??"ml")===u)?"selected":""}>${u||"–"}</option>`).join("")}</select>
     <button type="button" class="iconbtn rm" data-act="rmrow" aria-label="Fjern ingrediens">✕</button>
     <select class="input cat" id="in-c-${idx}" aria-label="Kategori">${CATS.map(c=>`<option ${((i.kat||catOf(i.navn||""))===c)?"selected":""}>${c}</option>`).join("")}</select>
     <input class="input merkein" id="in-m-${idx}" placeholder="Merke / notat" value="${esc(i.merke||"")}" aria-label="Merke eller notat">
