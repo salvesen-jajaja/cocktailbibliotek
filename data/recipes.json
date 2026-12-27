@@ -173,11 +173,12 @@
     "valgfri": false
    },
    {
-    "enhet": "dråper",
+    "enhet": "stk",
     "kat": "Annet",
-    "mengde": 3,
-    "navn": "Foamee",
-    "valgfri": false
+    "mengde": "3 dråper / 1",
+    "navn": "Foamee / Eggehvite",
+    "valgfri": false,
+    "type": "Eggehvite"
    },
    {
     "enhet": "dråper",
