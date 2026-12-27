@@ -434,9 +434,10 @@ function toast(t){const el=$("#toast");el.textContent=t;el.hidden=false;clearTim
 function required(r){return (r.ingredienser||[]).filter(i=>!i.valgfri && i.navn)}
 /* Alternativer: «Dry Curaçao» med alternativene «Cointreau eller triple sec» teller som tilgjengelig hvis du har en av dem. */
 const altKeys=i=>String(i.forslag||"").split(/,|\/|\beller\b/).map(key).filter(Boolean);
-function hasIng(i){return state.have.has(key(i.navn))||altKeys(i).some(x=>state.have.has(x))}
+/* Et testet produkt («JC Silver») har også en type («Tequila»): har du typen hjemme, kan drinken lages. */
+function hasIng(i){return state.have.has(key(i.navn))||(i.type&&state.have.has(key(i.type)))||altKeys(i).some(x=>state.have.has(x))}
 function missing(r){return required(r).filter(i=>!hasIng(i))}
-function baseOf(r){const ing=r.ingredienser||[];const b=ing.find(i=>i.kat==="Brennevin");if(r.base)return r.base;if(b)return b.navn;
+function baseOf(r){const ing=r.ingredienser||[];const b=ing.find(i=>i.kat==="Brennevin");if(r.base)return r.base;if(b)return b.type||b.navn;
   return (r.tags||[]).some(t=>/alkoholfri|mocktail/i.test(t))||!ing.some(i=>["Likør","Vermut & aperitiff"].includes(i.kat))?"Mocktails":""}
 function catOf(name){
   const k=key(name);
@@ -477,7 +478,7 @@ function inferType(name){
 function catalog(){
   const m=new Map(); // key -> {navn, kat, uses}
   const put=(navn,kat)=>{const k=key(navn);if(!k)return;if(!m.has(k))m.set(k,{navn,kat:kat||catOf(navn),uses:0});};
-  for(const r of state.recipes) for(const i of r.ingredienser||[]){ put(i.navn,i.kat); if(!i.valgfri) m.get(key(i.navn)).uses++; }
+  for(const r of state.recipes) for(const i of r.ingredienser||[]){ const nm=i.type||i.navn; put(nm,i.kat); if(!i.valgfri) m.get(key(nm)).uses++; }
   for(const c of state.custom) put(c.navn,c.kat);
   for(const c of CATS) for(const p of PRESETS[c]) put(p,c);
   return m;
@@ -487,7 +488,7 @@ function catalog(){
 function filtered(){
   const q=key(state.q);
   let list=state.recipes.slice().sort((a,b)=>a.navn.localeCompare(b.navn,"nb"));
-  if(q) list=list.filter(r=>[r.navn,r.base,r.glass,r.garnityr,r.notater,(r.tags||[]).join(" "),(r.ingredienser||[]).map(i=>i.navn).join(" ")].join(" ").toLowerCase().includes(q));
+  if(q) list=list.filter(r=>[r.navn,r.base,r.glass,r.garnityr,r.notater,(r.tags||[]).join(" "),(r.ingredienser||[]).map(i=>[i.navn,i.type,i.forslag].join(" ")).join(" ")].join(" ").toLowerCase().includes(q));
   const f=state.filter;
   if(f==="klar") list=list.filter(r=>missing(r).length===0);
   else if(f==="nesten") list=list.filter(r=>missing(r).length===1);
@@ -577,7 +578,7 @@ function showRecipe(id){
   const rows=(r.ingredienser||[]).map(i=>{
     const has=hasIng(i);
     const a=(typeof i.mengde==="number")?fmt(i.mengde*serv/(r.porsjoner||1)):(i.mengde||"");
-    return `<tr><td class="amt">${esc(a)} ${esc(i.enhet||"")}</td><td>${esc(i.navn)}${i.merke?` <span class="merke">· ${esc(i.merke)}</span>`:""}${i.forslag?`<span class="forslag">eller ${esc(i.forslag)}</span>`:""}${i.valgfri?` <span class="opt">(valgfri)</span>`:""}${onList(key(i.navn),i.navn)?`<span class="onlist">På ${STORES[(state.shop.find(x=>!x.kjopt&&(x.key===key(i.navn)||key(x.navn)===key(i.navn)))||{}).sted||"butikk"].toLowerCase()}-listen</span>`:""}${(()=>{const fl=flasksOf(key(i.navn));const alt=fl.length?[]:altKeys(i).flatMap(flasksOf);return fl.length?`<span class="inbar">I barskapet: ${esc(fl.map(f=>f.navn).join(", "))}</span>`:alt.length?`<span class="inbar">I barskapet (alternativ): ${esc(alt.map(f=>f.navn).join(", "))}</span>`:""})()}</td><td class="have">${(()=>{const k=key(i.navn),ol=onList(k,i.navn);const lab=ol?`${i.navn} står på handlelisten. Trykk for å fjerne.`:`Legg ${i.navn} på handlelisten`;
+    return `<tr><td class="amt">${esc(a)} ${esc(i.enhet||"")}</td><td>${esc(i.navn)}${i.merke?` <span class="merke">· ${esc(i.merke)}</span>`:""}${i.forslag?`<span class="forslag">eller ${esc(i.forslag)}</span>`:""}${i.valgfri?` <span class="opt">(valgfri)</span>`:""}${onList(key(i.navn),i.navn)?`<span class="onlist">På ${STORES[(state.shop.find(x=>!x.kjopt&&(x.key===key(i.navn)||key(x.navn)===key(i.navn)))||{}).sted||"butikk"].toLowerCase()}-listen</span>`:""}${(()=>{const fl=flasksOf(key(i.navn)).concat(i.type?flasksOf(key(i.type)):[]);const alt=fl.length?[]:altKeys(i).flatMap(flasksOf);return fl.length?`<span class="inbar">I barskapet: ${esc(fl.map(f=>f.navn).join(", "))}</span>`:alt.length?`<span class="inbar">I barskapet (alternativ): ${esc(alt.map(f=>f.navn).join(", "))}</span>`:""})()}</td><td class="have">${(()=>{const k=key(i.type||i.navn),ol=onList(k,i.navn)||onList(key(i.navn),i.navn);const lab=ol?`${i.navn} står på handlelisten. Trykk for å fjerne.`:`Legg ${i.navn} på handlelisten`;
       const cart=has?"":`<button class="dotbtn cart${ol?" on":""}${popKey===k?" pop":""}" data-dot="${esc(k)}" data-navn="${esc(i.navn)}" aria-pressed="${ol}" aria-label="${esc(lab)}" title="${esc(lab)}">${ol?`<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 3h2.2l2 9.2h8.6L17 6H5.2Z" fill="currentColor" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M8.4 8.6l1.6 1.6 3-3" fill="none" stroke="var(--surface)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="7.6" cy="16" r="1.4" fill="currentColor"/><circle cx="13.6" cy="16" r="1.4" fill="currentColor"/></svg>`:`<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 3h2.2l2 9.2h8.6L17 6H5.2" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><circle cx="7.6" cy="16" r="1.4" fill="currentColor"/><circle cx="13.6" cy="16" r="1.4" fill="currentColor"/></svg>`}</button>`;
       const hl=`${has?"Har":"Har ikke"} ${i.navn}. Trykk for å endre.`;
       return `<div class="hv">${cart}<button class="dotbtn" data-hv="${esc(k)}" aria-pressed="${has}" aria-label="${esc(hl)}" title="${esc(hl)}"><span class="dot ${has?"":(i.valgfri?"opt":"miss")}"></span></button></div>`})()}</td></tr>`}).join("");
@@ -610,7 +611,7 @@ function showRecipe(id){
 
 /* ---------- edit form ---------- */
 function ingRow(i={},idx){
-  return `<div class="ingrow" data-row>
+  return `<div class="ingrow" data-row data-type="${esc(i.type||"")}" data-orig="${esc(i.navn||"")}">
     <input class="input" list="ing-list" placeholder="Ingrediens" value="${esc(i.navn||"")}" id="in-n-${idx}" aria-label="Ingrediens">
     <input class="input" inputmode="decimal" placeholder="Mengde" value="${esc(i.mengde==null?"":String(i.mengde).replace(".",","))}" id="in-a-${idx}" aria-label="Mengde">
     <select class="input" id="in-u-${idx}" aria-label="Enhet">${UNITS.map(u=>`<option value="${u}" ${((i.enhet??"ml")===u)?"selected":""}>${u||"–"}</option>`).join("")}</select>
@@ -670,6 +671,7 @@ function readForm(){
     const raw=a.value.trim().replace(",","."); const num=raw===""?null:(isNaN(Number(raw))?a.value.trim():Number(raw));
     const ing={navn:n.value.trim(),mengde:num,enhet:u.value,kat:c.value,valgfri:o.checked};
     if(m.value.trim()) ing.merke=m.value.trim(); const fz=row.querySelector(".forslagin"); if(fz&&fz.value.trim()) ing.forslag=fz.value.trim();
+    if(row.dataset.type&&ing.navn===row.dataset.orig) ing.type=row.dataset.type;
     return ing;
   }).filter(i=>i.navn);
   const tags=$("#f-tags").value.split(",").map(s=>s.trim()).filter(Boolean);

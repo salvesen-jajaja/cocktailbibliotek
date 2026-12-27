@@ -117,9 +117,10 @@
     "enhet": "ml",
     "kat": "Likør",
     "mengde": 60,
-    "merke": "Disaronno",
-    "navn": "Amaretto",
-    "valgfri": false
+    "navn": "Disaronno",
+    "valgfri": false,
+    "type": "Amaretto",
+    "forslag": "Lazzaroni / Luxardo Amaretto"
    },
    {
     "enhet": "ml",
@@ -141,9 +142,11 @@
     "enhet": "ml",
     "kat": "Likør",
     "mengde": 5,
-    "merke": "Luxardo, kan skippes",
-    "navn": "Maraschino",
-    "valgfri": true
+    "merke": "kan skippes",
+    "navn": "Luxardo Maraschino",
+    "valgfri": true,
+    "type": "Maraschino",
+    "forslag": "Maraska"
    },
    {
     "enhet": "ml",
@@ -157,9 +160,10 @@
     "enhet": "dash",
     "kat": "Bitter",
     "mengde": 2,
-    "merke": "Angostura Orange",
-    "navn": "Appelsinbitter",
-    "valgfri": false
+    "navn": "Angostura Orange",
+    "valgfri": false,
+    "type": "Appelsinbitter",
+    "forslag": "Regans' / Fee Brothers"
    },
    {
     "enhet": "dråper",
@@ -389,9 +393,10 @@
     "enhet": "ml",
     "kat": "Likør",
     "mengde": 10,
-    "merke": "St-Germain",
-    "navn": "Hylleblomstlikør",
-    "valgfri": false
+    "navn": "St-Germain",
+    "valgfri": false,
+    "type": "Hylleblomstlikør",
+    "forslag": "Edinburgh Elderflower Liqueur"
    },
    {
     "enhet": "ml",
@@ -509,9 +514,10 @@
     "enhet": "ml",
     "kat": "Brennevin",
     "mengde": 120,
-    "merke": "JC Silver",
-    "navn": "Tequila",
-    "valgfri": false
+    "navn": "JC Silver",
+    "valgfri": false,
+    "type": "Tequila",
+    "forslag": "Pasote Blanco / Olmeca Altos Plata"
    },
    {
     "enhet": "ml",
@@ -582,9 +588,10 @@
     "enhet": "ml",
     "kat": "Brennevin",
     "mengde": 80,
-    "merke": "JC Silver",
-    "navn": "Tequila",
-    "valgfri": false
+    "navn": "JC Silver",
+    "valgfri": false,
+    "type": "Tequila",
+    "forslag": "Pasote Blanco / Olmeca Altos Plata"
    },
    {
     "enhet": "ml",
@@ -711,9 +718,10 @@
     "enhet": "ml",
     "kat": "Brennevin",
     "mengde": 40,
-    "merke": "JC Silver",
-    "navn": "Tequila",
-    "valgfri": false
+    "navn": "JC Silver",
+    "valgfri": false,
+    "type": "Tequila",
+    "forslag": "Pasote Blanco / Olmeca Altos Plata"
    },
    {
     "enhet": "",
@@ -842,9 +850,10 @@
     "enhet": "ml",
     "kat": "Brennevin",
     "mengde": 80,
-    "merke": "JC Reposado",
-    "navn": "Tequila",
-    "valgfri": false
+    "navn": "JC Reposado",
+    "valgfri": false,
+    "type": "Tequila",
+    "forslag": "Olmeca Altos Reposado / Pasote Reposado"
    },
    {
     "enhet": "ml",
@@ -1495,9 +1504,10 @@
     "enhet": "ml",
     "kat": "Brennevin",
     "mengde": 400,
-    "merke": "Lyng",
-    "navn": "Gin",
-    "valgfri": false
+    "navn": "Lyng Gin",
+    "valgfri": false,
+    "type": "Gin",
+    "forslag": "Tanqueray London Dry / Harahorn"
    },
    {
     "enhet": "stk",
@@ -1558,9 +1568,10 @@
     "enhet": "ml",
     "kat": "Brennevin",
     "mengde": 40,
-    "merke": "Hendrick's eller Tanqueray No. 10",
-    "navn": "Gin",
-    "valgfri": false
+    "navn": "Hendrick's",
+    "valgfri": false,
+    "type": "Gin",
+    "forslag": "Tanqueray No. 10 / Harahorn"
    },
    {
     "enhet": "ml",
@@ -1573,9 +1584,10 @@
     "enhet": "ml",
     "kat": "Mixere",
     "mengde": 200,
-    "merke": "Fever-Tree Elderflower",
-    "navn": "Tonic",
-    "valgfri": false
+    "navn": "Fever-Tree Elderflower",
+    "valgfri": false,
+    "type": "Tonic",
+    "forslag": "Fever-Tree Indian / Schweppes"
    },
    {
     "enhet": "skiver",
@@ -1760,9 +1772,10 @@
     "enhet": "ml",
     "kat": "Brennevin",
     "mengde": 45,
-    "merke": "Tanqueray",
-    "navn": "Gin",
-    "valgfri": false
+    "navn": "Tanqueray London Dry",
+    "valgfri": false,
+    "type": "Gin",
+    "forslag": "Stockholms Bränneri / Harahorn"
    },
    {
     "enhet": "ml",
@@ -1954,9 +1967,10 @@
     "enhet": "ml",
     "kat": "Brennevin",
     "mengde": 40,
-    "merke": "JC Silver eller Reposado",
-    "navn": "Tequila",
-    "valgfri": false
+    "navn": "JC Silver",
+    "valgfri": false,
+    "type": "Tequila",
+    "forslag": "JC Reposado / Pasote Blanco"
    },
    {
     "enhet": "ml",
@@ -2119,9 +2133,10 @@
     "enhet": "ml",
     "kat": "Brennevin",
     "mengde": 100,
-    "merke": "JC Silver",
-    "navn": "Tequila",
-    "valgfri": false
+    "navn": "JC Silver",
+    "valgfri": false,
+    "type": "Tequila",
+    "forslag": "Pasote Blanco / Olmeca Altos Plata"
    },
    {
     "enhet": "ml",
@@ -2337,9 +2352,10 @@
     "enhet": "ml",
     "kat": "Brennevin",
     "mengde": 60,
-    "merke": "Rittenhouse",
-    "navn": "Rye whiskey",
-    "valgfri": false
+    "navn": "Rittenhouse Rye",
+    "valgfri": false,
+    "type": "Rye whiskey",
+    "forslag": "Bulleit Rye / Buffalo Trace"
    },
    {
     "enhet": "ml",
@@ -2442,9 +2458,10 @@
     "enhet": "ml",
     "kat": "Brennevin",
     "mengde": 40,
-    "merke": "JC Especial",
-    "navn": "Tequila",
-    "valgfri": false
+    "navn": "JC Especial",
+    "valgfri": false,
+    "type": "Tequila",
+    "forslag": "JC Silver / Pasote Blanco"
    },
    {
     "enhet": "ml",
@@ -2457,9 +2474,10 @@
     "enhet": "ml",
     "kat": "Mixere",
     "mengde": 80,
-    "merke": "Fever-Tree Pink Grapefruit",
-    "navn": "Grapefruktbrus",
-    "valgfri": false
+    "navn": "Fever-Tree Pink Grapefruit",
+    "valgfri": false,
+    "type": "Grapefruktbrus",
+    "forslag": "Schweppes Pink Grapefruit / Three Cents"
    }
   ],
   "kilde": "Drinkbibliotek (Apple Notater)",
@@ -2505,9 +2523,10 @@
     "enhet": "topp",
     "kat": "Mixere",
     "mengde": null,
-    "merke": "Fever-Tree Pink Grapefruit",
-    "navn": "Grapefruktbrus",
-    "valgfri": false
+    "navn": "Fever-Tree Pink Grapefruit",
+    "valgfri": false,
+    "type": "Grapefruktbrus",
+    "forslag": "Schweppes Pink Grapefruit / Three Cents"
    }
   ],
   "kilde": "Drinkbibliotek (Apple Notater)",
@@ -2567,9 +2586,10 @@
     "enhet": "topp",
     "kat": "Mixere",
     "mengde": null,
-    "merke": "Fever-Tree Mediterranean",
-    "navn": "Tonic",
-    "valgfri": false
+    "navn": "Fever-Tree Mediterranean",
+    "valgfri": false,
+    "type": "Tonic",
+    "forslag": "Fever-Tree Indian / Schweppes"
    }
   ],
   "kilde": "Drinkbibliotek (Apple Notater)",
@@ -2679,9 +2699,10 @@
     "enhet": "ml",
     "kat": "Brennevin",
     "mengde": 35,
-    "merke": "Tanqueray",
-    "navn": "Gin",
-    "valgfri": false
+    "navn": "Tanqueray London Dry",
+    "valgfri": false,
+    "type": "Gin",
+    "forslag": "Stockholms Bränneri / Harahorn"
    },
    {
     "enhet": "ml",
@@ -2695,9 +2716,10 @@
     "enhet": "ml",
     "kat": "Mixere",
     "mengde": 160,
-    "merke": "Fever-Tree Mediterranean",
-    "navn": "Tonic",
-    "valgfri": false
+    "navn": "Fever-Tree Mediterranean",
+    "valgfri": false,
+    "type": "Tonic",
+    "forslag": "Fever-Tree Indian / Schweppes"
    }
   ],
   "kilde": "Drinkbibliotek (Apple Notater)",
@@ -2841,9 +2863,10 @@
     "enhet": "ml",
     "kat": "Brennevin",
     "mengde": 60,
-    "merke": "Havana Club 7",
-    "navn": "Mørk rom",
-    "valgfri": false
+    "navn": "Havana Club 7",
+    "valgfri": false,
+    "type": "Mørk rom",
+    "forslag": "Mount Gay Eclipse / Smith & Cross"
    },
    {
     "enhet": "dash",
@@ -2889,9 +2912,10 @@
     "enhet": "ml",
     "kat": "Brennevin",
     "mengde": 120,
-    "merke": "Montelobos",
-    "navn": "Mezcal",
-    "valgfri": false
+    "navn": "Montelobos Espadín",
+    "valgfri": false,
+    "type": "Mezcal",
+    "forslag": "Del Maguey Vida / Ilegal Joven"
    },
    {
     "enhet": "ml",
