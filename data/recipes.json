@@ -524,9 +524,9 @@
     "enhet": "ml",
     "kat": "Likør",
     "mengde": 60,
-    "navn": "Triple sec",
+    "navn": "Triple Sec",
     "valgfri": false,
-    "forslag": "Cointreau eller Dry Curaçao"
+    "forslag": "Cointreau / Dry Curaçao"
    },
    {
     "enhet": "ml",
@@ -597,9 +597,9 @@
     "enhet": "ml",
     "kat": "Likør",
     "mengde": 20,
-    "navn": "Triple sec",
+    "navn": "Triple Sec",
     "valgfri": false,
-    "forslag": "Cointreau eller Dry Curaçao"
+    "forslag": "Cointreau / Dry Curaçao"
    },
    {
     "enhet": "dråper",
@@ -656,7 +656,7 @@
     "mengde": 20,
     "navn": "Dry Curaçao",
     "valgfri": false,
-    "forslag": "Cointreau eller triple sec"
+    "forslag": "Cointreau / Triple Sec"
    },
    {
     "enhet": "ml",
@@ -742,9 +742,9 @@
     "enhet": "ml",
     "kat": "Likør",
     "mengde": 20,
-    "navn": "Triple sec",
+    "navn": "Triple Sec",
     "valgfri": false,
-    "forslag": "Cointreau eller Dry Curaçao"
+    "forslag": "Cointreau / Dry Curaçao"
    },
    {
     "enhet": "",
@@ -857,9 +857,9 @@
     "enhet": "ml",
     "kat": "Likør",
     "mengde": 20,
-    "navn": "Triple sec",
+    "navn": "Triple Sec",
     "valgfri": false,
-    "forslag": "Cointreau eller Dry Curaçao"
+    "forslag": "Cointreau / Dry Curaçao"
    },
    {
     "enhet": "ml",
@@ -1894,7 +1894,7 @@
     "mengde": 30,
     "navn": "Dry Curaçao",
     "valgfri": false,
-    "forslag": "Cointreau eller triple sec"
+    "forslag": "Cointreau / Triple Sec"
    },
    {
     "enhet": "ml",
@@ -1971,7 +1971,7 @@
     "mengde": 10,
     "navn": "Dry Curaçao",
     "valgfri": false,
-    "forslag": "Cointreau eller triple sec"
+    "forslag": "Cointreau / Triple Sec"
    },
    {
     "enhet": "ml",
@@ -2129,7 +2129,7 @@
     "mengde": 50,
     "navn": "Cointreau",
     "valgfri": false,
-    "forslag": "Dry Curaçao eller triple sec"
+    "forslag": "Dry Curaçao / Triple Sec"
    },
    {
     "enhet": "ml",
@@ -2616,7 +2616,7 @@
     "mengde": 40,
     "navn": "Dry Curaçao",
     "valgfri": false,
-    "forslag": "Cointreau eller triple sec"
+    "forslag": "Cointreau / Triple Sec"
    },
    {
     "enhet": "ml",
@@ -2777,7 +2777,7 @@
     "mengde": 20,
     "navn": "Dry Curaçao",
     "valgfri": false,
-    "forslag": "Cointreau eller triple sec"
+    "forslag": "Cointreau / Triple Sec"
    },
    {
     "enhet": "ml",
@@ -2906,7 +2906,7 @@
     "mengde": 60,
     "navn": "Dry Curaçao",
     "valgfri": false,
-    "forslag": "Cointreau eller triple sec"
+    "forslag": "Cointreau / Triple Sec"
    },
    {
     "enhet": "ml",
