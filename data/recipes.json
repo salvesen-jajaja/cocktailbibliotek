@@ -110,7 +110,7 @@
    "y0": 0.44,
    "y1": 0.91
   },
-  "garnityr": "3 dråper Angostura, cocktailbær og sitronskall",
+  "garnityr": "3 drp Angostura, cocktailbær og sitronskall",
   "glass": "Rocks, uten is",
   "ingredienser": [
    {
@@ -166,22 +166,22 @@
     "forslag": "Regans' / Fee Brothers"
    },
    {
-    "enhet": "dråper",
+    "enhet": "drp",
     "kat": "Annet",
     "mengde": 5,
     "navn": "80/20 Saline Solution",
     "valgfri": false
    },
    {
-    "enhet": "stk",
+    "enhet": "drp",
     "kat": "Annet",
-    "mengde": "3 dråper / 1",
+    "mengde": 3,
     "navn": "Foamee / Eggehvite",
     "valgfri": false,
     "type": "Eggehvite"
    },
    {
-    "enhet": "dråper",
+    "enhet": "drp",
     "kat": "Bitter",
     "mengde": 3,
     "merke": "på toppen",
@@ -329,9 +329,9 @@
     "valgfri": false
    },
    {
-    "enhet": "stk",
+    "enhet": "drp",
     "kat": "Annet",
-    "mengde": "3 dråper / 1",
+    "mengde": 3,
     "navn": "Foamee / Eggehvite",
     "valgfri": false,
     "type": "Eggehvite"
@@ -552,7 +552,7 @@
     "valgfri": false
    },
    {
-    "enhet": "dråper",
+    "enhet": "drp",
     "kat": "Annet",
     "mengde": 12,
     "merke": "Blåbær & Ghost Chili",
@@ -611,7 +611,7 @@
     "forslag": "Cointreau / Dry Curaçao"
    },
    {
-    "enhet": "dråper",
+    "enhet": "drp",
     "kat": "Annet",
     "mengde": 6,
     "navn": "80/20 Saline Solution",
@@ -810,9 +810,9 @@
     "valgfri": false
    },
    {
-    "enhet": "stk",
+    "enhet": "drp",
     "kat": "Annet",
-    "mengde": "3 dråper / 1",
+    "mengde": 3,
     "navn": "Foamee / Eggehvite",
     "valgfri": false,
     "type": "Eggehvite"
@@ -890,7 +890,7 @@
     "valgfri": false
    },
    {
-    "enhet": "dråper",
+    "enhet": "drp",
     "kat": "Annet",
     "mengde": 6,
     "navn": "80/20 Saline Solution",
@@ -1148,7 +1148,7 @@
     "valgfri": false
    },
    {
-    "enhet": "dråper",
+    "enhet": "drp",
     "kat": "Bitter",
     "mengde": 1,
     "navn": "Appelsinbitter",
@@ -1464,15 +1464,15 @@
     "valgfri": false
    },
    {
-    "enhet": "stk",
+    "enhet": "drp",
     "kat": "Annet",
-    "mengde": "3 dråper / 1",
+    "mengde": 3,
     "navn": "Foamee / Eggehvite",
     "valgfri": false,
     "type": "Eggehvite"
    },
    {
-    "enhet": "dråper",
+    "enhet": "drp",
     "kat": "Bitter",
     "mengde": 3,
     "merke": "på toppen",
@@ -1803,7 +1803,7 @@
     "valgfri": false
    },
    {
-    "enhet": "dråper",
+    "enhet": "drp",
     "kat": "Annet",
     "mengde": 2,
     "navn": "80/20 Saline Solution",
@@ -1935,7 +1935,7 @@
     "valgfri": false
    },
    {
-    "enhet": "dråper",
+    "enhet": "drp",
     "kat": "Annet",
     "mengde": 6,
     "navn": "80/20 Saline Solution",
@@ -2096,14 +2096,14 @@
     "valgfri": false
    },
    {
-    "enhet": "dråper",
+    "enhet": "drp",
     "kat": "Bitter",
     "mengde": "4–5",
     "navn": "Angostura bitter",
     "valgfri": false
    },
    {
-    "enhet": "dråper",
+    "enhet": "drp",
     "kat": "Annet",
     "mengde": 3,
     "navn": "Soyasaus",
@@ -2283,9 +2283,9 @@
     "valgfri": false
    },
    {
-    "enhet": "stk",
+    "enhet": "drp",
     "kat": "Annet",
-    "mengde": "3 dråper / 1",
+    "mengde": 3,
     "navn": "Foamee / Eggehvite",
     "valgfri": false,
     "type": "Eggehvite"
@@ -2378,7 +2378,7 @@
     "valgfri": false
    },
    {
-    "enhet": "dråper",
+    "enhet": "drp",
     "kat": "Annet",
     "mengde": 3,
     "navn": "80/20 Saline Solution",
@@ -2667,14 +2667,14 @@
     "valgfri": false
    },
    {
-    "enhet": "dråper",
+    "enhet": "drp",
     "kat": "Annet",
     "mengde": 6,
     "navn": "80/20 Saline Solution",
     "valgfri": false
    },
    {
-    "enhet": "dråper",
+    "enhet": "drp",
     "kat": "Brennevin",
     "mengde": 2,
     "navn": "Habanerovodka",
@@ -2760,7 +2760,7 @@
     "valgfri": false
    },
    {
-    "enhet": "dråper",
+    "enhet": "drp",
     "kat": "Annet",
     "mengde": 3,
     "navn": "80/20 Saline Solution",
@@ -3168,15 +3168,15 @@
     "valgfri": false
    },
    {
-    "enhet": "stk",
+    "enhet": "drp",
     "kat": "Annet",
-    "mengde": "3 dråper / 1",
+    "mengde": 3,
     "navn": "Foamee / Eggehvite",
     "valgfri": false,
     "type": "Eggehvite"
    },
    {
-    "enhet": "dråper",
+    "enhet": "drp",
     "kat": "Bitter",
     "mengde": 3,
     "merke": "på toppen",
