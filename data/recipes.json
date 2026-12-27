@@ -31,7 +31,8 @@
     "kat": "Sirup",
     "mengde": 20,
     "navn": "Sirup",
-    "valgfri": false
+    "valgfri": false,
+    "merke": "1:1"
    },
    {
     "enhet": "ml",
@@ -86,7 +87,8 @@
     "kat": "Sirup",
     "mengde": 20,
     "navn": "Sukkerlake",
-    "valgfri": false
+    "valgfri": false,
+    "merke": "1:1"
    }
   ],
   "kilde": "Drinkbibliotek (Apple Notater)",
@@ -318,7 +320,8 @@
     "kat": "Sirup",
     "mengde": 20,
     "navn": "Agavesirup",
-    "valgfri": false
+    "valgfri": false,
+    "merke": "1:1"
    },
    {
     "enhet": "blader",
@@ -382,14 +385,16 @@
     "kat": "Sirup",
     "mengde": 15,
     "navn": "Bærsirup",
-    "valgfri": false
+    "valgfri": false,
+    "merke": "1:1"
    },
    {
     "enhet": "ml",
     "kat": "Sirup",
     "mengde": 20,
     "navn": "Basilikumsirup",
-    "valgfri": false
+    "valgfri": false,
+    "merke": "1:1"
    },
    {
     "enhet": "ml",
@@ -541,7 +546,8 @@
     "kat": "Sirup",
     "mengde": 40,
     "navn": "Sukkerlake",
-    "valgfri": false
+    "valgfri": false,
+    "merke": "1:1"
    },
    {
     "enhet": "",
@@ -621,7 +627,7 @@
     "enhet": "ml",
     "kat": "Sirup",
     "mengde": 20,
-    "merke": "50/50 agavesirup og vann",
+    "merke": "1:1",
     "navn": "Agavesirup",
     "valgfri": false
    }
@@ -671,7 +677,7 @@
     "enhet": "ml",
     "kat": "Sirup",
     "mengde": 20,
-    "merke": "eller sukkerlake",
+    "merke": "1:1, eller sukkerlake",
     "navn": "Agavesirup",
     "valgfri": false
    },
@@ -807,7 +813,8 @@
     "kat": "Sirup",
     "mengde": 15,
     "navn": "Sukkerlake",
-    "valgfri": false
+    "valgfri": false,
+    "merke": "1:1"
    },
    {
     "enhet": "drp",
@@ -934,7 +941,7 @@
     "enhet": "ml",
     "kat": "Sirup",
     "mengde": 10,
-    "merke": "hjemmelaget",
+    "merke": "1:1, hjemmelaget",
     "navn": "Tranebærsirup",
     "valgfri": false
    },
@@ -1029,7 +1036,7 @@
     "enhet": "ml",
     "kat": "Sirup",
     "mengde": 30,
-    "merke": "50/50",
+    "merke": "1:1",
     "navn": "Demerarasirup",
     "valgfri": false
    }
@@ -1062,7 +1069,7 @@
     "enhet": "ml",
     "kat": "Sirup",
     "mengde": 30,
-    "merke": "«simple suerez» i notatet",
+    "merke": "1:1",
     "navn": "Sukkerlake",
     "valgfri": false
    },
@@ -1252,7 +1259,8 @@
     "kat": "Sirup",
     "mengde": 10,
     "navn": "Sukkerlake",
-    "valgfri": false
+    "valgfri": false,
+    "merke": "1:1"
    }
   ],
   "kilde": "Drinkbibliotek (Apple Notater)",
@@ -1284,7 +1292,8 @@
     "kat": "Sirup",
     "mengde": 10,
     "navn": "Sukkerlake",
-    "valgfri": false
+    "valgfri": false,
+    "merke": "1:1"
    },
    {
     "enhet": "ml",
@@ -1337,7 +1346,8 @@
     "kat": "Sirup",
     "mengde": 20,
     "navn": "Sukkerlake",
-    "valgfri": false
+    "valgfri": false,
+    "merke": "1:1"
    }
   ],
   "kilde": "Drinkbibliotek (Apple Notater)",
@@ -1377,7 +1387,8 @@
     "kat": "Sirup",
     "mengde": 10,
     "navn": "Sukkerlake",
-    "valgfri": false
+    "valgfri": false,
+    "merke": "1:1"
    },
    {
     "enhet": "ml",
@@ -1461,7 +1472,8 @@
     "kat": "Sirup",
     "mengde": 10,
     "navn": "Sukkerlake",
-    "valgfri": false
+    "valgfri": false,
+    "merke": "1:1"
    },
    {
     "enhet": "drp",
@@ -1655,7 +1667,8 @@
     "kat": "Sirup",
     "mengde": 15,
     "navn": "Sukkerlake",
-    "valgfri": false
+    "valgfri": false,
+    "merke": "1:1"
    },
    {
     "enhet": "ml",
@@ -1731,7 +1744,8 @@
     "kat": "Sirup",
     "mengde": 15,
     "navn": "Sukkerlake",
-    "valgfri": false
+    "valgfri": false,
+    "merke": "1:1"
    },
    {
     "enhet": "ml",
@@ -1800,7 +1814,8 @@
     "kat": "Sirup",
     "mengde": 15,
     "navn": "Mangosirup",
-    "valgfri": false
+    "valgfri": false,
+    "merke": "1:1"
    },
    {
     "enhet": "drp",
@@ -1854,7 +1869,7 @@
     "enhet": "ml",
     "kat": "Sirup",
     "mengde": 22.5,
-    "merke": "juster etter smak",
+    "merke": "1:1, juster etter smak",
     "navn": "Sukkerlake",
     "valgfri": false
    },
@@ -1918,7 +1933,8 @@
     "kat": "Sirup",
     "mengde": 30,
     "navn": "Agavesirup",
-    "valgfri": false
+    "valgfri": false,
+    "merke": "1:1"
    },
    {
     "enhet": "ml",
@@ -2155,7 +2171,8 @@
     "kat": "Sirup",
     "mengde": 30,
     "navn": "Sukkerlake",
-    "valgfri": false
+    "valgfri": false,
+    "merke": "1:1"
    },
    {
     "enhet": "stk",
@@ -2218,7 +2235,8 @@
     "kat": "Sirup",
     "mengde": 15,
     "navn": "Agavesirup",
-    "valgfri": false
+    "valgfri": false,
+    "merke": "1:1"
    },
    {
     "enhet": "",
@@ -2280,7 +2298,8 @@
     "kat": "Sirup",
     "mengde": 20,
     "navn": "Sukkerlake",
-    "valgfri": false
+    "valgfri": false,
+    "merke": "1:1"
    },
    {
     "enhet": "drp",
@@ -2366,7 +2385,7 @@
     "enhet": "ml",
     "kat": "Sirup",
     "mengde": 7,
-    "merke": "rich 2:1",
+    "merke": "2:1",
     "navn": "Demerarasirup",
     "valgfri": false
    },
@@ -2422,7 +2441,8 @@
     "kat": "Sirup",
     "mengde": 8,
     "navn": "Sukkerlake",
-    "valgfri": false
+    "valgfri": false,
+    "merke": "1:1"
    },
    {
     "enhet": "dash",
@@ -2520,7 +2540,7 @@
     "enhet": "ml",
     "kat": "Sirup",
     "mengde": 20,
-    "merke": "50/50 vann og sukker",
+    "merke": "1:1",
     "navn": "Sukkerlake",
     "valgfri": false
    },
@@ -2585,7 +2605,8 @@
     "kat": "Sirup",
     "mengde": 20,
     "navn": "Sukkerlake",
-    "valgfri": false
+    "valgfri": false,
+    "merke": "1:1"
    },
    {
     "enhet": "topp",
@@ -2656,7 +2677,8 @@
     "kat": "Sirup",
     "mengde": 20,
     "navn": "Habanerosirup",
-    "valgfri": false
+    "valgfri": false,
+    "merke": "1:1"
    },
    {
     "enhet": "",
@@ -2862,7 +2884,8 @@
     "kat": "Sirup",
     "mengde": 30,
     "navn": "Sukkerlake",
-    "valgfri": false
+    "valgfri": false,
+    "merke": "1:1"
    },
    {
     "enhet": "ml",
@@ -2942,7 +2965,8 @@
     "kat": "Sirup",
     "mengde": 30,
     "navn": "Agavesirup",
-    "valgfri": false
+    "valgfri": false,
+    "merke": "1:1"
    },
    {
     "enhet": "",
@@ -2997,7 +3021,8 @@
     "kat": "Sirup",
     "mengde": 22,
     "navn": "Ingefærsirup",
-    "valgfri": false
+    "valgfri": false,
+    "merke": "1:1"
    },
    {
     "enhet": "ml",
@@ -3058,7 +3083,8 @@
     "kat": "Sirup",
     "mengde": 20,
     "navn": "Sukkerlake",
-    "valgfri": false
+    "valgfri": false,
+    "merke": "1:1"
    },
    {
     "enhet": "ml",
@@ -3112,7 +3138,7 @@
     "enhet": "ml",
     "kat": "Sirup",
     "mengde": 30,
-    "merke": "1 part",
+    "merke": "1:1",
     "navn": "Sukkerlake",
     "valgfri": false
    },
@@ -3165,7 +3191,8 @@
     "kat": "Sirup",
     "mengde": 10,
     "navn": "Sukkerlake",
-    "valgfri": false
+    "valgfri": false,
+    "merke": "1:1"
    },
    {
     "enhet": "drp",
