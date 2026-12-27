@@ -177,8 +177,10 @@ textarea.input{min-height:96px;resize:vertical}
 .hero.fr{display:block;width:100%;aspect-ratio:4/3}
 .drink.has-img > .thumb.fr{width:72px;height:96px}
 .merke{color:var(--muted);font-size:.85rem}
+.forslag{display:block;color:var(--muted);font-size:.8rem;line-height:1.35;margin-top:2px}
 .ingrow .cat{grid-column:1/2}
 .ingrow .merkein{grid-column:2/4}
+.ingrow .forslagin{grid-column:1/-1}
 .ingrow .optl{grid-column:4/5}
 .ingrow .optl span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 .imgfield{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
@@ -430,7 +432,10 @@ function toast(t){const el=$("#toast");el.textContent=t;el.hidden=false;clearTim
 
 /* ---------- derived data ---------- */
 function required(r){return (r.ingredienser||[]).filter(i=>!i.valgfri && i.navn)}
-function missing(r){return required(r).filter(i=>!state.have.has(key(i.navn)))}
+/* Generelle ingredienser: «Appelsinlikør» teller som tilgjengelig hvis du har en av variantene hjemme. */
+const GENERIC={"appelsinlikør":["dry curaçao","cointreau","triple sec"]};
+function hasIng(k){return state.have.has(k)||(GENERIC[k]||[]).some(x=>state.have.has(x))}
+function missing(r){return required(r).filter(i=>!hasIng(key(i.navn)))}
 function baseOf(r){const ing=r.ingredienser||[];const b=ing.find(i=>i.kat==="Brennevin");if(r.base)return r.base;if(b)return b.navn;
   return (r.tags||[]).some(t=>/alkoholfri|mocktail/i.test(t))||!ing.some(i=>["Likør","Vermut & aperitiff"].includes(i.kat))?"Mocktails":""}
 function catOf(name){
@@ -472,7 +477,7 @@ function inferType(name){
 function catalog(){
   const m=new Map(); // key -> {navn, kat, uses}
   const put=(navn,kat)=>{const k=key(navn);if(!k)return;if(!m.has(k))m.set(k,{navn,kat:kat||catOf(navn),uses:0});};
-  for(const r of state.recipes) for(const i of r.ingredienser||[]){ put(i.navn,i.kat); if(!i.valgfri) m.get(key(i.navn)).uses++; }
+  for(const r of state.recipes) for(const i of r.ingredienser||[]){ const k=key(i.navn); if(GENERIC[k]&&!state.have.has(k)) continue; put(i.navn,i.kat); if(!i.valgfri) m.get(k).uses++; }
   for(const c of state.custom) put(c.navn,c.kat);
   for(const c of CATS) for(const p of PRESETS[c]) put(p,c);
   return m;
@@ -570,9 +575,9 @@ function showRecipe(id){
   const r=state.recipes.find(x=>x.id===id); if(!r) return;
   confirmDel=false;
   const rows=(r.ingredienser||[]).map(i=>{
-    const has=state.have.has(key(i.navn));
+    const has=hasIng(key(i.navn));
     const a=(typeof i.mengde==="number")?fmt(i.mengde*serv/(r.porsjoner||1)):(i.mengde||"");
-    return `<tr><td class="amt">${esc(a)} ${esc(i.enhet||"")}</td><td>${esc(i.navn)}${i.merke?` <span class="merke">· ${esc(i.merke)}</span>`:""}${i.valgfri?` <span class="opt">(valgfri)</span>`:""}${onList(key(i.navn),i.navn)?`<span class="onlist">På ${STORES[(state.shop.find(x=>!x.kjopt&&(x.key===key(i.navn)||key(x.navn)===key(i.navn)))||{}).sted||"butikk"].toLowerCase()}-listen</span>`:""}${flasksOf(key(i.navn)).length?`<span class="inbar">I barskapet: ${esc(flasksOf(key(i.navn)).map(f=>f.navn).join(", "))}</span>`:""}</td><td class="have">${(()=>{const k=key(i.navn),ol=onList(k,i.navn);const lab=ol?`${i.navn} står på handlelisten. Trykk for å fjerne.`:`Legg ${i.navn} på handlelisten`;
+    return `<tr><td class="amt">${esc(a)} ${esc(i.enhet||"")}</td><td>${esc(i.navn)}${i.merke?` <span class="merke">· ${esc(i.merke)}</span>`:""}${i.forslag?`<span class="forslag">${esc(i.forslag)}</span>`:""}${i.valgfri?` <span class="opt">(valgfri)</span>`:""}${onList(key(i.navn),i.navn)?`<span class="onlist">På ${STORES[(state.shop.find(x=>!x.kjopt&&(x.key===key(i.navn)||key(x.navn)===key(i.navn)))||{}).sted||"butikk"].toLowerCase()}-listen</span>`:""}${flasksOf(key(i.navn)).length?`<span class="inbar">I barskapet: ${esc(flasksOf(key(i.navn)).map(f=>f.navn).join(", "))}</span>`:""}</td><td class="have">${(()=>{const k=key(i.navn),ol=onList(k,i.navn);const lab=ol?`${i.navn} står på handlelisten. Trykk for å fjerne.`:`Legg ${i.navn} på handlelisten`;
       const cart=has?"":`<button class="dotbtn cart${ol?" on":""}${popKey===k?" pop":""}" data-dot="${esc(k)}" data-navn="${esc(i.navn)}" aria-pressed="${ol}" aria-label="${esc(lab)}" title="${esc(lab)}">${ol?`<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 3h2.2l2 9.2h8.6L17 6H5.2Z" fill="currentColor" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M8.4 8.6l1.6 1.6 3-3" fill="none" stroke="var(--surface)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="7.6" cy="16" r="1.4" fill="currentColor"/><circle cx="13.6" cy="16" r="1.4" fill="currentColor"/></svg>`:`<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 3h2.2l2 9.2h8.6L17 6H5.2" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><circle cx="7.6" cy="16" r="1.4" fill="currentColor"/><circle cx="13.6" cy="16" r="1.4" fill="currentColor"/></svg>`}</button>`;
       const hl=`${has?"Har":"Har ikke"} ${i.navn}. Trykk for å endre.`;
       return `<div class="hv">${cart}<button class="dotbtn" data-hv="${esc(k)}" aria-pressed="${has}" aria-label="${esc(hl)}" title="${esc(hl)}"><span class="dot ${has?"":(i.valgfri?"opt":"miss")}"></span></button></div>`})()}</td></tr>`}).join("");
@@ -612,6 +617,7 @@ function ingRow(i={},idx){
     <button type="button" class="iconbtn rm" data-act="rmrow" aria-label="Fjern ingrediens">✕</button>
     <select class="input cat" id="in-c-${idx}" aria-label="Kategori">${CATS.map(c=>`<option ${((i.kat||catOf(i.navn||""))===c)?"selected":""}>${c}</option>`).join("")}</select>
     <input class="input merkein" id="in-m-${idx}" placeholder="Merke / notat" value="${esc(i.merke||"")}" aria-label="Merke eller notat">
+    <input class="input forslagin" id="in-f-${idx}" placeholder="Forslag til produkter (vises under)" value="${esc(i.forslag||"")}" aria-label="Forslag til produkter">
     <label class="optl"><input type="checkbox" id="in-o-${idx}" ${i.valgfri?"checked":""}> Valgfri</label>
   </div>`;
 }
@@ -663,7 +669,7 @@ function readForm(){
     const [n,a,u]=row.querySelectorAll("input,select"); const c=row.querySelector("select.cat"); const o=row.querySelector("input[type=checkbox]"); const m=row.querySelector(".merkein");
     const raw=a.value.trim().replace(",","."); const num=raw===""?null:(isNaN(Number(raw))?a.value.trim():Number(raw));
     const ing={navn:n.value.trim(),mengde:num,enhet:u.value,kat:c.value,valgfri:o.checked};
-    if(m.value.trim()) ing.merke=m.value.trim();
+    if(m.value.trim()) ing.merke=m.value.trim(); const fz=row.querySelector(".forslagin"); if(fz&&fz.value.trim()) ing.forslag=fz.value.trim();
     return ing;
   }).filter(i=>i.navn);
   const tags=$("#f-tags").value.split(",").map(s=>s.trim()).filter(Boolean);
@@ -720,7 +726,7 @@ async function flushPantry(){
 const LEVELS=[[1,"Full"],[0.75,"¾"],[0.5,"½"],[0.25,"¼"]];
 const SUBTYPES={"rosa gin":"gin"};
 const childrenOf=k=>Object.keys(SUBTYPES).filter(c=>SUBTYPES[c]===k);
-function flasksOf(k){return state.flasker.filter(f=>f.type===k)}
+function flasksOf(k){const ks=[k,...(GENERIC[k]||[])];return state.flasker.filter(f=>ks.includes(f.type))}
 function flasksWithSub(k){return [...flasksOf(k),...childrenOf(k).flatMap(flasksOf)]}
 function typeName(k){return catalog().get(k)?.navn||k}
 function typeOptions(sel){

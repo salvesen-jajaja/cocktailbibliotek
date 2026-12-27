@@ -2766,8 +2766,9 @@
     "enhet": "ml",
     "kat": "Likør",
     "mengde": 20,
-    "navn": "Dry Curaçao",
-    "valgfri": false
+    "navn": "Appelsinlikør",
+    "valgfri": false,
+    "forslag": "Dry Curaçao, Cointreau eller triple sec"
    },
    {
     "enhet": "ml",
