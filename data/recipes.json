@@ -207,78 +207,79 @@
   "teknikk": "Shaken"
  },
  "anejo-amontillado-egg-nog": {
-  "familie": "Cremet & dessert",
-  "garnityr": "Fersk muskatnøtt",
+  "navn": "Tequila Egg Nog",
   "glass": "Små, kalde kopper",
-  "ingredienser": [
-   {
-    "enhet": "stk",
-    "kat": "Annet",
-    "mengde": 2,
-    "merke": "store",
-    "navn": "Egg",
-    "valgfri": false
-   },
-   {
-    "enhet": "g",
-    "kat": "Annet",
-    "mengde": 75,
-    "merke": "finkornet (ikke melis), eller 90 ml",
-    "navn": "Sukker",
-    "valgfri": false
-   },
-   {
-    "enhet": "ml",
-    "kat": "Brennevin",
-    "mengde": 60,
-    "merke": "añejo",
-    "navn": "Tequila",
-    "valgfri": false
-   },
-   {
-    "enhet": "ml",
-    "kat": "Vermut & aperitiff",
-    "mengde": 75,
-    "navn": "Amontillado sherry",
-    "valgfri": false
-   },
-   {
-    "enhet": "ml",
-    "kat": "Annet",
-    "mengde": 180,
-    "navn": "Helmelk",
-    "valgfri": false
-   },
-   {
-    "enhet": "ml",
-    "kat": "Annet",
-    "mengde": 120,
-    "navn": "Kremfløte",
-    "valgfri": false
-   },
-   {
-    "enhet": "",
-    "kat": "Annet",
-    "mengde": null,
-    "merke": "fersk, til garnityr",
-    "navn": "Muskatnøtt",
-    "valgfri": true
-   }
-  ],
-  "kilde": "Lagt inn 16.12.2026",
+  "garnityr": "Fersk muskatnøtt",
   "metode": "Pisk eggene glatte på lav hastighet i kjøkkenmaskin eller blender.\nTilsett sukkeret litt etter litt til det er rørt inn og oppløst.\nTilsett sherry, tequila, melk og fløte, litt om gangen.\nSett i kjøleskapet over natten, og server i små, kalde kopper.\nRiv over fersk muskatnøtt før servering.",
-  "navn": "Añejo Tequila and Amontillado Sherry Egg Nog",
-  "notater": "Originaloppskriften er til 12 porsjoner i kjøkkenmaskin. Denne er delt på 6, så den gir to porsjoner og passer i en vanlig blender. Inneholder rå egg.",
-  "porsjoner": 2,
-  "provd": false,
-  "samlinger": [],
-  "servering": "Served up",
   "tags": [
    "jul",
    "eggnog",
    "kremet"
   ],
-  "teknikk": ""
+  "kilde": "Lagt inn 16.12.2026",
+  "notater": "Originaloppskriften er til 12 porsjoner i kjøkkenmaskin. Denne er delt på 6, så den gir to porsjoner og passer i en vanlig blender. Inneholder rå egg.",
+  "provd": true,
+  "ingredienser": [
+   {
+    "navn": "Egg",
+    "mengde": 2,
+    "enhet": "stk",
+    "kat": "Annet",
+    "valgfri": false,
+    "merke": "store"
+   },
+   {
+    "navn": "Sukker",
+    "mengde": 75,
+    "enhet": "g",
+    "kat": "Annet",
+    "valgfri": false,
+    "merke": "finkornet (ikke melis), eller 90 ml"
+   },
+   {
+    "navn": "Tequila",
+    "mengde": 60,
+    "enhet": "ml",
+    "kat": "Brennevin",
+    "valgfri": false,
+    "merke": "añejo"
+   },
+   {
+    "navn": "Amontillado sherry",
+    "mengde": 75,
+    "enhet": "ml",
+    "kat": "Vermut & aperitiff",
+    "valgfri": false
+   },
+   {
+    "navn": "Helmelk",
+    "mengde": 180,
+    "enhet": "ml",
+    "kat": "Annet",
+    "valgfri": false
+   },
+   {
+    "navn": "Kremfløte",
+    "mengde": 120,
+    "enhet": "ml",
+    "kat": "Annet",
+    "valgfri": false
+   },
+   {
+    "navn": "Muskatnøtt",
+    "mengde": null,
+    "enhet": "",
+    "kat": "Annet",
+    "valgfri": true,
+    "merke": "fersk, til garnityr"
+   }
+  ],
+  "samlinger": [],
+  "familie": "Cremet & dessert",
+  "servering": "Served up",
+  "teknikk": "",
+  "porsjoner": 2,
+  "oppdatert": "2026-12-27T10:15:58.086Z"
  },
  "basil-agave-smash": {
   "bilde": "images/99e0d0e841296e41b73e6a42d3b29061.jpg",
