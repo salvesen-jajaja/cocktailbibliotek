@@ -1289,7 +1289,7 @@ $("#secnav").addEventListener("click",e=>{const b=e.target.closest("[data-sec]")
 $("#groupby").addEventListener("click",e=>{const b=e.target.closest("[data-g]");if(!b)return;state.group=b.dataset.g;state.section=null;try{localStorage.setItem("cb-group",state.group)}catch{};renderMenu()});
 $("#filters").addEventListener("click",e=>{const b=e.target.closest("[data-f]");if(!b)return;state.filter=(state.filter===b.dataset.f&&b.dataset.f!=="alle")?"alle":b.dataset.f;renderMenu()});
 $("#menu").addEventListener("keydown",e=>{if((e.key==="Enter"||e.key===" ")&&e.target.classList.contains("drink")){e.preventDefault();e.target.click()}});
-$("#menu").addEventListener("click",e=>{const st=e.target.closest(".star");if(st){toggleFav(st.dataset.fav);return}const b=e.target.closest(".drink");if(b){deck=deckFromCard(b);const r=state.recipes.find(x=>x.id===b.dataset.id);serv=r?.porsjoner||1;showRecipe(b.dataset.id)}});
+$("#menu").addEventListener("click",e=>{const st=e.target.closest(".star");if(st){toggleFav(st.dataset.fav);return}const b=e.target.closest(".drink");if(b){deck=deckFromCard(b);const r=state.recipes.find(x=>x.id===b.dataset.id);serv=1;showRecipe(b.dataset.id)}});
 $("#new").onclick=()=>showForm(null);
 $("#shelf").addEventListener("click",e=>{const b=e.target.closest(".bottle");if(!b)return;const k=b.dataset.k;if(flasksWithSub(k).length){showCabinet(k);return}state.have.has(k)?state.have.delete(k):state.have.add(k);b.setAttribute("aria-pressed",state.have.has(k));queuePantry();renderMenu();
   $("#pan-sum").textContent=`${state.have.size} ingredienser · ${state.recipes.filter(r=>missing(r).length===0).length} drinker klare`;
@@ -1360,7 +1360,7 @@ function stepDeck(dir){
   const sh=$("#sheet"), cur=sh.dataset.id; if(!deck||!cur) return;
   const i=deck.ids.indexOf(cur), n=deck.ids.length; if(i<0) return;
   const id=deck.ids[(i+dir+n)%n];
-  const swap=()=>{const r=state.recipes.find(x=>x.id===id);serv=r?.porsjoner||1;showRecipe(id);sh.scrollTop=0;if(deck.kind==="forslag")try{localStorage.setItem("cb-sist-forslag",id)}catch{}};
+  const swap=()=>{const r=state.recipes.find(x=>x.id===id);serv=1;showRecipe(id);sh.scrollTop=0;if(deck.kind==="forslag")try{localStorage.setItem("cb-sist-forslag",id)}catch{}};
   if(reduceMotion){swap();return}
   const w=sh.offsetWidth;
   sh.classList.remove("swiping");sh.classList.add("glide");
@@ -1414,7 +1414,7 @@ function suggestDrink(){
   let last=null;try{last=localStorage.getItem("cb-sist-forslag")}catch{}
   if(ids.length>1&&ids[0]===last) ids.push(ids.shift());
   deck={ids,label,kind:"forslag"};
-  const r=state.recipes.find(x=>x.id===ids[0]); serv=r?.porsjoner||1;
+  const r=state.recipes.find(x=>x.id===ids[0]); serv=1;
   try{localStorage.setItem("cb-sist-forslag",ids[0])}catch{}
   showRecipe(ids[0]);
 }
