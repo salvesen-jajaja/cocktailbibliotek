@@ -112,6 +112,16 @@
    "kjopt": false,
    "navn": "Limejuice",
    "sted": "butikk"
+  },
+  {
+   "id": "smy5pz8oo3gv",
+   "navn": "Cognac",
+   "key": "cognac",
+   "sted": "taxfree",
+   "kjopt": false,
+   "for": [
+    "Sidecar"
+   ]
   }
  ]
 }
