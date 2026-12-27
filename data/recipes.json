@@ -329,10 +329,11 @@
    },
    {
     "enhet": "stk",
-    "kat": "Frukt & juice",
-    "mengde": 1,
-    "navn": "Eggehvite",
-    "valgfri": false
+    "kat": "Annet",
+    "mengde": "3 dråper / 1",
+    "navn": "Foamee / Eggehvite",
+    "valgfri": false,
+    "type": "Eggehvite"
    },
    {
     "enhet": "blader",
@@ -809,10 +810,11 @@
    },
    {
     "enhet": "stk",
-    "kat": "Frukt & juice",
-    "mengde": 1,
-    "navn": "Eggehvite",
-    "valgfri": false
+    "kat": "Annet",
+    "mengde": "3 dråper / 1",
+    "navn": "Foamee / Eggehvite",
+    "valgfri": false,
+    "type": "Eggehvite"
    },
    {
     "enhet": "topp",
@@ -1462,10 +1464,11 @@
    },
    {
     "enhet": "stk",
-    "kat": "Frukt & juice",
-    "mengde": 1,
-    "navn": "Eggehvite",
-    "valgfri": false
+    "kat": "Annet",
+    "mengde": "3 dråper / 1",
+    "navn": "Foamee / Eggehvite",
+    "valgfri": false,
+    "type": "Eggehvite"
    },
    {
     "enhet": "dråper",
@@ -2280,10 +2283,11 @@
    },
    {
     "enhet": "stk",
-    "kat": "Frukt & juice",
-    "mengde": 1,
-    "navn": "Eggehvite",
-    "valgfri": false
+    "kat": "Annet",
+    "mengde": "3 dråper / 1",
+    "navn": "Foamee / Eggehvite",
+    "valgfri": false,
+    "type": "Eggehvite"
    }
   ],
   "kilde": "Drinkbibliotek (Apple Notater)",
@@ -3164,10 +3168,11 @@
    },
    {
     "enhet": "stk",
-    "kat": "Frukt & juice",
-    "mengde": 1,
-    "navn": "Eggehvite",
-    "valgfri": false
+    "kat": "Annet",
+    "mengde": "3 dråper / 1",
+    "navn": "Foamee / Eggehvite",
+    "valgfri": false,
+    "type": "Eggehvite"
    },
    {
     "enhet": "dråper",

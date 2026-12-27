@@ -435,7 +435,7 @@ function required(r){return (r.ingredienser||[]).filter(i=>!i.valgfri && i.navn)
 /* Alternativer: «Dry Curaçao» med alternativene «Cointreau eller triple sec» teller som tilgjengelig hvis du har en av dem. */
 const altKeys=i=>String(i.forslag||"").split(/,|\/|\beller\b/).map(key).filter(Boolean);
 /* Et testet produkt («JC Silver») har også en type («Tequila»): har du typen hjemme, kan drinken lages. */
-function hasIng(i){return state.have.has(key(i.navn))||(i.type&&state.have.has(key(i.type)))||altKeys(i).some(x=>state.have.has(x))}
+function hasIng(i){return state.have.has(key(i.navn))||String(i.navn).split("/").some(x=>state.have.has(key(x)))||(i.type&&state.have.has(key(i.type)))||altKeys(i).some(x=>state.have.has(x))}
 function missing(r){return required(r).filter(i=>!hasIng(i))}
 function baseOf(r){const ing=r.ingredienser||[];const b=ing.find(i=>i.kat==="Brennevin");if(r.base)return r.base;if(b)return b.type||b.navn;
   return (r.tags||[]).some(t=>/alkoholfri|mocktail/i.test(t))||!ing.some(i=>["Likør","Vermut & aperitiff"].includes(i.kat))?"Mocktails":""}
