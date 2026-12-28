@@ -2259,6 +2259,63 @@
   ],
   "teknikk": "Shaken"
  },
+ "mezcal-old-fashioned": {
+  "navn": "Mezcal Old Fashioned",
+  "familie": "Old Fashioned",
+  "servering": "On the rocks",
+  "glass": "Rocks",
+  "teknikk": "Built",
+  "porsjoner": 0.5,
+  "porsjonsvalg": [
+   0.5,
+   1,
+   2,
+   3
+  ],
+  "garnityr": "Korianderblad",
+  "bilde": "images/mezcal-old-fashioned.jpg",
+  "fokus": {
+   "x0": 0.11,
+   "y0": 0.37,
+   "x1": 0.84,
+   "y1": 0.88
+  },
+  "ingredienser": [
+   {
+    "navn": "Montelobos Espadín",
+    "type": "Mezcal",
+    "forslag": "Del Maguey Vida / Ilegal Joven",
+    "mengde": 20,
+    "enhet": "ml",
+    "kat": "Brennevin",
+    "valgfri": false
+   },
+   {
+    "navn": "Agavesirup",
+    "merke": "1:1",
+    "mengde": 1,
+    "enhet": "skvett",
+    "kat": "Sirup",
+    "valgfri": false
+   },
+   {
+    "navn": "Appelsinbitter",
+    "mengde": 3,
+    "enhet": "dash",
+    "kat": "Bitter",
+    "valgfri": false
+   }
+  ],
+  "metode": "Bygg rett i glasset over en stor, klar isbit og rør kort.\nEller: rør alt med is i et mixing glass og sil over en stor, klar isbit.\nPynt med et korianderblad.",
+  "notater": "Miniversjon: oppskriften er en halv drink.",
+  "kilde": "Richard",
+  "provd": true,
+  "favoritt": false,
+  "tags": [
+   "stirred",
+   "mini"
+  ]
+ },
  "miss-basil": {
   "bilde": "images/e9c9b1760e8cd8a40384de8f0e4e50c2.jpg",
   "familie": "Sour",

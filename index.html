@@ -595,7 +595,7 @@ function showRecipe(id){
       <div>
         <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:6px">
           <p class="label" style="margin:0">Ingredienser</p>
-          <div class="serv"><span class="note">Antall</span>${[...new Set([1,2,4,6,r.porsjoner||1])].sort((x,y)=>x-y).map(n=>`<button class="chip" data-serv="${n}" aria-pressed="${serv===n}">${n}</button>`).join("")}</div>
+          <div class="serv"><span class="note">Antall</span>${(r.porsjonsvalg||[...new Set([1,2,4,6,r.porsjoner||1])]).slice().sort((x,y)=>x-y).map(n=>`<button class="chip" data-serv="${n}" aria-pressed="${serv===n}">${fmt(n)}</button>`).join("")}</div>
         </div>
         <table class="spec">${rows}</table>
         <p class="spec-hint"><i><span class="dot"></span>Har</i><i><span class="dot miss"></span>Mangler</i><i style="color:var(--brass)"><svg style="width:14px;height:14px" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 3h2.2l2 9.2h8.6L17 6H5.2" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><circle cx="7.6" cy="16" r="1.4" fill="currentColor"/><circle cx="13.6" cy="16" r="1.4" fill="currentColor"/></svg><span style="color:var(--muted)">På listen</span></i><span>Trykk på prikken når du har ingrediensen, og på vogna for å legge den på handlelisten.</span></p>
