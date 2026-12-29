@@ -465,6 +465,22 @@
      ]
     ]
    }
+  },
+  {
+   "abv": 40,
+   "cl": 70,
+   "id": "f-angostura1824",
+   "navn": "Angostura 1824",
+   "niva": 0.3,
+   "type": "mørk rom",
+   "notat": "Brun rom, Trinidad og Tobago",
+   "vmp": {
+    "cl": 70,
+    "navn": "Angostura 1824",
+    "pris": 824.9,
+    "sjekket": "30.12.2026",
+    "url": "https://www.vinmonopolet.no/Land/Trinidad-og-Tobago/Angostura-1824/p/4450201"
+   }
   }
  ]
 }
