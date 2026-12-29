@@ -53,15 +53,51 @@
   }
 
   /* ---------- operasjoner ---------- */
+  /* Tre-veis fletting: bare det DU endret (ours mot base) legges oppå det som ligger i GitHub nå (theirs).
+     Da overskriver ikke en enhet med gammel data endringer gjort et annet sted (en annen enhet eller Claude). */
+  const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
+  const isObj = x => x && typeof x === "object" && !Array.isArray(x);
+  function merge3(base, ours, theirs) {
+    if (same(ours, base)) return copy(theirs === undefined ? ours : theirs);
+    if (theirs === undefined || same(theirs, base)) return copy(ours);
+    if (isObj(base) && isObj(ours) && isObj(theirs)) {
+      const out = {};
+      for (const k of new Set([...Object.keys(base), ...Object.keys(ours), ...Object.keys(theirs)])) {
+        if (!(k in ours) && k in base) continue;                         /* vi slettet feltet */
+        if (!(k in theirs) && k in base && same(ours[k], base[k])) continue; /* de slettet, vi rørte det ikke */
+        const v = merge3(base[k], ours[k], theirs[k]); if (v !== undefined) out[k] = v;
+      }
+      return out;
+    }
+    if (Array.isArray(base) && Array.isArray(ours) && Array.isArray(theirs)) {
+      const prim = a => a.every(x => typeof x !== "object");
+      if (prim(base) && prim(ours) && prim(theirs)) {                    /* mengde, f.eks. «have» */
+        const add = ours.filter(x => !base.includes(x)), del = base.filter(x => !ours.includes(x));
+        return [...new Set([...theirs.filter(x => !del.includes(x)), ...add])];
+      }
+      const idOf = x => isObj(x) ? (x.id ?? x.key ?? x.navn) : undefined;
+      if ([...base, ...ours, ...theirs].every(x => idOf(x) !== undefined)) { /* lister med id, f.eks. flasker */
+        const B = new Map(base.map(x => [idOf(x), x])), O = new Map(ours.map(x => [idOf(x), x]));
+        const out = [];
+        for (const t of theirs) { const id = idOf(t);
+          if (B.has(id) && !O.has(id)) continue;                         /* vi fjernet den */
+          out.push(O.has(id) ? merge3(B.get(id), O.get(id), t) : t); }
+        for (const o of ours) { const id = idOf(o); if (!B.has(id) && !theirs.some(t => idOf(t) === id)) out.push(o) }
+        return out;
+      }
+    }
+    return copy(ours);
+  }
   function applyOp(data, op) {
     if (op.file === "recipes") {
       const d = data || {};
       if (op.op === "delete") delete d[op.key];
       else if (op.op === "merge") d[op.key] = { ...(d[op.key] || {}), ...copy(op.data) };
-      else d[op.key] = copy(op.data);
+      else d[op.key] = op.base !== undefined ? merge3(op.base, op.data, d[op.key]) : copy(op.data);
       return d;
     }
-    return op.op === "merge" ? { ...(data || {}), ...copy(op.data) } : copy(op.data);
+    if (op.op === "merge") return { ...(data || {}), ...copy(op.data) };
+    return op.base !== undefined && op.base !== null ? merge3(op.base, op.data, data) : copy(op.data);
   }
   const view = f => queue.filter(o => o.file === f).reduce(applyOp, copy(cache[f].data));
 
@@ -71,6 +107,11 @@
   const snap = (id, d, pending) => ({ id, exists: d != null, data: () => copy(d), metadata: { hasPendingWrites: !!pending, fromCache: false } });
 
   function enqueue(op) {
+    if (op.op === "set") {                       /* husk hva endringen bygget på, så den kan flettes med nyere data */
+      const prev = queue.find(o => o.file === op.file && o.op === "set" && (op.file !== "recipes" || o.key === op.key));
+      op.base = prev ? prev.base : copy(op.file === "recipes" ? (cache.recipes.data || {})[op.key] : cache[op.file].data);
+      if (op.base === undefined) delete op.base;
+    }
     if (op.file === "recipes" || op.op === "merge") queue.push(op);
     else { queue = queue.filter(o => o.file !== op.file); queue.push(op) }   /* hele dokumentet erstattes: bare siste teller */
     save(); tell(); scheduleFlush();
