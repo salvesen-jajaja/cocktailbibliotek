@@ -1068,7 +1068,7 @@
    {
     "enhet": "ml",
     "kat": "Sirup",
-    "mengde": 30,
+    "mengde": 22.5,
     "merke": "1:1",
     "navn": "Sukkerlake",
     "valgfri": false
@@ -1076,7 +1076,7 @@
    {
     "enhet": "ml",
     "kat": "Frukt & juice",
-    "mengde": 30,
+    "mengde": 22.5,
     "navn": "Limejuice",
     "valgfri": false
    }
