@@ -1043,7 +1043,7 @@
   ],
   "kilde": "Drinkbibliotek (Apple Notater)",
   "metode": "Shakes med is, dobbeltsiles og serveres uten is.",
-  "navn": "Daiquiri",
+  "navn": "Daiquiri (Dark Rum)",
   "notater": "Demerarasirup: 50/50 demerarasukker og vann, varmes til sukkeret er rørt ut.",
   "provd": true,
   "servering": "Served up",
@@ -1051,9 +1051,12 @@
    "sur",
    "shaken"
   ],
-  "teknikk": "Shaken"
+  "teknikk": "Shaken",
+  "variantgruppe": "Daiquiri",
+  "variant": "Dark Rum",
+  "variantnr": 3
  },
- "daiquiri-rum-sour": {
+ "daiquiri-aged-rum": {
   "familie": "Daiquiri",
   "garnityr": "",
   "glass": "Coupe",
@@ -1062,8 +1065,10 @@
     "enhet": "ml",
     "kat": "Brennevin",
     "mengde": 60,
-    "navn": "Lys rom",
-    "valgfri": false
+    "navn": "Angostura 1824",
+    "valgfri": false,
+    "type": "Mørk rom",
+    "forslag": "Appleton Estate Reserve Blend / El Dorado 12"
    },
    {
     "enhet": "ml",
@@ -1083,8 +1088,8 @@
   ],
   "kilde": "Lagt inn 23.10.2026",
   "metode": "Shake and strain.",
-  "navn": "Daiquiri (Rum Sour)",
-  "notater": "Rom var ikke spesifisert; lagt inn som lys rom.",
+  "navn": "Daiquiri (Aged Rum)",
+  "notater": "",
   "provd": true,
   "samlinger": [
    "3-ingredient drinks"
@@ -1094,7 +1099,72 @@
    "klassiker",
    "sur"
   ],
-  "teknikk": "Shaken"
+  "teknikk": "Shaken",
+  "variantgruppe": "Daiquiri",
+  "variant": "Aged Rum",
+  "variantnr": 2,
+  "bilde": "images/daiquiri-aged-rum.jpg",
+  "fokus": {
+   "x0": 0.33,
+   "y0": 0.43,
+   "x1": 0.68,
+   "y1": 0.84
+  }
+ },
+ "daiquiri-light-rum": {
+  "familie": "Daiquiri",
+  "garnityr": "",
+  "glass": "Coupe",
+  "ingredienser": [
+   {
+    "enhet": "ml",
+    "kat": "Brennevin",
+    "mengde": 60,
+    "navn": "Havana Club Añejo 3 Años",
+    "valgfri": false,
+    "type": "Lys rom",
+    "forslag": "Caña Brava / Plantation 3 Stars"
+   },
+   {
+    "enhet": "ml",
+    "kat": "Sirup",
+    "mengde": 22.5,
+    "merke": "1:1",
+    "navn": "Sukkerlake",
+    "valgfri": false
+   },
+   {
+    "enhet": "ml",
+    "kat": "Frukt & juice",
+    "mengde": 22.5,
+    "navn": "Limejuice",
+    "valgfri": false
+   }
+  ],
+  "kilde": "Lagt inn 23.10.2026",
+  "metode": "Shake and strain.",
+  "navn": "Daiquiri (Light Rum)",
+  "notater": "",
+  "provd": true,
+  "samlinger": [
+   "3-ingredient drinks"
+  ],
+  "servering": "Served up",
+  "tags": [
+   "klassiker",
+   "sur"
+  ],
+  "teknikk": "Shaken",
+  "variantgruppe": "Daiquiri",
+  "variant": "Light Rum",
+  "variantnr": 1,
+  "bilde": "images/daiquiri-light-rum.jpg",
+  "fokus": {
+   "x0": 0.33,
+   "y0": 0.34,
+   "x1": 0.745,
+   "y1": 0.82
+  }
  },
  "dark-og-stormy": {
   "familie": "Mule & Buck",

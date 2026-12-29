@@ -341,6 +341,13 @@ html,body{overflow-x:clip;overscroll-behavior-x:none}
 .gdots i{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.45);box-shadow:0 0 0 1px rgba(0,0,0,.12)}
 .gdots i.on{background:#fff}
 .gcount{position:absolute;top:12px;right:12px;padding:4px 9px;border-radius:999px;background:rgba(0,0,0,.38);color:#fff;font:500 .68rem/1 var(--f-mono);letter-spacing:.08em;pointer-events:none}
+
+.hero.ph{display:grid;place-content:center;text-align:center;gap:6px;color:#efe6cf}
+.hero.ph span{font-family:var(--f-display);font-style:italic;font-size:1.8rem}
+.hero.ph small{font-family:var(--f-mono);font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;opacity:.75}
+.vbar{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:10px 16px;background:var(--surface);border-bottom:1px solid var(--brass-soft)}
+.vbar::-webkit-scrollbar{display:none}
+.vbar .chip{flex:none}
 </style>
 
 <header class="counter">
@@ -618,6 +625,7 @@ function showRecipe(id){
       </div>
     </div>${deckHTML(id)}`);
   $("#sheet").dataset.id=id;
+  positionGallery(id);
 }
 
 /* ---------- edit form ---------- */
@@ -1355,7 +1363,20 @@ $("#sheet").addEventListener("change",e=>{ // auto-pick category when choosing a
 
 /* ---------- bildegalleri: hovedbilde + tidligere bilder (sveip i bildet) ---------- */
 const gallery=r=>r.bilde?[{bilde:r.bilde,fokus:r.fokus},...(r.bilder||[]).filter(b=>b&&b.bilde)]:[];
+/* Varianter: oppskrifter med samme «variantgruppe» (f.eks. Daiquiri med ulike rom) vises som ett kort.
+   Bildene til alle variantene ligger i samme galleri; sveiper du til en annen variant, bytter oppskriften under. */
+const variantsOf=r=>r.variantgruppe?state.recipes.filter(x=>x.variantgruppe===r.variantgruppe).sort((a,b)=>(a.variantnr||99)-(b.variantnr||99)||a.navn.localeCompare(b.navn,"nb")):[];
+const vLabel=v=>v.variant||v.navn;
 function galleryHTML(r){
+  const vs=variantsOf(r);
+  if(vs.length>1){
+    const slides=vs.flatMap(v=>{const g=gallery(v);return g.length?g.map(b=>({...b,v})):[{v,tom:true}]});
+    const sl=(b,i)=>b.tom?`<div class="hero fr ph marble" data-rid="${esc(b.v.id)}" data-label="${esc(vLabel(b.v))}"><span>${esc(vLabel(b.v))}</span><small>Ingen bilde ennå</small></div>`
+      :`<div class="hero fr" data-rid="${esc(b.v.id)}" data-label="${esc(vLabel(b.v))}"><img class="bgblur" src="${esc(b.bilde)}" alt="" aria-hidden="true"><img class="fg" src="${esc(b.bilde)}" alt="${esc(b.v.navn)}" data-box="${esc(boxAttr(b))}" data-fill=".8"></div>`;
+    return `<div class="galwrap"><div class="gal" aria-label="Varianter av ${esc(r.variantgruppe)}">${slides.map(sl).join("")}</div>
+      <div class="gdots" aria-hidden="true">${slides.map(()=>`<i></i>`).join("")}</div><span class="gcount"></span></div>
+      <div class="vbar" role="tablist" aria-label="Varianter">${vs.map(v=>`<button class="chip" role="tab" data-variant="${esc(v.id)}" aria-pressed="${v.id===r.id}">${esc(vLabel(v))}</button>`).join("")}</div>`;
+  }
   const g=gallery(r); if(!g.length) return "";
   const slide=(b,i)=>`<div class="hero fr"><img class="bgblur" src="${esc(b.bilde)}" alt="" aria-hidden="true"><img class="fg" src="${esc(b.bilde)}" alt="${esc(r.navn)}${i?` – bilde ${i+1}`:""}" data-box="${esc(boxAttr(b))}" data-fill=".8"${i?' loading="lazy"':""}></div>`;
   if(g.length===1) return slide(g[0],0);
@@ -1365,7 +1386,20 @@ function galleryHTML(r){
 document.addEventListener("scroll",e=>{const g=e.target; if(!(g instanceof Element)||!g.classList.contains("gal"))return;
   const i=Math.round(g.scrollLeft/g.clientWidth), w=g.parentElement;
   w.querySelectorAll(".gdots i").forEach((d,k)=>d.classList.toggle("on",k===i));
-  const c=w.querySelector(".gcount"); if(c) c.textContent=`${i+1} / ${g.children.length}`;},true);
+  const c=w.querySelector(".gcount"), sl=g.children[i]; if(c) c.textContent=sl?.dataset.label||`${i+1} / ${g.children.length}`;
+  if(sl?.dataset.rid){clearTimeout(g._vt);g._vt=setTimeout(()=>{const j=Math.round(g.scrollLeft/g.clientWidth),s2=g.children[j];
+    if(s2?.dataset.rid&&s2.dataset.rid!==$("#sheet").dataset.id) switchVariant(s2.dataset.rid,j)},140)}},true);
+function positionGallery(id,idx){
+  const g=$("#sheet .gal"); if(!g) return;
+  const kids=[...g.children], i=idx??Math.max(0,kids.findIndex(k=>k.dataset.rid===id));
+  if(i>0){g.style.scrollSnapType="none";g.scrollLeft=i*g.clientWidth;requestAnimationFrame(()=>{g.style.scrollSnapType=""})}
+  const w=g.parentElement; w.querySelectorAll(".gdots i").forEach((d,k)=>d.classList.toggle("on",k===i));
+  const c=w.querySelector(".gcount"); if(c) c.textContent=kids[i]?.dataset.label||(kids.length>1?`${i+1} / ${kids.length}`:"");
+}
+function switchVariant(id,idx){
+  const sh=$("#sheet"), top=sh.scrollTop; showRecipe(id); positionGallery(id,idx); sh.scrollTop=top;
+}
+$("#sheet").addEventListener("click",e=>{const b=e.target.closest("[data-variant]");if(!b)return;e.stopPropagation();if(b.dataset.variant!==$("#sheet").dataset.id)switchVariant(b.dataset.variant)},true);
 
 /* ---------- bla mellom drinker i samme gruppe (sveip) ---------- */
 let deck=null; /* {ids, label, kind} */
@@ -1408,7 +1442,7 @@ document.addEventListener("keydown",e=>{if($("#scrim").hidden||!deck||!$(".deck"
 (()=>{ /* sveip */
   const sh=$("#sheet"); let t=null;
   sh.addEventListener("touchstart",e=>{
-    if(!deck||!$(".deck")||e.touches.length!==1||e.target.closest("input,textarea,select,svg[data-btl],.gal")) {t=null;return}
+    if(!deck||!$(".deck")||e.touches.length!==1||e.target.closest("input,textarea,select,svg[data-btl],.gal,.vbar")) {t=null;return}
     const p=e.touches[0]; t={x:p.clientX,y:p.clientY,dx:0,lock:null,t0:Date.now()};
   },{passive:true});
   sh.addEventListener("touchmove",e=>{
