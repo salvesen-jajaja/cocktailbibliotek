@@ -332,6 +332,15 @@ html,body{overflow-x:clip;overscroll-behavior-x:none}
 .deck .again{justify-content:flex-end;color:var(--brass);font-weight:500}
 #sheet.swiping{transition:none!important}
 #sheet.glide{transition:transform .2s ease,opacity .2s ease}
+
+.galwrap{position:relative}
+.gal{display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch}
+.gal::-webkit-scrollbar{display:none}
+.gal > .hero{flex:0 0 100%;scroll-snap-align:start;scroll-snap-stop:always}
+.gdots{position:absolute;left:0;right:0;bottom:12px;display:flex;justify-content:center;gap:7px;pointer-events:none}
+.gdots i{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.45);box-shadow:0 0 0 1px rgba(0,0,0,.12)}
+.gdots i.on{background:#fff}
+.gcount{position:absolute;top:12px;right:12px;padding:4px 9px;border-radius:999px;background:rgba(0,0,0,.38);color:#fff;font:500 .68rem/1 var(--f-mono);letter-spacing:.08em;pointer-events:none}
 </style>
 
 <header class="counter">
@@ -586,7 +595,7 @@ function showRecipe(id){
       return `<div class="hv">${cart}<button class="dotbtn" data-hv="${esc(k)}" aria-pressed="${has}" aria-label="${esc(hl)}" title="${esc(hl)}"><span class="dot ${has?"":(i.valgfri?"opt":"miss")}"></span></button></div>`})()}</td></tr>`}).join("");
   const facts=[["Glass",r.glass],["Garnityr",r.garnityr],["Kilde",r.kilde]].filter(f=>f[1]);
   openSheet(`
-    ${r.bilde?`<div class="hero fr"><img class="bgblur" src="${esc(r.bilde)}" alt="" aria-hidden="true"><img class="fg" src="${esc(r.bilde)}" alt="${esc(r.navn)}" data-box="${esc(boxAttr(r))}" data-fill=".8"></div>`:""}
+    ${galleryHTML(r)}
     <div class="sheet-head marble counter"><div class="meta">${esc(baseOf(r)||"Cocktail")}${r.eksempel?" · Eksempel":""}${r.provd===false?" · Ikke prøvd":""}</div>
       <h2>${esc(r.navn)}</h2>${(r.tags||[]).length?`<div class="meta">${esc(r.tags.join(" · "))}</div>`:""}
       <button class="star" data-fav="${esc(r.id)}" aria-pressed="${!!r.favoritt}" aria-label="${r.favoritt?"Fjern fra favoritter":"Legg til i favoritter"}">★</button>
@@ -635,7 +644,7 @@ function showForm(id){
     <form class="sheet-body form" id="rform">
       <datalist id="ing-list">${names.map(n=>`<option value="${esc(n)}">`).join("")}</datalist>
       <label class="field"><span>Navn</span><input class="input" id="f-navn" required value="${esc(r?.navn||"")}" autofocus></label>
-      <label class="field" style="max-width:220px"><span>Mengdene gjelder for</span><select class="input" id="f-pors">${[1,2,3,4,6,8].map(n=>`<option value="${n}" ${(r?.porsjoner||1)===n?"selected":""}>${n} ${n===1?"drink":"drinker"}</option>`).join("")}</select></label>
+      <label class="field" style="max-width:220px"><span>Mengdene gjelder for</span><select class="input" id="f-pors">${[...new Set([0.5,1,2,3,4,6,8,r?.porsjoner||1])].sort((x,y)=>x-y).map(n=>`<option value="${n}" ${(r?.porsjoner||1)===n?"selected":""}>${fmt(n)} ${n<=1?"drink":"drinker"}</option>`).join("")}</select></label>
       <div class="row2">
         <label class="field"><span>Familie</span><select class="input" id="f-fam"><option value="">Ingen</option>${GROUPS.familie.orden.map(x=>`<option ${r?.familie===x?"selected":""}>${x}</option>`).join("")}</select></label>
         <label class="field"><span>Servering</span><select class="input" id="f-serv"><option value="">Ikke valgt</option>${GROUPS.servering.orden.map(x=>`<option ${r?.servering===x?"selected":""}>${x}</option>`).join("")}</select></label>
@@ -659,7 +668,7 @@ function showForm(id){
       <div class="field"><span>Bilde</span>
         <div class="imgfield"><input type="hidden" id="f-bilde-url" value="${esc(r?.bilde||"")}"><input type="hidden" id="f-fokus" value="${esc(r?.fokus?JSON.stringify(r.fokus):"")}">
           <img id="f-bilde-prev" src="${esc(r?.bilde||"")}" alt="" ${r?.bilde?"":"hidden"}>
-          <label class="btn" id="f-bilde-btn">${r?.bilde?"Bytt bilde":"Legg til bilde"}<input type="file" accept="image/*" id="f-bilde" hidden></label>
+          <label class="btn" id="f-bilde-btn">${r?.bilde?"Nytt bilde":"Legg til bilde"}<input type="file" accept="image/*" id="f-bilde" hidden></label>
           <button type="button" class="btn ghost" data-act="rmimg" ${r?.bilde?"":"hidden"} id="f-bilde-rm">Fjern</button>
           <span class="note" id="f-bilde-st"></span></div></div>
       <label class="check"><input type="checkbox" id="f-provd" ${r?.provd===false?"":"checked"}> Jeg har laget denne</label>
@@ -678,18 +687,25 @@ function readForm(){
   }).filter(i=>i.navn);
   const tags=$("#f-tags").value.split(",").map(s=>s.trim()).filter(Boolean);
   const d={navn:$("#f-navn").value.trim(),glass:$("#f-glass").value.trim(),garnityr:$("#f-garn").value.trim(),metode:$("#f-met").value.trim(),tags,kilde:$("#f-kilde").value.trim(),notater:$("#f-not").value.trim(),provd:$("#f-provd").checked,ingredienser:ings,samlinger:$("#f-sam").value.split(",").map(x=>x.trim()).filter(Boolean),familie:$("#f-fam").value,servering:$("#f-serv").value,teknikk:$("#f-tek").value};
-  const pors=Number($("#f-pors").value); if(pors>1) d.porsjoner=pors;
+  const pors=Number(String($("#f-pors").value).replace(",",".")); if(pors>0) d.porsjoner=pors;
   const img=$("#f-bilde-url").value; if(img){d.bilde=img;try{const fk=JSON.parse($("#f-fokus").value||"null");if(fk)d.fokus=fk}catch{}}
   return d;
 }
 async function saveRecipe(e){
   e.preventDefault();
   if(focusJob){$("#f-bilde-st").textContent="Venter på at drinken blir funnet i bildet …";try{await focusJob}catch{}}
-  const data=readForm(); if(!data.navn){toast("Gi drinken et navn");return}
+  let data=readForm(); if(!data.navn){toast("Gi drinken et navn");return}
   if(!db){toast("Lagring er ikke tilgjengelig her");return}
   const id=$("#sheet").dataset.id;
   const old=id?state.recipes.find(r=>r.id===id):null;
   if(old && old.eksempel) data.eksempel=false;
+  if(old){ /* behold felt skjemaet ikke viser (familie, type, porsjonsvalg, bilder …) */
+    const base={...old}; delete base.id; delete base.bilde; delete base.fokus;
+    let bilder=(old.bilder||[]).slice();
+    if(old.bilde&&data.bilde&&data.bilde!==old.bilde) bilder.unshift({bilde:old.bilde,...(old.fokus?{fokus:old.fokus}:{})}); /* nytt bilde blir hovedbilde, det gamle beholdes */
+    if(!data.bilde&&old.bilde&&bilder.length){const b=bilder.shift();data.bilde=b.bilde;if(b.fokus)data.fokus=b.fokus} /* fjernet hovedbilde: neste rykker opp */
+    Object.assign(base,data); data=base; if(bilder.length) data.bilder=bilder; else delete data.bilder;
+  }
   data.oppdatert=new Date().toISOString();
   try{
     if(id){ await db.doc("recipes/"+id).set(data); showRecipe(id); }
@@ -1336,6 +1352,21 @@ $("#sheet").addEventListener("change",e=>{ // auto-pick category when choosing a
 
 
 
+
+/* ---------- bildegalleri: hovedbilde + tidligere bilder (sveip i bildet) ---------- */
+const gallery=r=>r.bilde?[{bilde:r.bilde,fokus:r.fokus},...(r.bilder||[]).filter(b=>b&&b.bilde)]:[];
+function galleryHTML(r){
+  const g=gallery(r); if(!g.length) return "";
+  const slide=(b,i)=>`<div class="hero fr"><img class="bgblur" src="${esc(b.bilde)}" alt="" aria-hidden="true"><img class="fg" src="${esc(b.bilde)}" alt="${esc(r.navn)}${i?` – bilde ${i+1}`:""}" data-box="${esc(boxAttr(b))}" data-fill=".8"${i?' loading="lazy"':""}></div>`;
+  if(g.length===1) return slide(g[0],0);
+  return `<div class="galwrap"><div class="gal" aria-label="Bilder av ${esc(r.navn)}">${g.map(slide).join("")}</div>
+    <div class="gdots" aria-hidden="true">${g.map((_,i)=>`<i${i?"":' class="on"'}></i>`).join("")}</div><span class="gcount">1 / ${g.length}</span></div>`;
+}
+document.addEventListener("scroll",e=>{const g=e.target; if(!(g instanceof Element)||!g.classList.contains("gal"))return;
+  const i=Math.round(g.scrollLeft/g.clientWidth), w=g.parentElement;
+  w.querySelectorAll(".gdots i").forEach((d,k)=>d.classList.toggle("on",k===i));
+  const c=w.querySelector(".gcount"); if(c) c.textContent=`${i+1} / ${g.children.length}`;},true);
+
 /* ---------- bla mellom drinker i samme gruppe (sveip) ---------- */
 let deck=null; /* {ids, label, kind} */
 function deckFromCard(card){
@@ -1377,7 +1408,7 @@ document.addEventListener("keydown",e=>{if($("#scrim").hidden||!deck||!$(".deck"
 (()=>{ /* sveip */
   const sh=$("#sheet"); let t=null;
   sh.addEventListener("touchstart",e=>{
-    if(!deck||!$(".deck")||e.touches.length!==1||e.target.closest("input,textarea,select,svg[data-btl]")) {t=null;return}
+    if(!deck||!$(".deck")||e.touches.length!==1||e.target.closest("input,textarea,select,svg[data-btl],.gal")) {t=null;return}
     const p=e.touches[0]; t={x:p.clientX,y:p.clientY,dx:0,lock:null,t0:Date.now()};
   },{passive:true});
   sh.addEventListener("touchmove",e=>{

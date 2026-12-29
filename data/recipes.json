@@ -2981,14 +2981,14 @@
   "teknikk": "Shaken"
  },
  "spicy-mezcalrita": {
-  "bilde": "images/f0c4d1f7e31953f8fea06416ad7b246b.jpg",
+  "bilde": "images/spicy-mezcalrita-2.jpg",
   "familie": "Margarita",
   "favoritt": true,
   "fokus": {
-   "x0": 0.2,
-   "x1": 0.7,
-   "y0": 0.5,
-   "y1": 1
+   "x0": 0.23,
+   "y0": 0.39,
+   "x1": 0.76,
+   "y1": 0.88
   },
   "garnityr": "Limeskive",
   "glass": "",
@@ -3045,7 +3045,18 @@
    "mezcal",
    "spicy"
   ],
-  "teknikk": "Shaken"
+  "teknikk": "Shaken",
+  "bilder": [
+   {
+    "bilde": "images/f0c4d1f7e31953f8fea06416ad7b246b.jpg",
+    "fokus": {
+     "x0": 0.2,
+     "x1": 0.7,
+     "y0": 0.5,
+     "y1": 1
+    }
+   }
+  ]
  },
  "sunday-service": {
   "bilde": "images/c802dc1c359c63a32a50f671260a05d9.jpg",
