@@ -16,6 +16,7 @@
 
   let cache = {}; try { cache = JSON.parse(get(LS.cache) || "{}") } catch {}
   let queue = []; try { queue = JSON.parse(get(LS.queue) || "[]") } catch {}
+  for (const o of queue) if (o.op === "set" && !("base" in o)) o.legacy = true;  /* fra eldre appversjon */
   for (const f of Object.keys(FILES)) cache[f] = cache[f] || { data: f === "recipes" ? {} : null, sha: null };
   const save = () => { setLS(LS.cache, JSON.stringify(cache)); setLS(LS.queue, JSON.stringify(queue)) };
 
@@ -88,16 +89,31 @@
     }
     return copy(ours);
   }
+  /* Endringer lagret av en eldre appversjon har ingen «base». De flettes forsiktig: ingenting fjernes, nye ting legges til. */
+  function union(ours, theirs) {
+    if (theirs === undefined) return copy(ours);
+    if (isObj(ours) && isObj(theirs)) { const out = copy(theirs); for (const k of Object.keys(ours)) out[k] = union(ours[k], theirs[k]); return out }
+    if (Array.isArray(ours) && Array.isArray(theirs)) {
+      const idOf = x => isObj(x) ? (x.id ?? x.key ?? x.navn) : undefined;
+      if ([...ours, ...theirs].every(x => typeof x !== "object")) return [...new Set([...theirs, ...ours])];
+      if ([...ours, ...theirs].every(x => idOf(x) !== undefined)) {
+        const out = theirs.map(t => { const o = ours.find(x => idOf(x) === idOf(t)); return o ? union(o, t) : copy(t) });
+        for (const o of ours) if (!theirs.some(t => idOf(t) === idOf(o))) out.push(copy(o));
+        return out;
+      }
+    }
+    return copy(ours);
+  }
   function applyOp(data, op) {
     if (op.file === "recipes") {
       const d = data || {};
       if (op.op === "delete") delete d[op.key];
       else if (op.op === "merge") d[op.key] = { ...(d[op.key] || {}), ...copy(op.data) };
-      else d[op.key] = op.base !== undefined ? merge3(op.base, op.data, d[op.key]) : copy(op.data);
+      else d[op.key] = op.base !== undefined ? merge3(op.base, op.data, d[op.key]) : op.legacy ? union(op.data, d[op.key]) : copy(op.data);
       return d;
     }
     if (op.op === "merge") return { ...(data || {}), ...copy(op.data) };
-    return op.base !== undefined && op.base !== null ? merge3(op.base, op.data, data) : copy(op.data);
+    return op.base !== undefined && op.base !== null ? merge3(op.base, op.data, data) : op.legacy ? union(op.data, data) : copy(op.data);
   }
   const view = f => queue.filter(o => o.file === f).reduce(applyOp, copy(cache[f].data));
 
