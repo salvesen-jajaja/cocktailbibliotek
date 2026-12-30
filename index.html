@@ -361,6 +361,7 @@ html,body{overflow-x:clip;overscroll-behavior-x:none}
 .velgfot{position:sticky;bottom:0;z-index:2;display:flex;justify-content:center;padding:10px 20px calc(10px + env(safe-area-inset-bottom,0px));background:var(--surface);border-top:1px solid var(--line)}
 .velgfot .btn{width:100%;max-width:340px;justify-content:center}
 .deck button.mid{display:block}
+.groupby select:focus-visible{outline:none;border-bottom-width:2.5px}
 /* bestanddelene i rotdrinken */
 .deler{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:4px 0;margin:6px 0 2px;padding:0;list-style:none;font-size:1rem}
 .deler li{display:inline-flex;align-items:center;gap:7px;white-space:nowrap}
@@ -927,6 +928,8 @@ function cardHTML(r){
     </div>`;
 }
 function renderGroupBy(){
+  const gs=$("#g-sel"); /* tegnes bare én gang: bytter vi ut menyen mens den er i bruk, åpner iPhone den på nytt */
+  if(gs){gs.value=state.group;document.querySelectorAll("#groupby [data-g]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.g===state.group));return}
   $("#groupby").innerHTML=`<label for="g-sel">Grupper etter</label><select id="g-sel">${Object.entries(GROUPS).map(([k,g])=>`<option value="${k}" ${state.group===k?"selected":""}>${g.navn}</option>`).join("")}</select>`+Object.entries(GROUPS).map(([k,g])=>`<button data-g="${k}" aria-pressed="${state.group===k}">${g.navn}</button>`).join("");
 }
 function medFamilier(rot,rs){ /* familiene som undergrupper av rotdrinken, med rotdrinken selv først */
@@ -1862,7 +1865,7 @@ $("#secnav").addEventListener("click",e=>{const b=e.target.closest("[data-sec]")
   nav.querySelector('[aria-pressed="true"]')?.scrollIntoView({inline:"center",block:"nearest",behavior:"smooth"})});
 function setGroup(g){state.group=g;state.section=null;try{localStorage.setItem("cb-group",g)}catch{};renderMenu()}
 $("#groupby").addEventListener("click",e=>{const b=e.target.closest("[data-g]");if(b)setGroup(b.dataset.g)});
-$("#groupby").addEventListener("change",e=>{setGroup(e.target.value);$("#g-sel").focus()});
+$("#groupby").addEventListener("change",e=>{setGroup(e.target.value);if(matchMedia("(pointer:coarse)").matches)e.target.blur()});
 $("#filters").addEventListener("click",e=>{const b=e.target.closest("[data-f]");if(!b)return;state.filter=(state.filter===b.dataset.f&&b.dataset.f!=="alle")?"alle":b.dataset.f;renderMenu()});
 $("#menu").addEventListener("keydown",e=>{if((e.key==="Enter"||e.key===" ")&&e.target.classList.contains("drink")){e.preventDefault();e.target.click()}});
 $("#menu").addEventListener("click",e=>{const st=e.target.closest(".star");if(st){toggleFav(st.dataset.fav);return}const b=e.target.closest(".drink");if(b){deck=deckFromCard(b);const r=state.recipes.find(x=>x.id===b.dataset.id);serv=1;showRecipe(b.dataset.id)}});
