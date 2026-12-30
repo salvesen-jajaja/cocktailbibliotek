@@ -169,14 +169,10 @@ textarea.input{min-height:96px;resize:vertical}
 .addrow .input{flex:1 1 180px;width:auto}
 .addrow select.input{flex:0 1 180px}
 
-.drink.has-img{grid-template-columns:72px minmax(0,1fr);column-gap:14px}
-.drink.has-img > .thumb{grid-row:1 / span 3;width:72px;height:96px;border-radius:10px;object-fit:cover;background:var(--surface-2)}
-.drink.has-img > :not(.thumb){grid-column:2}
 .fr{position:relative;overflow:hidden;background:var(--surface-2)}
 .fr img.fg{position:absolute;left:0;top:0;width:100%;height:auto;max-width:none}
 .fr img.bgblur{position:absolute;left:-10%;top:-10%;width:120%;height:120%;max-width:none;object-fit:cover;filter:blur(22px) saturate(1.15);opacity:.75;transform:scale(1.05)}
 .hero.fr{display:block;width:100%;aspect-ratio:4/3}
-.drink.has-img > .thumb.fr{width:72px;height:96px}
 .merke{color:var(--muted);font-size:.85rem}
 .forslag{display:block;color:var(--muted);font-size:.8rem;line-height:1.35;margin-top:2px}
 .ingrow .cat{grid-column:1/2}
@@ -297,10 +293,7 @@ html,body{overflow-x:clip;overscroll-behavior-x:none}
 .drink > .star{position:absolute;top:10px;right:10px;width:36px;height:36px;padding:0;display:grid;place-items:center}
 .drink .status{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
 .drink .pill{white-space:normal;max-width:100%;overflow-wrap:anywhere;line-height:1.35}
-.drink.has-img{grid-template-columns:72px minmax(0,1fr)}
-.drink.has-img > .thumb{grid-row:1 / span 2;align-self:start}
-.drink.has-img > .status{grid-column:1 / -1}
-@media (max-width:420px){.drink{padding:14px}.drink h3{font-size:1.32rem}.drink.has-img{column-gap:12px}}
+@media (max-width:420px){.drink{padding:14px}.drink h3{font-size:1.32rem}}
 .sheet-head h2{overflow-wrap:anywhere}
 .field[hidden],.input[hidden]{display:none}
 /* Flere varer på én gang i pantry */
@@ -334,7 +327,6 @@ html,body{overflow-x:clip;overscroll-behavior-x:none}
 .make [aria-pressed="true"] .tick{opacity:1}
 @media (prefers-reduced-motion:reduce){.make *{transition:none!important}}
 /* Bueramme rundt drinkbildene i oversikten */
-.drink.has-img > .thumb,.drink.has-img > .thumb.fr{width:66px;height:90px;margin:3px;border-radius:33px 33px 4px 4px;box-shadow:0 0 0 2px var(--surface),0 0 0 3px var(--brass)}
 
 /* ---------- synk (GitHub) ---------- */
 .brand{position:relative}
@@ -461,11 +453,31 @@ input[type=checkbox]{accent-color:var(--ok)}
 .art .under{fill:color-mix(in srgb,var(--ln) 28%,var(--flate))}
 .art .lys{stroke:var(--flate);stroke-width:1.2}
 .art .s{stroke-width:1.5}
-.drink.has-img > .thumb.tegnet{background:var(--flate);overflow:hidden}
 .hero.tegnet{height:auto;overflow:hidden;background:var(--flate)}
 .hero.tegnet .art{position:absolute;inset:0;margin:auto;width:auto;height:100%;aspect-ratio:132/180}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .tegnet{--flate:#1b4335;--ln:#efe8d6}}
 :root[data-theme="dark"] .tegnet{--flate:#1b4335;--ln:#efe8d6}
+/* ---------- kort ---------- */
+.menu{gap:12px}
+.drink{--b:88px;display:grid;grid-template-columns:var(--b) minmax(0,1fr);grid-template-rows:auto;column-gap:18px;align-items:center;padding:17px 16px 17px 18px;row-gap:0}
+.drink > .thumb,.drink > .thumb.fr{width:var(--b);height:calc(var(--b)*1.3636);margin:0;border-radius:calc(var(--b)/2) calc(var(--b)/2) 5px 5px;box-shadow:0 0 0 2.5px var(--surface),0 0 0 3.5px var(--brass);overflow:hidden;background:var(--surface-2)}
+.drink > .thumb.tegnet{background:var(--flate)}
+.drink .linje span{white-space:nowrap}
+.drink .tekst{container-type:inline-size;min-width:0;display:grid;grid-template-columns:minmax(0,1fr);gap:5px}
+.drink h3{font-size:clamp(.98rem,calc(100cqi/(var(--n)*1.03)),1.5rem);line-height:1.16;hyphens:manual;overflow-wrap:break-word}
+.drink h3 span{display:inline-block;max-width:100%}
+.drink p{margin:0}
+.drink .linje{color:var(--muted);font-size:.95rem;line-height:1.35}
+.drink .stat{display:flex;align-items:center;gap:8px;font-size:.86rem;line-height:1.3;color:var(--muted);min-width:0}
+.drink .stat span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.drink .bunn{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:2px 0 -8px}
+.drink .stat i{flex:none;width:8px;height:8px;border-radius:50%;border:1.5px solid var(--muted);opacity:.7}
+.drink .stat.ok{color:var(--ok)}.drink .stat.ok i{background:var(--ok);border-color:var(--ok);opacity:1}
+.drink .stat.en{color:var(--warn)}.drink .stat.en i{border-color:var(--warn);opacity:1}
+.drink .star{flex:none;display:grid;place-items:center;width:40px;height:40px;padding:0;margin-right:-8px}
+@media (max-width:350px){.drink{--b:78px;padding:15px 12px 15px 15px;column-gap:15px}.drink .linje{font-size:.88rem}.drink .stat{font-size:.82rem}.drink .stat span{white-space:normal}}
+.menu{grid-template-columns:repeat(auto-fill,minmax(min(330px,100%),1fr))}
+@media (min-width:700px){.drink{--b:96px;column-gap:22px}}
 </style>
 
 <header class="counter">
@@ -677,8 +689,6 @@ state.group="familie"; try{const g=localStorage.getItem("cb-group");if(g in GROU
 function groupOf(r,g){return g==="sprit"?(baseOf(r)||""):(r[GROUPS[g].felt]||"")}
 function groupsOf(r,g){const v=groupOf(r,g);return Array.isArray(v)?(v.length?v:[g==="samling"?"Uten samling":""]):[v]}
 const allSamlinger=()=>[...new Set(state.recipes.flatMap(r=>r.samlinger||[]))].sort((a,b)=>a.localeCompare(b,"nb"));
-/* Lange sammensatte navn deles på riktig sted: «Bringebær-margarita». */
-const delNavn=n=>esc(n).replace(/([a-zæøå]{4})(margarita|mezcalrita|daiquiri|spøkels)/gi,"$1&shy;$2");
 /* ---------- illustrasjon når drinken mangler bilde ----------
    Vintage menytegning i én farge. Glass og pynt hentes fra oppskriften. Forsvinner av seg selv når drinken får bilde.
    Lagene tegnes bakfra: bakkanten av glasset, det som er inni, pynt som sitter på kanten, og til slutt glassveggen og forkanten. */
@@ -798,17 +808,35 @@ function drinkArt(r){
   if(/havsalt|saltkant|sukkerkant/.test(alt)){const p=[];for(let i=0;i<64;i++){const a=PI*i/63;p.push([66+(kr+.6)*cos(a),ky+kr*ART_E*sin(a)+rnd()*5-1])}for(let i=0;i<26;i++){const a=PI+PI*i/25;p.push([66+kr*cos(a),ky+kr*ART_E*sin(a)-rnd()*2])}salt=prikk(p,1)}
   return `<svg class="art" viewBox="0 0 132 180" preserveAspectRatio="xMidYMax slice" aria-hidden="true">${bak(ky,kr)}${type==="krus"?isbit(52,ky+9,15,15,.5)+isbit(77,ky+9,14,14,.9):""}${inni}${kantpynt}${glass}${foran(ky,kr)}${salt}${ytterst}</svg>`;
 }
+/* Kortene viser bare navn, sprit, servering og om drinken kan lages. Alle kort er like høye, uansett hvor mange ingredienser drinken har. */
+/* Navnet: høyst to linjer, og linjeskiftet kommer på et naturlig sted («Smuggler's Cove / Barbados Rum Punch»). Skriften krymper litt på de lengste, så ord ikke deles. */
+const delOrd=n=>esc(n).replace(/([a-zæøå]{4})(margarita|mezcalrita|daiquiri)/gi,"$1&shy;$2");
+/* Omtrentlig bredde i em, så skriften kan tilpasses før den tegnes */
+const navnEm=x=>[...x].reduce((n,c)=>n+(/[mwMWæÆ&]/.test(c)?.76:/[iljtfrs'’.,() -]/.test(c)?.36:/[A-ZØÅ]/.test(c)?.7:.5),0);
+function kortTittel(navn){
+  const o=navn.split(/\s+/); let best=null;
+  for(let i=1;i<o.length;i++){const a=o.slice(0,i).join(" "), b=o.slice(i).join(" ");
+    const v=Math.max(a.length,b.length)+(o[i]==="&"?9:o[i-1]==="&"?4:0)+(o[i-1].length<3?2:0); if(!best||v<best.v) best={v,l:[a,b]}}
+  const l=best&&navn.length>9?best.l:[navn];
+  return `<h3 style="--n:${Math.max(...l.map(x=>navnEm(x)*(/\s/.test(x)?1:1.09))).toFixed(2)}">${l.map(x=>`<span>${delOrd(x)}</span>`).join(" ")}</h3>`;
+}
+function kortNavn(r){ /* «Daiquiri (Light Rum)» → «Daiquiri», og «Light Rum» i linjen under */
+  const m=r.navn.match(/^(.*\S)\s*\(([^)]+)\)$/), base=baseOf(r);
+  return m&&(r.variant||key(m[2])===key(base))?[m[1],r.variant||base]:[r.navn,base];
+}
+function kortLinje(r,forst){const f=forst==="Mocktails"?"Alkoholfri":["Komponenter","Infusjoner"].includes(r.familie)?r.familie.replace("Komponenter","Komponent").replace("Infusjoner","Infusjon"):forst;
+  return [f,r.servering].filter(Boolean).map((x,i,a)=>`<span>${esc(x)}${i<a.length-1?" ·":""}</span>`).join(" ")}
+const EGENNAVN=/drambuie|disaronno|campari|aperol|angostura|cointreau|luxardo|^jc |montelobos|tanqueray|lillet|chartreuse|peychaud/i;
 function cardHTML(r){
-    const miss=missing(r), base=baseOf(r);
-    const pill = miss.length===0 ? `<span class="pill ok">Kan lages</span>` : miss.length===1 ? `<span class="pill warn">Mangler ${esc(miss[0].navn)}</span>` : `<span class="pill no">Mangler ${miss.length}</span>`;
-    const tags=[r.eksempel?"Eksempel":"",r.provd===false?"Ikke prøvd":""].filter(Boolean);
-    const eyebrow=[base, state.group!=="familie"&&r.familie?r.familie:"", state.group!=="servering"&&r.servering?r.servering:""].filter(Boolean).join(" · ");
-    return `<div class="drink has-img" data-id="${esc(r.id)}" role="button" tabindex="0" aria-label="${esc(r.navn)}">
+    const miss=missing(r), [navn,forst]=kortNavn(r);
+    const en=miss.length===1?(miss[0].type&&miss[0].navn.length>18?miss[0].type:miss[0].navn):"";
+    const st=!miss.length?["ok","Kan lages"]:en?["en",en.length>20?"Mangler én ting":"Mangler "+esc(EGENNAVN.test(en)?en:en[0].toLowerCase()+en.slice(1))]:["no",`Mangler ${miss.length}`];
+    const stjerne=`<button class="star" data-fav="${esc(r.id)}" aria-pressed="${!!r.favoritt}" aria-label="${r.favoritt?"Fjern fra favoritter":"Legg til i favoritter"}">★</button>`;
+    return `<div class="drink" data-id="${esc(r.id)}" role="button" tabindex="0" aria-label="${esc(r.navn)}">
       ${r.bilde?`<div class="thumb fr"><img class="fg" src="${esc(r.bilde)}" alt="" loading="lazy" data-box="${esc(boxAttr(r))}" data-fill=".9" data-arch="${esc(JSON.stringify(r.ramme||{}))}"></div>`:`<div class="thumb tegnet">${drinkArt(r)}</div>`}
-      <div class="head">${eyebrow?`<div class="base">${esc(eyebrow)}</div>`:""}<h3>${delNavn(r.navn)}</h3></div>
-      <button class="star" data-fav="${esc(r.id)}" aria-pressed="${!!r.favoritt}" aria-label="${r.favoritt?"Fjern fra favoritter":"Legg til i favoritter"}">★</button>
-      <p class="ing">${esc(required(r).map(i=>i.navn).join(" · "))}</p>
-      <div class="status">${pill}${tags.map(t=>`<span class="tagx">${t}</span>`).join("")}</div>
+      <div class="tekst">${kortTittel(navn)}
+        <p class="linje">${kortLinje(r,forst)}</p>
+        <div class="bunn"><p class="stat ${st[0]}"><i></i><span>${st[1]}</span></p>${stjerne}</div></div>
     </div>`;
 }
 function renderGroupBy(){
@@ -833,17 +861,6 @@ function renderMenu(){
   nav.innerHTML=`<button class="chip" data-sec="" aria-pressed="${!state.section}">Alle<span class="n">${list.length}</span></button>`+keys.map(k=>`<button class="chip" data-sec="${esc(k)}" aria-pressed="${state.section===k}">${esc(k)}<span class="n">${by.get(k).length}</span></button>`).join("");
   const shown=state.section?[state.section]:keys;
   el.innerHTML=shown.map(k=>{const rs=by.get(k);const d=GROUPS[g].beskr[k];return `<section class="msec"><header><h2>${esc(k)}</h2><span class="num">${rs.length} ${rs.length===1?"drink":"drinker"}</span>${d?`<p>${esc(d)}</p>`:""}</header><div class="menu">${rs.map(cardHTML).join("")}</div></section>`}).join("");
-  return;
-  el.innerHTML=list.map(r=>{
-    const miss=missing(r), base=baseOf(r);
-    const pill = miss.length===0 ? `<span class="pill ok">Kan lages</span>` : miss.length===1 ? `<span class="pill warn">Mangler ${esc(miss[0].navn)}</span>` : `<span class="pill no">Mangler ${miss.length}</span>`;
-    const tags=[r.eksempel?"Eksempel":"",r.provd===false?"Ikke prøvd":""].filter(Boolean);
-    return `<div class="drink${r.bilde?" has-img":""}" data-id="${esc(r.id)}" role="button" tabindex="0" aria-label="${esc(r.navn)}">
-      ${r.bilde?`<div class="thumb fr"><img class="fg" src="${esc(r.bilde)}" alt="" loading="lazy" data-box="${esc(boxAttr(r))}" data-fill=".9" data-arch="${esc(JSON.stringify(r.ramme||{}))}"></div>`:""}
-      <div class="top"><div>${base?`<div class="base">${esc(base)}</div>`:""}<h3>${esc(r.navn)}</h3></div><div class="right">${pill}<button class="star" data-fav="${esc(r.id)}" aria-pressed="${!!r.favoritt}" aria-label="${r.favoritt?"Fjern fra favoritter":"Legg til i favoritter"}">★</button></div></div>
-      <p class="ing">${esc(required(r).map(i=>i.navn).join(" · "))}</p>
-      ${tags.length?`<div style="display:flex;gap:6px">${tags.map(t=>`<span class="tagx">${t}</span>`).join("")}</div>`:""}
-    </div>`}).join("");
 }
 
 /* ---------- detail sheet ---------- */
