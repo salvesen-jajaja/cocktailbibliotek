@@ -492,13 +492,29 @@ input[type=checkbox]{accent-color:var(--ok)}
 .sheet-head .linje{margin:0;font-size:1.05rem}
 .stil{font-family:var(--f-body);font-weight:500;font-size:1rem;margin:22px 0 10px}
 header + .stil{margin-top:0}
-/* ---------- søkefelt: 44 px høyt, og ikke bredere enn det trenger på Mac ---------- */
+/* ---------- søk: liten knapp på mobil, smalt felt på Mac ---------- */
 .searchrow{align-items:center}
-.search{height:44px;padding:0 16px}
-.searchrow > .btn{height:44px;padding-block:0}
+.search{height:40px;padding:0 16px}
+.searchrow > .btn{height:40px;min-height:0;padding-block:0}
+.sokbtn{flex:none;display:grid;place-items:center;width:40px;height:40px;padding:0;border:1px solid var(--line);border-radius:50%;background:var(--surface);color:var(--ink);cursor:pointer}
+.sokbtn svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round}
+@media (max-width:859px){
+  .toolbar{grid-template-columns:minmax(0,1fr) auto;align-items:center}
+  .toolbar .groupby{grid-column:1;grid-row:1}
+  .toolbar .searchrow{grid-column:2;grid-row:1}
+  .toolbar #filters{grid-column:1/-1}
+  .toolbar:not(.sok) .search{display:none}
+  .toolbar.sok .searchrow{grid-column:1/-1}
+  .toolbar.sok .groupby,.toolbar.sok #new{display:none}
+  .toolbar.sok .sokbtn{order:2}
+  .toolbar:not(.sok) .kryss,.toolbar.sok .lupe{display:none}
+  .toolbar .search::-webkit-search-cancel-button{display:none}
+}
+@media (max-width:350px){.toolbar .groupby label{position:absolute;clip-path:inset(50%)}}
 @media (min-width:860px){
+  .sokbtn{display:none}
   .toolbar{grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:14px 24px}
-  .toolbar .searchrow{max-width:400px}
+  .toolbar .searchrow{max-width:300px}
   .toolbar .groupby{grid-column:2;grid-row:1}
   .toolbar #filters{grid-column:1/-1}
   #view-pan .searchrow{max-width:460px}
@@ -534,6 +550,7 @@ header + .stil{margin-top:0}
       </section>
       <div class="toolbar">
         <div class="searchrow">
+          <button type="button" class="sokbtn" id="sokbtn" aria-label="Søk" aria-expanded="false" aria-controls="q"><svg viewBox="0 0 20 20" aria-hidden="true"><path class="lupe" d="M14 8.6A5.4 5.4 0 1 1 3.2 8.6A5.4 5.4 0 1 1 14 8.6M12.7 12.7L17 17"/><path class="kryss" d="M5 5L15 15M15 5L5 15"/></svg></button>
           <input class="search" id="q" type="search" placeholder="Søk" aria-label="Søk etter drink, ingrediens eller stikkord" autocomplete="off">
           <button class="btn primary" id="new">+ Ny</button>
         </div>
@@ -682,7 +699,7 @@ function catalog(){
 function filtered(){
   const ord=foldTxt(state.q).split(/[\s,]+/).filter(Boolean); /* alle ordene må finnes, med eller uten aksenter */
   let list=state.recipes.slice().sort((a,b)=>a.navn.localeCompare(b.navn,"nb"));
-  if(ord.length) list=list.filter(r=>{const hay=foldTxt([r.navn,baseOf(r),r.familie,r.stil,r.servering,r.teknikk,r.glass,r.garnityr,r.notater,(r.tags||[]).join(" "),(r.samlinger||[]).join(" "),(r.ingredienser||[]).map(i=>[i.navn,i.type,i.forslag].join(" ")).join(" ")].join(" "));return ord.every(o=>hay.includes(o))});
+  if(ord.length) list=list.filter(r=>{const hay=foldTxt([r.navn,baseOf(r),r.familie,r.rot,r.servering,r.teknikk,r.glass,r.garnityr,r.notater,(r.tags||[]).join(" "),(r.samlinger||[]).join(" "),(r.ingredienser||[]).map(i=>[i.navn,i.type,i.forslag].join(" ")).join(" ")].join(" "));return ord.every(o=>hay.includes(o))});
   const f=state.filter;
   if(f==="klar") list=list.filter(r=>missing(r).length===0);
   else if(f==="nesten") list=list.filter(r=>missing(r).length===1);
@@ -700,9 +717,11 @@ function renderFilters(){
   $("#filters").innerHTML=chips.map(([id,l,n])=>`<button class="chip" data-f="${esc(id)}" aria-pressed="${state.filter===id}">${esc(l)}<span class="n">${n}</span></button>`).join("");
 }
 const GROUPS={
-  /* De seks rotdrinkene fra Cocktail Codex (Death & Co.). `stil` er undergruppen, f.eks. Margarita under Sidecar. */
-  familie:{navn:"Familie",felt:"familie",orden:["Old Fashioned","Martini","Daiquiri","Sidecar","Highball","Flip","Komponenter","Infusjoner"],
-    beskr:{"Old Fashioned":"Sprit, litt sødme og bitter","Martini":"Sprit og vermut, også Manhattan og Negroni","Daiquiri":"Sprit, sitrus og sukker, også sour, gimlet, smash og fizz","Sidecar":"Sprit, sitrus og likør som sødme, også margarita","Highball":"Sprit forlenget med brus, tonic eller ingefærøl","Flip":"Fyldig av egg eller fløte","Komponenter":"Skum, sirup og annet som brukes i andre drinker","Infusjoner":"Hjemmelaget sprit med smak av frukt, urter eller krydder"}},
+  familie:{navn:"Familie",felt:"familie",orden:["Margarita","Sour","Daiquiri","Gimlet","Smash","Fizz","Highball","Mule & Buck","Old Fashioned","Spirit-forward","Punch & Tiki","Cremet & dessert","Komponenter","Infusjoner"],
+    beskr:{"Margarita":"Tequila eller mezcal, lime og appelsinlikør, med alle variantene","Sour":"Sprit, sitrus og sødme, ofte med eggehvite","Daiquiri":"Rom, lime og sukker","Gimlet":"Gin og lime, ristet og silt","Smash":"Muddlede urter, sitrus og sprit","Fizz":"En sour toppet med soda","Highball":"Sprit og mixer over is i høyt glass","Mule & Buck":"Sprit, lime og ingefærøl","Old Fashioned":"Sprit, sukker og bitter, rørt over is","Spirit-forward":"Rørte drinker der spriten bærer","Punch & Tiki":"Rom, sitrus, sukker og krydder","Cremet & dessert":"Fløte eller likør i hovedrollen","Komponenter":"Skum, sirup og annet som brukes i andre drinker","Infusjoner":"Hjemmelaget sprit med smak av frukt, urter eller krydder"}},
+  /* De seks rotdrinkene fra Cocktail Codex (Death & Co.). Familiene blir undergrupper. */
+  rot:{navn:"Root 6",felt:"rot",orden:["Old Fashioned","Martini","Daiquiri","Sidecar","Highball","Flip"],
+    beskr:{"Old Fashioned":"Sprit, litt sødme og bitter","Martini":"Sprit og vermut, også Manhattan og Negroni","Daiquiri":"Sprit, sitrus og sukker, også sour, gimlet, smash og fizz","Sidecar":"Sprit, sitrus og likør som sødme, også margarita","Highball":"Sprit forlenget med brus, tonic eller ingefærøl","Flip":"Fyldig av egg eller fløte","Utenfor Root 6":"Skum, infusjoner og annet som brukes i andre drinker"}},
   servering:{navn:"Servering",felt:"servering",orden:["Served up","On the rocks","Long"],
     beskr:{"Served up":"Silt uten is, i coupe, stettglass eller kjølt lavt glass","On the rocks":"Over is i lavt glass","Long":"Høyt glass, toppet med mixer"}},
   sprit:{navn:"Sprit",felt:null,orden:[],beskr:{"Mocktails":"Alkoholfrie drinker"}},
@@ -711,12 +730,15 @@ const GROUPS={
   samling:{navn:"Samling",felt:"samlinger",orden:["3-ingredient drinks"],beskr:{"3-ingredient drinks":"Klassikere med tre hovedingredienser"}},
   ingen:{navn:"Ingen",felt:null,orden:[],beskr:{}}
 };
-const STILER=["Daiquiri","Sidecar","Highball","Margarita","Gimlet","Sour","Smash","Fizz & Collins","Punch","Mule & Buck"];
-/* Oppskrifter lagret av en eldre versjon av appen kan ha den gamle inndelingen. */
-const FAM_GAMMEL={"Margarita":["Sidecar","Margarita"],"Sour":["Daiquiri","Sour"],"Gimlet":["Daiquiri","Gimlet"],"Smash":["Daiquiri","Smash"],"Fizz":["Daiquiri","Fizz & Collins"],"Mule & Buck":["Highball","Mule & Buck"],"Spirit-forward":["Martini",""],"Punch & Tiki":["Daiquiri","Punch"],"Cremet & dessert":["Flip",""]};
-function nyFamilie(r){const f=FAM_GAMMEL[r.familie];return f?{...r,familie:f[0],stil:r.stil||f[1]}:r}
+/* Rotdrinken en familie vanligvis hører til. Brukes når oppskriften ikke har `rot` selv. */
+const FAM_ROT={"Margarita":"Sidecar","Sour":"Daiquiri","Daiquiri":"Daiquiri","Gimlet":"Daiquiri","Smash":"Daiquiri","Fizz":"Daiquiri","Highball":"Highball","Mule & Buck":"Highball","Old Fashioned":"Old Fashioned","Spirit-forward":"Martini","Punch & Tiki":"Daiquiri","Cremet & dessert":"Flip"};
+function medRot(r){
+  if(r.stil||["Martini","Sidecar","Flip"].includes(r.familie)){ /* lagret av versjon 45–46, der familien var rotdrinken */
+    const f={"Fizz & Collins":"Fizz","Punch":"Punch & Tiki","Sidecar":"Sour"}[r.stil]||r.stil||{Martini:"Spirit-forward",Flip:"Cremet & dessert",Sidecar:"Margarita"}[r.familie];
+    r={...r,rot:r.rot||r.familie,familie:f}; delete r.stil}
+  return r.rot||!FAM_ROT[r.familie]?r:{...r,rot:FAM_ROT[r.familie]}}
 state.group="familie"; try{const g=localStorage.getItem("cb-group");if(g in GROUPS)state.group=g}catch{}
-function groupOf(r,g){return g==="sprit"?(baseOf(r)||""):(r[GROUPS[g].felt]||"")}
+function groupOf(r,g){return g==="rot"&&!erDrink(r)?"Utenfor Root 6":g==="sprit"?(baseOf(r)||""):(r[GROUPS[g].felt]||"")}
 function groupsOf(r,g){const v=groupOf(r,g);return Array.isArray(v)?(v.length?v:[g==="samling"?"Uten samling":""]):[v]}
 const allSamlinger=()=>[...new Set(state.recipes.flatMap(r=>r.samlinger||[]))].sort((a,b)=>a.localeCompare(b,"nb"));
 /* ---------- illustrasjon når drinken mangler bilde ----------
@@ -863,7 +885,7 @@ const TEK_IKON={
   Built:`<path d="M5 3l1 15h8l1-15M5.4 8.4h9.2M7.6 11h4v4h-4Z"/>`,
   Blended:`<path d="M5.6 2.4l1.2 9.8h6.4l1.2-9.8ZM6.4 12.2L5.4 18h9.2l-1-5.8M10 5v4M8 7h4"/>`};
 function kortLinje(r){
-  const navn=kortNavn(r)[0], f={Komponenter:"Komponent",Infusjoner:"Infusjon"}[r.familie]||r.familie||"";
+  const navn=kortNavn(r)[0], f={Komponenter:"Komponent",Infusjoner:"Infusjon"}[r.familie]||r.rot||"";
   const d=[f&&!key(navn).includes(key(f))?`<span>${esc(f)}</span>`:"",r.teknikk?`<span class="tek"><svg viewBox="0 0 20 20" aria-hidden="true">${TEK_IKON[r.teknikk]||""}</svg>${esc(r.teknikk)}</span>`:""].filter(Boolean);
   return d.join(`<span class="skille" aria-hidden="true">·</span>`)}
 const EGENNAVN=/drambuie|disaronno|campari|aperol|angostura|cointreau|luxardo|^jc |montelobos|tanqueray|lillet|chartreuse|peychaud/i;
@@ -882,11 +904,11 @@ function cardHTML(r){
 function renderGroupBy(){
   $("#groupby").innerHTML=`<label for="g-sel">Grupper etter</label><select id="g-sel">${Object.entries(GROUPS).map(([k,g])=>`<option value="${k}" ${state.group===k?"selected":""}>${g.navn}</option>`).join("")}</select>`+Object.entries(GROUPS).map(([k,g])=>`<button data-g="${k}" aria-pressed="${state.group===k}">${g.navn}</button>`).join("");
 }
-function medStil(fam,rs){ /* undergrupper inne i en familie, med rotdrinken først */
-  const by=new Map();for(const r of rs){const k=r.stil||fam;if(!by.has(k))by.set(k,[]);by.get(k).push(r)}
-  const nr=k=>k===fam?-1:STILER.includes(k)?STILER.indexOf(k):99, menu=l=>`<div class="menu">${l.map(cardHTML).join("")}</div>`;
-  if(by.size<2) return menu(rs);
-  return [...by.keys()].sort((a,b)=>nr(a)-nr(b)||a.localeCompare(b,"nb")).map(k=>`${k===fam?"":`<h3 class="stil">${esc(k)}</h3>`}${menu(by.get(k))}`).join("");
+function medFamilier(rot,rs){ /* familiene som undergrupper av rotdrinken, med rotdrinken selv først */
+  const by=new Map();for(const r of rs){const k=r.familie||rot;if(!by.has(k))by.set(k,[]);by.get(k).push(r)}
+  const o=GROUPS.familie.orden, nr=k=>k===rot?-1:o.includes(k)?o.indexOf(k):99, menu=l=>`<div class="menu">${l.map(cardHTML).join("")}</div>`;
+  if(by.size<2||rot==="Old Fashioned") return menu(rs);
+  return [...by.keys()].sort((a,b)=>nr(a)-nr(b)||a.localeCompare(b,"nb")).map(k=>`${k===rot?"":`<h3 class="stil">${esc(k)}</h3>`}${menu(by.get(k))}`).join("");
 }
 function renderMenu(){
   const n=state.recipes.length;
@@ -901,12 +923,12 @@ function renderMenu(){
   const g=state.group;
   if(g==="ingen"){$("#secnav").hidden=true;el.innerHTML=`<div class="menu">${list.map(cardHTML).join("")}</div>`;return}
   const by=new Map(); for(const r of list) for(const k0 of groupsOf(r,g)){const k=k0||"Uten kategori";if(!by.has(k))by.set(k,[]);by.get(k).push(r)}
-  const ord=GROUPS[g].orden; const keys=[...by.keys()].sort((a,b)=>{const ia=ord.indexOf(a),ib=ord.indexOf(b);const last=x=>x==="Uten kategori"||x==="Uten samling"?2:x==="Mocktails"?1:0;if(last(a)!==last(b))return last(a)-last(b);if(ia<0&&ib<0)return a.localeCompare(b,"nb");if(ia<0)return 1;if(ib<0)return -1;return ia-ib});
+  const ord=GROUPS[g].orden; const keys=[...by.keys()].sort((a,b)=>{const ia=ord.indexOf(a),ib=ord.indexOf(b);const last=x=>x==="Utenfor Root 6"||x==="Uten kategori"||x==="Uten samling"?2:x==="Mocktails"?1:0;if(last(a)!==last(b))return last(a)-last(b);if(ia<0&&ib<0)return a.localeCompare(b,"nb");if(ia<0)return 1;if(ib<0)return -1;return ia-ib});
   if(state.section&&!keys.includes(state.section)) state.section=null;
   const nav=$("#secnav"); nav.hidden=keys.length<2&&!state.section;
   nav.innerHTML=`<button class="chip" data-sec="" aria-pressed="${!state.section}">Alle<span class="n">${list.length}</span></button>`+keys.map(k=>`<button class="chip" data-sec="${esc(k)}" aria-pressed="${state.section===k}">${esc(k)}<span class="n">${by.get(k).length}</span></button>`).join("");
   const shown=state.section?[state.section]:keys;
-  el.innerHTML=shown.map(k=>{const rs=by.get(k);const d=GROUPS[g].beskr[k];return `<section class="msec"><header><h2>${esc(k)}</h2><span class="num">${rs.length} ${rs.length===1?"drink":"drinker"}</span>${d?`<p>${esc(d)}</p>`:""}</header>${g==="familie"?medStil(k,rs):`<div class="menu">${rs.map(cardHTML).join("")}</div>`}</section>`}).join("");
+  el.innerHTML=shown.map(k=>{const rs=by.get(k);const d=GROUPS[g].beskr[k];return `<section class="msec"><header><h2>${esc(k)}</h2><span class="num">${rs.length} ${rs.length===1?"drink":"drinker"}</span>${d?`<p>${esc(d)}</p>`:""}</header>${g==="rot"?medFamilier(k,rs):`<div class="menu">${rs.map(cardHTML).join("")}</div>`}</section>`}).join("");
 }
 
 /* ---------- detail sheet ---------- */
@@ -964,7 +986,7 @@ function showRecipe(id){
       const cart=has?"":`<button class="dotbtn cart${ol?" on":""}${popKey===k?" pop":""}" data-dot="${esc(k)}" data-navn="${esc(i.navn)}" aria-pressed="${ol}" aria-label="${esc(lab)}" title="${esc(lab)}">${ol?`<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 3h2.2l2 9.2h8.6L17 6H5.2Z" fill="currentColor" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M8.4 8.6l1.6 1.6 3-3" fill="none" stroke="var(--surface)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="7.6" cy="16" r="1.4" fill="currentColor"/><circle cx="13.6" cy="16" r="1.4" fill="currentColor"/></svg>`:`<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 3h2.2l2 9.2h8.6L17 6H5.2" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><circle cx="7.6" cy="16" r="1.4" fill="currentColor"/><circle cx="13.6" cy="16" r="1.4" fill="currentColor"/></svg>`}</button>`;
       const hl=`${has?"Har":"Har ikke"} ${i.navn}. Trykk for å endre.`;
       return `<div class="hv">${cart}<button class="dotbtn" data-hv="${esc(k)}" aria-pressed="${has}" aria-label="${esc(hl)}" title="${esc(hl)}"><span class="dot ${has?"":(i.valgfri?"opt":"miss")}"></span></button></div>`})()}</td></tr>`}).join("");
-  const facts=[["Servering",r.servering],["Glass",r.glass],["Garnityr",r.garnityr],["Kilde",r.kilde]].filter(f=>f[1]);
+  const facts=[["Familie",r.familie!==r.rot&&erDrink(r)?r.familie:""],["Servering",r.servering],["Glass",r.glass],["Garnityr",r.garnityr],["Kilde",r.kilde]].filter(f=>f[1]);
   openSheet(`
     ${galleryHTML(r)}
     <div class="sheet-head marble counter"><div class="meta">${esc(kortNavn(r)[1]||"Cocktail")}${r.eksempel?" · Eksempel":""}${r.provd===false?" · Ikke prøvd":""}</div>
@@ -1058,7 +1080,7 @@ function showForm(id){
       <label class="field" style="max-width:220px"><span>Mengdene gjelder for</span><select class="input" id="f-pors">${[...new Set([0.5,1,2,3,4,6,8,r?.porsjoner||1])].sort((x,y)=>x-y).map(n=>`<option value="${n}" ${(r?.porsjoner||1)===n?"selected":""}>${fmt(n)} ${n<=1?"drink":"drinker"}</option>`).join("")}</select></label>
       <div class="row2">
         <label class="field"><span>Familie</span><select class="input" id="f-fam"><option value="">Ingen</option>${GROUPS.familie.orden.map(x=>`<option ${r?.familie===x?"selected":""}>${x}</option>`).join("")}</select></label>
-        <label class="field"><span>Undergruppe</span><select class="input" id="f-stil"><option value="">Ingen</option>${[...new Set([...STILER,r?.stil].filter(Boolean))].map(x=>`<option ${r?.stil===x?"selected":""}>${esc(x)}</option>`).join("")}</select></label>
+        <label class="field"><span>Root 6</span><select class="input" id="f-rot"><option value="">Ut fra familien</option>${GROUPS.rot.orden.map(x=>`<option ${r?.rot===x?"selected":""}>${x}</option>`).join("")}</select></label>
         <label class="field"><span>Servering</span><select class="input" id="f-serv"><option value="">Ikke valgt</option>${GROUPS.servering.orden.map(x=>`<option ${r?.servering===x?"selected":""}>${x}</option>`).join("")}</select></label>
       </div>
       <div class="row2">
@@ -1098,7 +1120,7 @@ function readForm(){
     return ing;
   }).filter(i=>i.navn);
   const tags=$("#f-tags").value.split(",").map(s=>s.trim()).filter(Boolean);
-  const d={navn:$("#f-navn").value.trim(),glass:$("#f-glass").value.trim(),garnityr:$("#f-garn").value.trim(),metode:$("#f-met").value.trim(),tags,kilde:$("#f-kilde").value.trim(),notater:$("#f-not").value.trim(),provd:$("#f-provd").checked,ingredienser:ings,samlinger:$("#f-sam").value.split(",").map(x=>x.trim()).filter(Boolean),familie:$("#f-fam").value,stil:$("#f-stil").value,servering:$("#f-serv").value,teknikk:$("#f-tek").value};
+  const d={navn:$("#f-navn").value.trim(),glass:$("#f-glass").value.trim(),garnityr:$("#f-garn").value.trim(),metode:$("#f-met").value.trim(),tags,kilde:$("#f-kilde").value.trim(),notater:$("#f-not").value.trim(),provd:$("#f-provd").checked,ingredienser:ings,samlinger:$("#f-sam").value.split(",").map(x=>x.trim()).filter(Boolean),familie:$("#f-fam").value,rot:$("#f-rot").value,servering:$("#f-serv").value,teknikk:$("#f-tek").value};
   const pors=Number(String($("#f-pors").value).replace(",",".")); if(pors>0) d.porsjoner=pors;
   const img=$("#f-bilde-url").value; if(img){d.bilde=img;try{const fk=JSON.parse($("#f-fokus").value||"null");if(fk)d.fokus=fk}catch{}}
   return d;
@@ -1398,7 +1420,7 @@ $("#shop-done").onclick=()=>{const done=state.shop.filter(i=>i.kjopt);let nf=0;f
   state.shop=state.shop.filter(i=>!i.kjopt);queueShop();queuePantry();render();toast(`${done.length} ${done.length===1?"vare":"varer"} lagt i pantry`)};
 function gotoDrink(id){
   document.querySelectorAll(".gain.open").forEach(g=>g.classList.remove("open"));
-  state.filter="alle"; state.section=null; state.q=""; $("#q").value=""; setTab("lib");
+  state.filter="alle"; state.section=null; state.q=""; $("#q").value=""; visSok(false); setTab("lib");
   requestAnimationFrame(()=>{const el=document.querySelector(`#menu .drink[data-id="${CSS.escape(id)}"]`); if(!el) return;
     el.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"center"});
     el.focus({preventScroll:true}); el.classList.add("flash"); setTimeout(()=>el.classList.remove("flash"),1800)});
@@ -1795,6 +1817,13 @@ function goTab(t){
 $("#tab-lib").onclick=()=>goTab("lib");
 $("#tab-pan").onclick=()=>goTab("pan");
 $("#tab-shop").onclick=()=>goTab("shop");
+/* På mobil er søket en liten knapp som åpner feltet. Tomt felt lukkes når du går ut av det. */
+function visSok(pa){$(".toolbar").classList.toggle("sok",pa);$("#sokbtn").setAttribute("aria-expanded",pa);$("#sokbtn").setAttribute("aria-label",pa?"Lukk søket":"Søk")}
+$("#sokbtn").addEventListener("mousedown",e=>e.preventDefault());
+$("#sokbtn").addEventListener("click",()=>{const apen=$(".toolbar").classList.contains("sok");visSok(!apen);
+  if(!apen){$("#q").focus();return}
+  $("#q").blur();if(state.q){$("#q").value="";state.q="";renderMenu()}});
+$("#q").addEventListener("blur",()=>{if(!$("#q").value)visSok(false)});
 $("#q").addEventListener("input",e=>{state.q=e.target.value;renderMenu()});
 $("#pq").addEventListener("input",e=>{state.pq=e.target.value;renderPantry()});
 $("#pq").addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();addMany()}});
@@ -1972,10 +2001,10 @@ document.addEventListener("keydown",e=>{if($("#scrim").hidden||!deck||!$(".deck"
 const SMAK={frisk:"Friskt",fyldig:"Fyldig",kraftig:"Kraftig"};
 /* Smaken utledes av oppskriften, så nye drinker blir med av seg selv. */
 function smakOf(r){
-  if(["Old Fashioned","Martini"].includes(r.familie)) return "kraftig";
+  if(["Old Fashioned","Spirit-forward"].includes(r.familie)) return "kraftig";
   if((r.tags||[]).includes("frisk")) return "frisk";
   const har=re=>(r.ingredienser||[]).some(i=>re.test(key(i.navn)+" "+key(i.type)));
-  if(r.familie==="Flip"||r.stil==="Punch"||har(/fløte|amaretto|(^| )mango( |$)/)||(r.servering!=="Long"&&har(/eggehvite|foamee/))) return "fyldig";
+  if(r.familie==="Cremet & dessert"||r.familie==="Punch & Tiki"||har(/fløte|amaretto|(^| )mango( |$)/)||(r.servering!=="Long"&&har(/eggehvite|foamee/))) return "fyldig";
   return "frisk";
 }
 const erDrink=r=>!["Komponenter","Infusjoner"].includes(r.familie);
@@ -2036,7 +2065,7 @@ render();
   db = await (window.claude?.use?.("db") ?? Promise.resolve(null));
   if(!db){state.loaded.r=true;$("#count").textContent="Lagring utilgjengelig her";render();return}
   db.collection("recipes").onSnapshot(s=>{
-    state.recipes=s.docs.map(d=>nyFamilie({id:d.id,...d.data()})).filter(r=>r.navn);
+    state.recipes=s.docs.map(d=>medRot({id:d.id,...d.data()})).filter(r=>r.navn);
     for(const r of state.recipes) for(const i of r.ingredienser||[]) if(i.kat&&!state.cats[key(i.navn)]) state.cats[key(i.navn)]=i.kat;
     state.loaded.r=true; render();
     if(!$("#scrim").hidden && $("#sheet").dataset.id && !$("#rform")) showRecipe($("#sheet").dataset.id);
