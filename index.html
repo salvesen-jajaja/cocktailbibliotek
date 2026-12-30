@@ -442,7 +442,7 @@ input[type=checkbox]{accent-color:var(--ok)}
 .item .pr{gap:3px}
 .item{padding:14px 2px}
 @media (max-width:420px){.ingrow .input{padding-left:9px;padding-right:6px}.ingrow{grid-template-columns:minmax(0,1.7fr) minmax(0,.8fr) minmax(62px,1fr) 36px}}
-@media (max-width:350px){.brand .count{font-size:.64rem;letter-spacing:0}.sync{padding:6px 9px}#pq{padding-left:12px;padding-right:8px}}
+@media (max-width:350px){.brand .count{font-family:var(--f-body);font-size:.7rem;letter-spacing:.03em;white-space:nowrap}.sync{padding:6px 9px}#pq{padding-left:12px;padding-right:8px}}
 .tegnet{--flate:#fbf6ea;--ln:#23443a}
 .art{display:block;width:100%;height:100%;fill:none;stroke:var(--ln);stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round}
 .art .f{fill:var(--flate)}
@@ -478,6 +478,17 @@ input[type=checkbox]{accent-color:var(--ok)}
 @media (max-width:350px){.drink{--b:78px;padding:15px 12px 15px 15px;column-gap:15px}.drink .linje{font-size:.88rem}.drink .stat{font-size:.82rem}.drink .stat span{white-space:normal}}
 .menu{grid-template-columns:repeat(auto-fill,minmax(min(330px,100%),1fr))}
 @media (min-width:700px){.drink{--b:96px;column-gap:22px}}
+/* ---------- søkefelt: 44 px høyt, og ikke bredere enn det trenger på Mac ---------- */
+.searchrow{align-items:center}
+.search{height:44px;padding:0 16px}
+.searchrow > .btn{height:44px;padding-block:0}
+@media (min-width:860px){
+  .toolbar{grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:14px 24px}
+  .toolbar .searchrow{max-width:400px}
+  .toolbar .groupby{grid-column:2;grid-row:1}
+  .toolbar #filters{grid-column:1/-1}
+  #view-pan .searchrow{max-width:460px}
+}
 </style>
 
 <header class="counter">
@@ -844,7 +855,7 @@ function renderGroupBy(){
 }
 function renderMenu(){
   const n=state.recipes.length;
-  $("#count").textContent = !state.loaded.r ? "Laster bibliotek …" : `${n} ${n===1?"oppskrift":"oppskrifter"} · ${state.have.size} i baren`;
+  $("#count").textContent = !state.loaded.r ? "Laster bibliotek …" : `${n} ${n===1?"drink":"drinker"} · ${state.have.size} varer hjemme`;
   renderFilters(); renderInspo();
   const el=$("#menu");
   if(!state.loaded.r){el.innerHTML=`<div class="empty" style="grid-column:1/-1"><h2>Henter oppskriftene</h2><p>Biblioteket lastes fra lagringen din.</p></div>`;return}
