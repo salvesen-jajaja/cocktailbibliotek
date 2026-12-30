@@ -25,24 +25,6 @@
   },
   {
    "for": [
-    "Mezcalrita"
-   ],
-   "id": "smvjeaj5zp5m",
-   "key": "mezcal",
-   "kjopt": false,
-   "navn": "Mezcal",
-   "sted": "taxfree",
-   "vmp": {
-    "cl": 70,
-    "navn": "Montelobos Mezcal Joven",
-    "pris": 649.9,
-    "sjekket": "25.12.2026",
-    "url": "https://www.vinmonopolet.no/Land/Mexico/Montelobos-Mezcal-Joven/p/10879701",
-    "utgatt": true
-   }
-  },
-  {
-   "for": [
     "Paloma Tonic"
    ],
    "id": "smvjzlytuvdq",
