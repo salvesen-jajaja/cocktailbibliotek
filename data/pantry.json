@@ -681,6 +681,73 @@
     "sjekket": "30.12.2026",
     "url": "https://www.vinmonopolet.no/Land/Barbados/Planteray-Rum-Grande-Reserve-Barbados/p/1918001"
    }
+  },
+  {
+   "abv": 40,
+   "cl": 5,
+   "id": "f-roseberry",
+   "navn": "Roseberry Gin",
+   "niva": 1,
+   "type": "gin",
+   "notat": "Miniatyr, Masons of Yorkshire. Rose og lyng",
+   "form": "bilde",
+   "profil": {
+    "kork": 0.134,
+    "pts": [
+     [
+      0,
+      0.08
+     ],
+     [
+      0.01,
+      0.085
+     ],
+     [
+      0.134,
+      0.085
+     ],
+     [
+      0.14,
+      0.069
+     ],
+     [
+      0.3,
+      0.07
+     ],
+     [
+      0.33,
+      0.09
+     ],
+     [
+      0.36,
+      0.13
+     ],
+     [
+      0.39,
+      0.165
+     ],
+     [
+      0.42,
+      0.183
+     ],
+     [
+      0.46,
+      0.19
+     ],
+     [
+      0.95,
+      0.19
+     ],
+     [
+      0.985,
+      0.182
+     ],
+     [
+      1,
+      0.17
+     ]
+    ]
+   }
   }
  ]
 }
