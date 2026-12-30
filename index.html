@@ -300,6 +300,21 @@ html,body{overflow-x:clip;overscroll-behavior-x:none}
 .drink.has-img > .thumb{grid-row:1 / span 2;align-self:start}
 .drink.has-img > .status{grid-column:1 / -1}
 @media (max-width:420px){.drink{padding:14px}.drink h3{font-size:1.32rem}.drink.has-img{column-gap:12px}}
+/* Lag drinken */
+.makebtn{margin-top:14px;color:var(--ink)}
+.backbtn{background:none;border:0;padding:4px 0;min-height:36px;color:inherit;cursor:pointer;font-size:.95rem;opacity:.85}
+.sheet-head:has(.backbtn) h2{margin-right:52px;overflow-wrap:anywhere}
+.make ul{list-style:none;margin:0;padding:0}
+.make li{border-bottom:1px solid var(--line)}
+.make li button{display:flex;align-items:baseline;gap:14px;width:100%;min-height:52px;padding:11px 0;border:0;background:none;text-align:left;font-size:1.28rem;line-height:1.35;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.make li button > span:not(.amt):not(.no){flex:1;min-width:0;overflow-wrap:anywhere;transition:opacity .2s}
+.make .amt{flex:none;min-width:4.4em;text-align:right;font:500 1.1rem/1.35 var(--f-mono);color:var(--brass);white-space:nowrap;transition:opacity .2s}
+.make .no{flex:none;min-width:1em;font:italic 500 1.5rem/1 var(--f-display);color:var(--brass);transition:opacity .2s}
+.make small{color:var(--muted);font-size:.9rem}
+.make .tick{flex:none;align-self:center;width:24px;height:24px;color:var(--ok);opacity:0;transition:opacity .2s}
+.make [aria-pressed="true"] > span{opacity:.45}
+.make [aria-pressed="true"] .tick{opacity:1}
+@media (prefers-reduced-motion:reduce){.make *{transition:none!important}}
 /* Bueramme rundt drinkbildene i oversikten */
 .drink.has-img > .thumb,.drink.has-img > .thumb.fr{width:66px;height:90px;margin:3px;border-radius:33px 33px 4px 4px;box-shadow:0 0 0 2px var(--surface),0 0 0 3px var(--brass)}
 
@@ -599,8 +614,8 @@ function renderMenu(){
 
 /* ---------- detail sheet ---------- */
 let serv=1, confirmDel=false, popKey=null;
-function openSheet(html){$("#sheet").innerHTML=html;$("#scrim").hidden=false;document.body.style.overflow="hidden";const f=$("#sheet").querySelector("[autofocus]");if(f)f.focus()}
-function closeSheet(){deck=null;$("#sheet").style.transform="";$("#sheet").style.opacity="";$("#scrim").hidden=true;$("#sheet").innerHTML="";$("#sheet").dataset.flask="";document.body.style.overflow=""}
+function openSheet(html){wake(false);$("#sheet").dataset.make="";$("#sheet").innerHTML=html;$("#scrim").hidden=false;document.body.style.overflow="hidden";const f=$("#sheet").querySelector("[autofocus]");if(f)f.focus()}
+function closeSheet(){deck=null;wake(false);made={id:null,done:new Set()};$("#sheet").dataset.make="";$("#sheet").style.transform="";$("#sheet").style.opacity="";$("#scrim").hidden=true;$("#sheet").innerHTML="";$("#sheet").dataset.flask="";document.body.style.overflow=""}
 function showRecipe(id){
   const r=state.recipes.find(x=>x.id===id); if(!r) return;
   confirmDel=false;
@@ -617,7 +632,8 @@ function showRecipe(id){
     <div class="sheet-head marble counter"><div class="meta">${esc(baseOf(r)||"Cocktail")}${r.eksempel?" · Eksempel":""}${r.provd===false?" · Ikke prøvd":""}</div>
       <h2>${esc(r.navn)}</h2>${(r.tags||[]).length?`<div class="meta">${esc(r.tags.join(" · "))}</div>`:""}
       <button class="star" data-fav="${esc(r.id)}" aria-pressed="${!!r.favoritt}" aria-label="${r.favoritt?"Fjern fra favoritter":"Legg til i favoritter"}">★</button>
-      <button class="x" data-act="close" aria-label="Lukk">✕</button></div>
+      <button class="x" data-act="close" aria-label="Lukk">✕</button>
+      <button class="btn makebtn" data-act="make" data-id="${esc(r.id)}">Lag drinken</button></div>
     <div class="sheet-body">
       <div>
         <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:6px">
@@ -638,6 +654,43 @@ function showRecipe(id){
   $("#sheet").dataset.id=id;
   positionGallery(id);
 }
+
+/* ---------- lag drinken: bare mål og steg i stor skrift. Trykk på en linje gir en hake, og skjermen holdes på ---------- */
+let made={id:null,done:new Set()};
+const TICK=`<svg class="tick" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.6l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+const stepsOf=r=>String(r.metode||"").replace(/([a-zæøå)]{3}[.!?])\s+(?=[A-ZÆØÅ])/g,"$1\n").split(/\n+/).map(x=>x.trim().replace(/^\d+[.)]\s+/,"")).filter(Boolean)
+  .reduce((ut,x)=>{if(ut.length&&!/\s/.test(x))ut[ut.length-1]+=" "+x;else ut.push(x);return ut},[]); /* «Hard!» hører til steget før */
+function showMake(id){
+  const r=state.recipes.find(x=>x.id===id); if(!r) return;
+  if(made.id!==id) made={id,done:new Set()};
+  const f=serv/(r.porsjoner||1), steps=stepsOf(r);
+  const line=(k,html)=>`<li><button type="button" data-made="${k}" aria-pressed="${made.done.has(k)}">${html}${TICK}</button></li>`;
+  const ings=(r.ingredienser||[]).map((i,n)=>{
+    const a=typeof i.mengde==="number"?fmt(i.mengde*f):(i.mengde||"");
+    const small=[i.merke&&scaleNote(i.merke,f),i.valgfri&&"valgfri"].filter(Boolean).join(" · ");
+    return line("i"+n,`<span class="amt">${esc(a)} ${esc(i.enhet||"")}</span><span>${esc(i.navn)}${small?` <small>${esc(small)}</small>`:""}</span>`)}).join("");
+  openSheet(`<div class="sheet-head marble counter"><button class="backbtn" data-act="unmake" data-id="${esc(id)}">‹ Oppskriften</button>
+      <h2>${esc(r.navn)}</h2><div class="meta">${esc([`${fmt(serv)} ${serv<=1?"drink":"drinker"}`,r.glass].filter(Boolean).join(" · "))}</div>
+      <button class="x" data-act="close" aria-label="Lukk">✕</button></div>
+    <div class="sheet-body make">
+      <div><p class="label">Ingredienser</p><ul>${ings}</ul></div>
+      ${steps.length?`<div><p class="label">Slik gjør du</p><ul class="steps">${steps.map((t,n)=>line("s"+n,`<span class="no">${n+1}</span><span>${esc(t)}</span>`)).join("")}</ul></div>`:""}
+      ${r.garnityr?`<div><p class="label">Garnityr</p><ul>${line("g",`<span>${esc(r.garnityr)}</span>`)}</ul></div>`:""}
+    </div>`);
+  const sh=$("#sheet"); sh.dataset.id=""; sh.dataset.make=id; sh.scrollTop=0; wake(true);
+}
+/* Skjermen holdes på der nettleseren støtter det. Låsen slippes av systemet når appen skjules, og hentes igjen etterpå. */
+let lock=null, wantLock=false;
+async function wake(on){
+  wantLock=on;
+  if(!on){lock?.release().catch(()=>{});lock=null;return}
+  if(lock||!navigator.wakeLock) return;
+  try{const l=await navigator.wakeLock.request("screen");if(!wantLock||lock){l.release();return}
+    lock=l;l.addEventListener("release",()=>{if(lock===l)lock=null})}catch{}
+}
+document.addEventListener("visibilitychange",()=>{if(wantLock&&document.visibilityState==="visible")wake(true)});
+$("#sheet").addEventListener("click",e=>{const b=e.target.closest("[data-made]");if(!b)return;
+  const k=b.dataset.made,on=!made.done.has(k);on?made.done.add(k):made.done.delete(k);b.setAttribute("aria-pressed",on)});
 
 /* ---------- edit form ---------- */
 function ingRow(i={},idx){
@@ -1341,6 +1394,8 @@ $("#sheet").addEventListener("click",e=>{
   if(b.dataset.serv){serv=Number(b.dataset.serv);showRecipe($("#sheet").dataset.id);return}
   const a=b.dataset.act;
   if(a==="close") closeSheet();
+  else if(a==="make") showMake(b.dataset.id);
+  else if(a==="unmake"){showRecipe(b.dataset.id);$("#sheet").scrollTop=0}
   else if(a==="edit") showForm(b.dataset.id);
   else if(a==="del") deleteRecipe(b.dataset.id,b);
   else if(a==="addrow"){$("#inglist").insertAdjacentHTML("beforeend",ingRow({},rowIdx++));$("#inglist").lastElementChild.querySelector("input").focus()}
