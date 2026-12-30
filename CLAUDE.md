@@ -39,6 +39,7 @@ Når brukeren forteller Claude at en drink er laget (ofte med et bilde), legges 
 Bilder brukeren legger til i appen havner som `images/app-*.jpg` uten `fokus`. Når brukeren ber om opprydding:
 1. Se på hvert bilde som mangler `fokus` (eller har dårlig utsnitt).
 2. Sett `fokus` til minste rektangel rundt glass, innhold, garnityr og stett (+3 % luft), som andeler fra øvre venstre hjørne.
+   Appen bruker `fokus` til å plassere drinken i buerammen i oversikten (`placeArch` i index.html): luft på sidene og under buen. Et presist `fokus` er nok; ikke lag egne utsnitt for rammen.
 3. Bilder over ~900 px på lengste side kan skaleres ned (JPEG kvalitet ~80).
 4. Slett bilder i `images/` som ingen oppskrift peker på, men spør først.
 

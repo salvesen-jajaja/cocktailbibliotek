@@ -673,7 +673,7 @@ function cardHTML(r){
     const tags=[r.eksempel?"Eksempel":"",r.provd===false?"Ikke prøvd":""].filter(Boolean);
     const eyebrow=[base, state.group!=="familie"&&r.familie?r.familie:"", state.group!=="servering"&&r.servering?r.servering:""].filter(Boolean).join(" · ");
     return `<div class="drink${r.bilde?" has-img":""}" data-id="${esc(r.id)}" role="button" tabindex="0" aria-label="${esc(r.navn)}">
-      ${r.bilde?`<div class="thumb fr"><img class="fg" src="${esc(r.bilde)}" alt="" loading="lazy" data-box="${esc(boxAttr(r))}" data-fill=".9"></div>`:""}
+      ${r.bilde?`<div class="thumb fr"><img class="fg" src="${esc(r.bilde)}" alt="" loading="lazy" data-box="${esc(boxAttr(r))}" data-fill=".9" data-arch="1"></div>`:""}
       <div class="head">${eyebrow?`<div class="base">${esc(eyebrow)}</div>`:""}<h3>${delNavn(r.navn)}</h3></div>
       <button class="star" data-fav="${esc(r.id)}" aria-pressed="${!!r.favoritt}" aria-label="${r.favoritt?"Fjern fra favoritter":"Legg til i favoritter"}">★</button>
       <p class="ing">${esc(required(r).map(i=>i.navn).join(" · "))}</p>
@@ -708,7 +708,7 @@ function renderMenu(){
     const pill = miss.length===0 ? `<span class="pill ok">Kan lages</span>` : miss.length===1 ? `<span class="pill warn">Mangler ${esc(miss[0].navn)}</span>` : `<span class="pill no">Mangler ${miss.length}</span>`;
     const tags=[r.eksempel?"Eksempel":"",r.provd===false?"Ikke prøvd":""].filter(Boolean);
     return `<div class="drink${r.bilde?" has-img":""}" data-id="${esc(r.id)}" role="button" tabindex="0" aria-label="${esc(r.navn)}">
-      ${r.bilde?`<div class="thumb fr"><img class="fg" src="${esc(r.bilde)}" alt="" loading="lazy" data-box="${esc(boxAttr(r))}" data-fill=".9"></div>`:""}
+      ${r.bilde?`<div class="thumb fr"><img class="fg" src="${esc(r.bilde)}" alt="" loading="lazy" data-box="${esc(boxAttr(r))}" data-fill=".9" data-arch="1"></div>`:""}
       <div class="top"><div>${base?`<div class="base">${esc(base)}</div>`:""}<h3>${esc(r.navn)}</h3></div><div class="right">${pill}<button class="star" data-fav="${esc(r.id)}" aria-pressed="${!!r.favoritt}" aria-label="${r.favoritt?"Fjern fra favoritter":"Legg til i favoritter"}">★</button></div></div>
       <p class="ing">${esc(required(r).map(i=>i.navn).join(" · "))}</p>
       ${tags.length?`<div style="display:flex;gap:6px">${tags.map(t=>`<span class="tagx">${t}</span>`).join("")}</div>`:""}
@@ -1402,9 +1402,24 @@ $("#sheet").addEventListener("submit",e=>{
 /* ---------- bildeutsnitt: drinken sentreres og vises helt ---------- */
 let focusJob=null;
 function boxAttr(r){const b=r.fokus;return b?[b.x0,b.y0,b.x1,b.y1].join(","):""}
+/* Bueramme i oversikten: drinken får luft på sidene, øvre hjørner holder seg under buen, og bildet dekker alltid hele rammen. */
+function placeArch(img,Wf,Hf,r){
+  const [x0,y0,x1,y1]=(img.dataset.box||"").split(",").map(Number); if(!(x1>x0&&y1>y0)) return false;
+  const rad=Wf/2, luft=Wf*.08, bunn=Hf*.1, minst=Math.max(Wf,Hf*r); /* bildets bredde i px når det akkurat dekker */
+  const topp=b=>{const k=rad-luft,a=Math.min(b/2,k);return rad-Math.sqrt(k*k-a*a)}; /* så langt ned må kanten av drinken ligge */
+  let w=Math.min(.74*Wf/(x1-x0), .7*Hf*r/(y1-y0));
+  while(w>minst&&topp(w*(x1-x0))+w/r*(y1-y0)>Hf-bunn) w*=.98;
+  w=Math.max(w,minst);
+  const h=w/r, bh=h*(y1-y0), t=topp(w*(x1-x0)), ledig=Hf-bunn-t-bh;
+  const y=ledig>0?t+ledig*.5:Math.max(Math.min(t,Hf*.95-bh),(Hf-bh)/2);
+  const left=Math.min(0,Math.max(Wf-w,rad-w*(x0+x1)/2)), top=Math.min(0,Math.max(Hf-h,y-h*y0));
+  img.style.width=w/Wf*100+"%"; img.style.left=left/Wf*100+"%"; img.style.top=top/Hf*100+"%";
+  return true;
+}
 function placeImg(img){
   const fr=img.parentElement, Wf=fr.clientWidth, Hf=fr.clientHeight; if(!Wf||!Hf||!img.naturalWidth) return;
   const R=Wf/Hf, r=img.naturalWidth/img.naturalHeight;
+  if(img.dataset.arch&&placeArch(img,Wf,Hf,r)) return;
   let [x0,y0,x1,y1]=(img.dataset.box||"").split(",").map(Number); let fill=Number(img.dataset.fill||.85);
   if(!(x1>x0&&y1>y0)){x0=0;y0=0;x1=1;y1=1;fill=1}
   const bw=x1-x0, bh=y1-y0;
