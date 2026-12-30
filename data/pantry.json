@@ -1021,6 +1021,22 @@
     "sjekket": "30.12.2026",
     "url": "https://www.vinmonopolet.no/Land/Cuba/Havana-Club-3-A%C3%B1os/p/11637301"
    }
+  },
+  {
+   "cl": 25,
+   "id": "f-limesupport",
+   "navn": "Lime Support",
+   "niva": 1,
+   "notat": "Super juice",
+   "type": "limejuice"
+  },
+  {
+   "cl": 25,
+   "id": "f-lemonaide",
+   "navn": "Lemon Aide",
+   "niva": 1,
+   "notat": "Super juice",
+   "type": "sitronjuice"
   }
  ]
 }

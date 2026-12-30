@@ -301,6 +301,7 @@ html,body{overflow-x:clip;overscroll-behavior-x:none}
 .drink.has-img > .status{grid-column:1 / -1}
 @media (max-width:420px){.drink{padding:14px}.drink h3{font-size:1.32rem}.drink.has-img{column-gap:12px}}
 .sheet-head h2{overflow-wrap:anywhere}
+.field[hidden],.input[hidden]{display:none}
 /* Flere varer på én gang i pantry */
 #pmulti{display:grid;gap:10px;justify-items:start;margin-top:10px}
 #pmulti[hidden]{display:none}
@@ -510,6 +511,8 @@ function catOf(name){
 }
 /* Kjenner igjen merkenavn, så «Disaronno Amaretto» teller som amaretto og «Tanqueray No. 10» som gin. */
 const BRANDS=[
+ [/lime support|super ?juice.*lime|lime.*super ?juice/,"limejuice"],
+ [/lemon aide|super ?juice.*sitron|sitron.*super ?juice/,"sitronjuice"],
  [/rittenhouse|sazerac rye|bulleit rye|\brye\b/,"rye whiskey"],
  [/pink gin|rosa gin|ros[eé] gin|gin.*\bpink\b|\bpink\b.*gin/,"rosa gin"],
  [/tanqueray|hendrick|bareksten.*(gin|botanical)|^lyng|harahorn|bombay|beefeater|gordon'?s|\broku\b|kinobi|monkey 47|sipsmith|the botanist|malfy|plymouth|gin\b/,"gin"],
@@ -876,6 +879,8 @@ const SUBTYPES={"rosa gin":"gin"};
 const childrenOf=k=>Object.keys(SUBTYPES).filter(c=>SUBTYPES[c]===k);
 function flasksOf(k){return state.flasker.filter(f=>f.type===k)}
 function flasksWithSub(k){return [...flasksOf(k),...childrenOf(k).flatMap(flasksOf)]}
+/* Saft på flaske, f.eks. super juice: uten alkohol, 25 cl, og tom flaske betyr at saften er brukt opp. */
+const erSaft=k=>/juice$/.test(k||"");
 function typeName(k){return catalog().get(k)?.navn||k}
 function typeOptions(sel){
   const cat=catalog(); const order=["Brennevin","Likør","Vermut & aperitiff","Bitter","Sirup","Mixere","Frukt & juice","Garnish","Annet"];
@@ -896,7 +901,7 @@ function showCabinet(k){
       <div class="tools" style="flex-direction:column;align-items:flex-end"><button class="iconbtn" data-act="fl-edit" data-fid="${esc(f.id)}" aria-label="Rediger ${esc(f.navn)}">✎</button>${onList(null,f.navn)?`<span class="note" style="font-size:.75rem">På listen</span>`:`<button class="btn ghost tiny" data-act="fl-buy" data-fid="${esc(f.id)}" style="${lv<=.25?"border-color:var(--warn);color:var(--warn)":""}">Kjøp ny</button>`}</div>
       ${editing?`<form class="flask-edit" data-fid="${esc(f.id)}" id="fl-edit-form">
         <label class="field"><span>Navn</span><input class="input" id="fe-navn" value="${esc(f.navn)}" required></label>
-        <div class="row2"><label class="field"><span>Størrelse</span>${sizeSelect("fe-cl",f.cl)}</label><label class="field"><span>Alkohol %</span><input class="input" id="fe-abv" inputmode="decimal" placeholder="F.eks. 40" value="${f.abv?String(f.abv).replace(".",","):""}"></label></div>
+        <div class="row2"><label class="field"><span>Størrelse</span>${sizeSelect("fe-cl",f.cl)}</label><label class="field"${erSaft(f.type)?" hidden":""}><span>Alkohol %</span><input class="input" id="fe-abv" inputmode="decimal" placeholder="F.eks. 40" value="${f.abv?String(f.abv).replace(".",","):""}"></label></div>
         <div class="row2">
         <label class="field"><span>Notat</span><input class="input" id="fe-notat" value="${esc(f.notat||"")}" placeholder="Smak, alder, hvor den er kjøpt …"></label></div>
         <label class="field"><span>Hører til</span><select class="input" id="fe-type">${typeOptions(f.type)}</select></label>
@@ -919,8 +924,8 @@ function showCabinet(k){
       ${list.length?`<div class="cabinet">${cards}</div>`:`<p class="note" style="margin:0">Ingen flasker registrert her ennå.</p>`}
       <form class="form" id="fl-add-form" style="gap:10px">
         <p class="label" style="margin:0">Legg til flaske</p>
-        <input class="input" id="fa-navn" placeholder="Navn, f.eks. ${esc(info.kat==="Brennevin"?"Lagavulin 16":"Merke og variant")}" required aria-label="Navn">
-        <div class="row2">${sizeSelect("fa-cl",info.kat==="Brennevin"||info.kat==="Likør"?70:"")}<input class="input" id="fa-abv" inputmode="decimal" placeholder="Alkohol % (valgfritt)" aria-label="Alkohol prosent"></div>
+        <input class="input" id="fa-navn" placeholder="Navn, f.eks. ${esc(info.kat==="Brennevin"?"Lagavulin 16":erSaft(k)?"super juice":"Merke og variant")}" required aria-label="Navn">
+        <div class="row2">${sizeSelect("fa-cl",erSaft(k)?25:info.kat==="Brennevin"||info.kat==="Likør"?70:"")}<input class="input" id="fa-abv" ${erSaft(k)?"hidden":""} inputmode="decimal" placeholder="Alkohol % (valgfritt)" aria-label="Alkohol prosent"></div>
         <input class="input" id="fa-notat" placeholder="Notat (valgfritt)" aria-label="Notat">
         <div class="actions" style="justify-content:space-between;align-items:center">
           <label class="check"><input type="checkbox" data-act="fl-have" ${state.have.has(k)?"checked":""}> Har ${esc(info.navn.toLowerCase())} hjemme</label>
@@ -943,7 +948,7 @@ function showFlaskForm(){typeTouched=false;
     </form>`);
   $("#sheet").dataset.id=""; $("#sheet").dataset.flask="";
 }
-const SIZES=[5,10,20,35,50,70,75,100,150,175];
+const SIZES=[5,10,20,25,35,50,70,75,100,150,175];
 function sizeSelect(id,val,label){return `<select class="input" id="${id}" aria-label="${label||"Størrelse"}"><option value="">Størrelse ukjent</option>${SIZES.map(c=>`<option value="${c}" ${Number(val)===c?"selected":""}>${c} cl${c===100?" (1 liter)":""}</option>`).join("")}</select>`}
 const numAbv=v=>{const n=Number(String(v||"").replace(",",".").replace("%","").trim());return n>0&&n<=100?n:null};
 function newFlask(navn,type,notat,cl,abv){
@@ -1360,6 +1365,7 @@ function geo(f){
 function liqColor(type){
   const t=type||"";
   if(/bourbon|scotch|whisk|rye|mørk rom|cognac|amaretto|kaffe|drambuie|lønne|demerara|søt vermut/.test(t)) return "var(--liq-amber)";
+  if(/limejuice/.test(t)) return "#cdd48c"; if(/juice$/.test(t)) return "#ead27a";
   if(/campari|aperol|grenadine|cassis|tranebær/.test(t)) return "var(--liq-red)";
   return "var(--liq-clear)";
 }
@@ -1409,7 +1415,11 @@ async function profileFromPhoto(file){
 }
 function commitLevel(fid,lv){
   const f=state.flasker.find(x=>x.id===fid); if(!f||f.niva===lv) return;
-  const wasLow=(f.niva??1)<=.25; f.niva=lv; queuePantry();
+  const wasLow=(f.niva??1)<=.25; f.niva=lv;
+  if(erSaft(f.type)){const igjen=flasksOf(f.type).some(x=>(x.niva??1)>0), hadde=state.have.has(f.type);
+    if(igjen!==hadde){igjen?state.have.add(f.type):state.have.delete(f.type);renderPantry();renderMenu();showCabinet($("#sheet").dataset.flask);
+      const n=typeName(f.type), raw=rawFor(f.type); toast(igjen?`${n} er i pantry igjen`:raw?`Tomt, men du har fortsatt ${raw}`:`Tomt. ${n} er tatt ut av pantry`)}}
+  queuePantry();
   if(wasLow!==(lv<=.25)) showCabinet($("#sheet").dataset.flask);
 }
 let dragBtl=null;
