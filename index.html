@@ -370,18 +370,17 @@ html,body{overflow-x:clip;overscroll-behavior-x:none}
 @media (max-width:350px){.deler{font-size:.86rem}.deler li{gap:5px}.deler li + li::before{margin:0 2px 0 7px}.deler svg{width:17px;height:17px}}
 /* fra rotdrinken til denne drinken */
 .rotkart{display:grid;grid-template-columns:auto minmax(0,1fr) auto minmax(0,1.25fr);border:1px solid var(--line);border-radius:14px;padding:12px 16px 8px}
-.rotkart.en{grid-template-columns:auto minmax(0,1fr)}
 .rotkart > div{display:grid;grid-template-columns:subgrid;grid-column:1/-1;column-gap:12px;align-items:center;padding:8px 0;border-top:1px solid var(--line)}
-.rotkart > .topp{border-top:0;padding-top:0;align-items:end;font-family:var(--f-display);font-style:italic;font-size:1.22rem;line-height:1.12}
+.rotkart > :first-child{border-top:0;padding-top:0}
+.rotkart > .topp{align-items:end;font-family:var(--f-display);font-style:italic;font-size:1.22rem;line-height:1.12}
 .rotkart .topp > :first-child{width:20px}
 .rotkart .topp span{min-width:0;hyphens:manual;overflow-wrap:break-word}
 .rotkart svg{width:20px;height:20px;fill:none;stroke:var(--brass);stroke-width:1.3;stroke-linejoin:round;stroke-linecap:round}
-.rotkart .fra,.rotkart .lik{color:var(--muted)}
+.rotkart .fra,.deler .ev{color:var(--muted)}
 .rotkart .til{font-weight:500}
 .rotkart .pil{color:var(--brass)}
-.rotkart .lik,.rotkart .pil.lik{font-weight:400;color:var(--muted)}
 .rotkart .pluss{color:var(--brass);font-size:1.3rem;line-height:1;text-align:center}
-.sheet-head .rotlenke{border:0;background:none;color:inherit;font:inherit;padding:4px 0;margin:-4px 0;cursor:pointer;text-decoration:underline;text-decoration-color:var(--brass-soft);text-decoration-thickness:1px;text-underline-offset:5px}
+.sheet-head .rotlenke{border:0;background:none;color:inherit;font:inherit;padding:4px 0;margin:-4px 0;border-radius:4px;cursor:pointer;text-decoration:underline;text-decoration-color:var(--brass-soft);text-decoration-thickness:1px;text-underline-offset:5px}
 .toolbar{grid-template-columns:minmax(0,1fr)}
 .searchrow > .btn{flex:none;padding-left:14px;padding-right:14px}
 .deck{position:sticky;bottom:0;z-index:2;display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:6px;padding:8px max(10px,env(safe-area-inset-left,0px)) calc(8px + env(safe-area-inset-bottom,0px));background:color-mix(in srgb,var(--surface) 92%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-top:1px solid var(--brass-soft)}
@@ -743,7 +742,7 @@ function renderFilters(){
 }
 const GROUPS={
   familie:{navn:"Familie",felt:"familie",orden:["Margarita","Sour","Daiquiri","Gimlet","Smash","Fizz","Highball","Mule & Buck","Old Fashioned","Spirit-forward","Punch & Tiki","Cremet & dessert","Komponenter","Infusjoner"],
-    beskr:{"Margarita":"Tequila eller mezcal, lime og appelsinlikør, med alle variantene","Sour":"Sprit, sitrus og sødme, ofte med eggehvite","Daiquiri":"Rom, lime og sukker","Gimlet":"Gin og lime, ristet og silt","Smash":"Muddlede urter, sitrus og sprit","Fizz":"En sour toppet med soda","Highball":"Sprit og mixer over is i høyt glass","Mule & Buck":"Sprit, lime og ingefærøl","Old Fashioned":"Sprit, sukker og bitter, rørt over is","Spirit-forward":"Rørte drinker der spriten bærer","Punch & Tiki":"Rom, sitrus, sukker og krydder","Cremet & dessert":"Fløte eller likør i hovedrollen","Komponenter":"Skum, sirup og annet som brukes i andre drinker","Infusjoner":"Hjemmelaget sprit med smak av frukt, urter eller krydder"}},
+    beskr:{"Margarita":"Tequila eller mezcal, lime og appelsinlikør, med alle variantene","Sour":"Sprit, sitrus og sødme, ofte med eggehvite","Daiquiri":"Rom, lime og sukker","Gimlet":"Gin og lime, ristet og silt","Smash":"Muddlede urter, sitrus og sprit","Fizz":"En sour toppet med soda","Highball":"Sprit og mixer over is i høyt glass","Mule & Buck":"Sprit, lime og ingefærøl","Old Fashioned":"Sprit, sukker og bitters, rørt over is","Spirit-forward":"Rørte drinker der spriten bærer","Punch & Tiki":"Rom, sitrus, sukker og krydder","Cremet & dessert":"Fløte eller likør i hovedrollen","Komponenter":"Skum, sirup og annet som brukes i andre drinker","Infusjoner":"Hjemmelaget sprit med smak av frukt, urter eller krydder"}},
   /* De seks rotdrinkene fra Cocktail Codex (Death & Co.). Familiene blir undergrupper. */
   rot:{navn:"Root 6",felt:"rot",orden:["Old Fashioned","Martini","Daiquiri","Sidecar","Highball","Flip"],
     beskr:{"Utenfor Root 6":"Skum, infusjoner og annet som brukes i andre drinker"}},
@@ -2089,7 +2088,7 @@ $("#sheet").addEventListener("change",e=>{if(e.target.id!=="vhjemme")return;velg
   tegnVelg()});
 
 /* ---------- fra rotdrinken til denne drinken ----------
-   Hver rotdrink har noen få roller (sprit, sitrus, søtt). Vi viser hva som fyller rollene i roten og i drinken, og hva som er lagt til. */
+   Hver rotdrink er en mal med noen få roller (sprit, sitrus, sukker). Vi viser hva som fyller rollene i drinken, og hva som er lagt til. */
 const ROLLE_IKON={
   sprit:`<path d="M8.2 2h3.6v4.2c0 1.6 2.4 1.9 2.4 4.2V18H5.8v-7.6c0-2.3 2.4-2.6 2.4-4.2ZM5.8 11.6h8.4"/>`,
   sitrus:`<circle cx="10" cy="10" r="7.6"/><circle cx="10" cy="10" r="5.6"/><path d="M10 4.4v11.2M4.4 10h11.2M6 6l8 8M14 6l-8 8"/>`,
@@ -2103,35 +2102,32 @@ const ROLLE={
   sprit:i=>i.kat==="Brennevin"||key(i.navn)==="te", sitrus:i=>/^(lime|sitron|grapefrukt)(juice)?$/.test(key(i.type||i.navn)),
   sott:i=>i.kat==="Sirup"||/^sukker|honning/.test(key(i.navn)), likor:i=>i.kat==="Likør", bitter:i=>i.kat==="Bitter",
   vermut:i=>/vermut|sherry|lillet/.test(key(i.type||i.navn)), mixer:i=>i.kat==="Mixere", egg:i=>/^egg$|eggeplomme|fløte|melk/.test(key(i.navn))};
+/* [rolle, navn, valgfri]. Rollene er allmenne: en highball er en hvilken som helst sprit med mixer, ikke bare whisky. */
 const ROT={
-  "Old Fashioned":[["sprit","Whiskey"],["sott","Sukker"],["bitter","Angostura"]],
-  "Martini":[["sprit","Gin"],["vermut","Tørr vermut"]],
-  "Daiquiri":[["sprit","Rom"],["sitrus","Lime"],["sott","Sukker"]],
-  "Sidecar":[["sprit","Cognac"],["sitrus","Sitron"],["likor","Appelsinlikør"]],
-  "Highball":[["sprit","Whisky"],["mixer","Soda"]],
-  "Flip":[["sprit","Brandy"],["sott","Sukker"],["egg","Egg"]]};
+  "Old Fashioned":[["sprit","Sprit"],["sott","Sukker"],["bitter","Bitters"]],
+  "Martini":[["sprit","Sprit"],["vermut","Vermut"],["bitter","Bitters",true]],
+  "Daiquiri":[["sprit","Sprit"],["sitrus","Sitrus"],["sott","Sukker"]],
+  "Sidecar":[["sprit","Sprit"],["sitrus","Sitrus"],["likor","Likør"]],
+  "Highball":[["sprit","Sprit"],["mixer","Mixer"]],
+  "Flip":[["sprit","Sprit"],["sott","Sukker"],["egg","Egg eller fløte"]]};
 const rolleIkon=k=>`<svg viewBox="0 0 20 20" aria-hidden="true">${ROLLE_IKON[k]}</svg>`;
 /* bestanddelene i en rotdrink, vist øverst i gruppen */
-const rotDeler=k=>`<ul class="deler" aria-label="Bestanddeler i ${esc(k)}">${ROT[k].map(([rolle,n])=>`<li>${rolleIkon(rolle)}${esc(n)}</li>`).join("")}</ul>`;
+const rotDeler=k=>`<ul class="deler" aria-label="Bestanddeler i ${esc(k)}">${ROT[k].map(([rolle,n,valgfri])=>`<li${valgfri?` class="ev"`:""}>${rolleIkon(rolle)}${valgfri?`(${esc(n)})`:esc(n)}</li>`).join("")}</ul>`;
 const rotNavn=i=>{const n=i.type||(i.navn.includes("/")?i.navn.split("/").pop().trim():i.navn);
-  return n.replace(/^(Lime|Sitron|Grapefrukt)juice$/,"$1").replace(/^Sukkerlake$/,"Sukker").replace(/^Angostura bitter$/,"Angostura").replace(/^Hylleblomstlikør$/,"Hylleblomst")};
-const LIKT=[/rom$/i,/whisk|bourbon|^rye|scotch/i,/^sukker|demerara/i,/triple sec|cura[cç]ao|cointreau|appelsinlik/i,/^angostura/i];
-const sammeSom=(a,b)=>key(a)===key(b)||LIKT.some(re=>re.test(a)&&re.test(b));
+  return n.replace(/^(Lime|Sitron|Grapefrukt)juice$/,"$1").replace(/^Angostura bitter$/,"Angostura").replace(/^Hylleblomstlikør$/,"Hylleblomst")};
 function rotKart(r){
   const rot=ROT[r.rot]; if(!rot||!erDrink(r)) return "";
   const [navn]=kortNavn(r), selv=key(navn).replace(/^dry /,"")===key(r.rot);
   const smaa=i=>["drp","dash"].includes(i.enhet)||i.mengde==null;
   let igjen=(r.ingredienser||[]).filter(i=>i.navn&&!i.valgfri&&!/salt|saline|^vann$|^is$/.test(key(i.navn)));
   const ta=f=>{const t=igjen.filter(f);igjen=igjen.filter(i=>!t.includes(i));return t};
-  const rader=rot.map(([k,fra])=>{
+  const rader=rot.map(([k,fra,valgfri])=>{
     let t=ta(i=>ROLLE[k](i)&&(k==="bitter"||!smaa(i)||/^gin$|^tonic$|^cola$|^soda$/i.test(i.type||i.navn)||i.kat==="Mixere"));
     if(!t.length&&k==="sott") t=ta(ROLLE.likor); /* Rusty Nail: likøren er det søte */
-    return {k,fra,til:[...new Set(t.map(rotNavn))]}});
-  if(selv) return `<div id="rotkart"><p class="label">Rotdrink</p><div class="rotkart en"><div class="topp"><span></span><span>${esc(r.rot)}</span></div>${rader.map(x=>`<div>${rolleIkon(x.k)}<span>${esc(x.fra)}</span></div>`).join("")}</div></div>`;
+    return {k,fra,valgfri,til:[...new Set(t.map(rotNavn))]}}).filter(x=>x.til.length||!x.valgfri);
   const pluss=[...new Set(igjen.filter(i=>!/^absint$|habanerovodka/.test(key(i.navn))).map(rotNavn))];
-  return `<div id="rotkart"><p class="label">Fra ${esc(r.rot)}</p><div class="rotkart"><div class="topp"><span></span><span class="fra">${esc(r.rot)}</span><span></span><span>${delOrd(navn)}</span></div>
-    ${rader.map(x=>{const lik=x.til.length===1&&sammeSom(x.fra,x.til[0]);
-      return `<div>${rolleIkon(x.k)}<span class="fra">${esc(x.fra)}</span><span class="pil${lik?" lik":""}" aria-label="${lik?"er lik":"blir til"}">${lik?"=":"→"}</span><span class="til${lik?" lik":""}">${esc(x.til.join(" og "))||"–"}</span></div>`}).join("")}
+  return `<div id="rotkart"><p class="label">Root 6${selv?" · "+esc(r.rot):""}</p><div class="rotkart">${selv?"":`<div class="topp"><span></span><span class="fra">${esc(r.rot)}</span><span></span><span>${delOrd(navn)}</span></div>`}
+    ${rader.map(x=>`<div>${rolleIkon(x.k)}<span class="fra">${esc(x.fra)}</span><span class="pil" aria-hidden="true">${x.til.length?"→":""}</span><span class="til">${esc(x.til.map((t,i)=>i&&x.k!=="likor"&&x.k!=="sprit"?t.toLowerCase():t).join(", ").replace(/, ([^,]*)$/," og $1"))||"–"}</span></div>`).join("")}
     ${pluss.length?`<div><span class="pluss" aria-hidden="true">+</span><span></span><span></span><span class="til">${esc(pluss.join(", "))}</span></div>`:""}</div></div>`;
 }
 
