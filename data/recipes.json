@@ -3653,5 +3653,66 @@
   ],
   "metode": "Riv ingefæren og press ut saften.\nRør saften inn i sukkerlaken.",
   "notater": "Spicy: mye sterkere enn Oleo Saccharum-varianten.\n22 ml i Sunday Service ble ginger forward.\nFlasken til høyre på bildet."
+ },
+ "ginger-southside": {
+  "bilde": "images/ginger-southside.jpg",
+  "familie": "Sour",
+  "fokus": {
+   "x0": 0.223,
+   "x1": 0.796,
+   "y0": 0.308,
+   "y1": 0.935
+  },
+  "garnityr": "Mynteblad",
+  "glass": "Coupe",
+  "ingredienser": [
+   {
+    "enhet": "ml",
+    "kat": "Brennevin",
+    "mengde": 60,
+    "navn": "Tanqueray No. 10",
+    "valgfri": false,
+    "type": "Gin"
+   },
+   {
+    "enhet": "ml",
+    "kat": "Frukt & juice",
+    "mengde": 30,
+    "navn": "Sitronjuice",
+    "valgfri": false
+   },
+   {
+    "enhet": "ml",
+    "kat": "Sirup",
+    "mengde": 10,
+    "navn": "Ingefærsirup",
+    "valgfri": false
+   },
+   {
+    "enhet": "ml",
+    "kat": "Sirup",
+    "mengde": 10,
+    "navn": "Myntesirup",
+    "valgfri": false,
+    "merke": "1:1"
+   }
+  ],
+  "kilde": "Lagt inn 30.12.2026",
+  "metode": "Shake alt med is.\nDobbeltsil i en kald Coupe.\nPynt med mynteblad.",
+  "navn": "Ginger Southside",
+  "notater": "",
+  "provd": true,
+  "samlinger": [],
+  "servering": "Served up",
+  "tags": [
+   "urtete",
+   "mynte",
+   "ingefær"
+  ],
+  "teknikk": "Shaken",
+  "rot": "Daiquiri",
+  "variantgruppe": "Sour",
+  "variant": "Ginger Southside",
+  "variantnr": 5
  }
 }
