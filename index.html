@@ -31,7 +31,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 /* ---------- marble counter ---------- */
 .counter{
   background-color:var(--marble);
-  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='300'%3E%3Cfilter id='m'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.006 0.03' numOctaves='5' seed='7'/%3E%3CfeColorMatrix values='0 0 0 0 0.75  0 0 0 0 0.9  0 0 0 0 0.8  1.6 0 0 0 -0.75'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23m)' opacity='.38'/%3E%3C/svg%3E");
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='300'%3E%3Cfilter id='m' x='0' y='0' width='1' height='1'%3E%3CfeTurbulence stitchTiles='stitch' type='fractalNoise' baseFrequency='0.006 0.03' numOctaves='5' seed='7'/%3E%3CfeColorMatrix values='0 0 0 0 0.75  0 0 0 0 0.9  0 0 0 0 0.8  1.6 0 0 0 -0.75'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23m)' opacity='.38'/%3E%3C/svg%3E");
   background-size:600px 300px;
   color:var(--marble-ink);
   border-bottom:3px solid var(--brass);
@@ -115,9 +115,10 @@ main .wrap{padding-block:20px 64px}
 .serv{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
 .serv .chip{padding:4px 11px}
 .method{white-space:pre-wrap;margin:0;max-width:65ch}
-.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
-.fact{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
-.fact b{display:block;font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:500}
+.facts{margin:0;border-top:1px solid var(--line)}
+.facts div{display:grid;grid-template-columns:5.6rem minmax(0,1fr);gap:12px;align-items:baseline;padding:9px 0;border-bottom:1px solid var(--line)}
+.facts dt{font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.facts dd{margin:0;overflow-wrap:anywhere}
 .actions{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
 
 /* ---------- form ---------- */
@@ -411,6 +412,48 @@ html,body{overflow-x:clip;overscroll-behavior-x:none}
 .logg time{font-family:var(--f-mono);font-size:.74rem;color:var(--muted)}
 .logg b{font-weight:500}
 .logg p{margin:0;font-size:.94rem;color:var(--muted)}
+/* ---------- opprydding: felles rytme i alle vinduer ---------- */
+input[type=checkbox]{accent-color:var(--ok)}
+.chips#filters{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 calc(-1 * max(16px,env(safe-area-inset-left,0px)));padding:2px max(16px,env(safe-area-inset-left,0px))}
+.chips#filters::-webkit-scrollbar{display:none}
+#filters .chip{flex:none;white-space:nowrap}
+.groupby label{font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.groupby select{display:none;border:0;border-bottom:1.5px solid var(--brass);border-radius:0;background:none;padding:4px 2px;min-height:34px;font-size:1rem;cursor:pointer}
+@media (max-width:640px){.groupby select{display:block}.groupby button{display:none}
+  .counter .brand{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:10px 12px}
+  .brand h1{grid-column:1/-1;padding-right:0}
+  .sync{position:static}
+  .brand .count{font-size:.72rem;letter-spacing:.05em}}
+.drink{align-content:stretch;grid-template-rows:auto 1fr auto}
+.drink .base{font-size:.69rem;letter-spacing:.06em}
+.drink h3{hyphens:manual}
+.sheet-head:not(:has(.star)) h2{margin-right:52px}
+.sheet-head:not(.marble){padding-bottom:2px}
+.spec-hint{gap:6px 16px}
+.row2 > :last-child:nth-child(odd){grid-column:1/-1}
+.ingrow{grid-template-columns:minmax(0,2fr) minmax(0,.9fr) minmax(0,1fr) 36px}
+.ingrow .merkein{grid-column:2/-1}
+.ingrow .forslagin{grid-column:1/3}
+.ingrow .optl{grid-column:3/-1;justify-self:end;white-space:nowrap}
+.syncst{font-family:inherit;font-size:.95rem;letter-spacing:0;margin:0}
+.setnote p:first-child{margin-top:0}
+.bottle.has-fl[aria-pressed="true"]{border-color:var(--ok)}
+.bottle .fl{border:0;padding:0;color:var(--muted);font-size:.72rem}
+.next .buy{list-style:none;padding:0;gap:0}
+.buy li{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:7px 0;border-top:1px solid var(--line)}
+.buy li:first-child{border-top:0;padding-top:0}.buy li:last-child{padding-bottom:0}
+.buy li > div{min-width:0}
+.buy .gain{margin-left:4px}
+.buy .btn{flex:none;padding:4px 12px}
+.buy .onl{flex:none;color:var(--brass);font-size:.85rem}
+.favs{grid-template-columns:repeat(auto-fit,minmax(min(130px,100%),1fr))}
+.lenker{display:flex;flex-wrap:wrap;gap:0 16px;align-items:center}
+.lenker a,.lenker button{padding:6px 0}
+.shoplist{border-top:0}
+.item .pr{gap:3px}
+.item{padding:14px 2px}
+@media (max-width:420px){.ingrow .input{padding-left:9px;padding-right:6px}.ingrow{grid-template-columns:minmax(0,1.7fr) minmax(0,.8fr) minmax(62px,1fr) 36px}}
+@media (max-width:350px){.brand .count{font-size:.64rem;letter-spacing:0}.sync{padding:6px 9px}#pq{padding-left:12px;padding-right:8px}}
 </style>
 
 <header class="counter">
@@ -454,7 +497,7 @@ html,body{overflow-x:clip;overscroll-behavior-x:none}
 
     <section id="view-shop" hidden>
       <div class="pantry-head"><h2>Handleliste</h2><span class="muted" id="shop-sum"></span></div>
-      <p class="note" style="margin:0">Brennevin, likør, vermut og bitter havner på taxfree-listen. Resten havner på butikklisten. Du kan flytte varer mellom listene.</p>
+      <p class="note" style="margin:0">Alkohol går til taxfree, resten til butikken. Du kan flytte varer mellom listene.</p>
       <div class="stores" role="group" aria-label="Velg liste">
         <button class="store" data-store="taxfree" aria-pressed="true"><span>Flyplassen</span><b>Taxfree</b><span id="cnt-taxfree"></span></button>
         <button class="store" data-store="butikk" aria-pressed="false"><span>Dagligvare</span><b>Butikken</b><span id="cnt-butikk"></span></button>
@@ -474,9 +517,10 @@ html,body{overflow-x:clip;overscroll-behavior-x:none}
         <h2>Hjemmebaren</h2>
         <span class="muted" id="pan-sum"></span>
       </div>
-      <div style="display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap"><p class="note" style="margin:0;max-width:52ch">Trykk på det du har hjemme. Tallet viser hvor mange oppskrifter som bruker ingrediensen. Ingredienser med flasker i barskapet åpnes med et trykk.</p><button class="btn primary" id="add-flask">+ Flaske</button></div>
+      <p class="note" style="margin:0">Trykk på det du har hjemme. Tallet viser hvor mange oppskrifter som bruker det.</p>
       <div class="searchrow" style="margin-top:14px">
-        <input class="search" id="pq" type="search" placeholder="Søk, eller skriv gin, lime, soda" aria-label="Finn ingrediens, eller skriv flere varer med komma mellom" autocomplete="off" enterkeyhint="done">
+        <input class="search" id="pq" type="search" placeholder="Søk: gin, lime, soda" aria-label="Finn ingrediens, eller skriv flere varer med komma mellom" autocomplete="off" enterkeyhint="done">
+        <button class="btn primary" id="add-flask">+ Flaske</button>
       </div>
       <div id="pmulti" aria-live="polite" hidden></div>
       <div id="next"></div>
@@ -603,7 +647,7 @@ function renderFilters(){
   const all=state.recipes, klar=all.filter(r=>missing(r).length===0).length, nesten=all.filter(r=>missing(r).length===1).length, uprovd=all.filter(r=>r.provd===false).length;
   const bases=[...new Set(all.map(r=>baseOf(r)).filter(Boolean))].sort((a,b)=>a.localeCompare(b,"nb"));
   const nfav=all.filter(r=>r.favoritt).length;
-  const chips=[["alle","Alle",all.length],["fav","★ Favoritter",nfav],["klar","Kan lages nå",klar],["nesten","Mangler én",nesten],...allSamlinger().map(x=>["sam:"+x,x,all.filter(r=>(r.samlinger||[]).includes(x)).length]),...(uprovd?[["uprovd","Ikke prøvd",uprovd]]:[]),...[].map(b=>["base:"+key(b),b,all.filter(r=>key(baseOf(r))===key(b)).length])];
+  const chips=[["klar","Kan lages nå",klar],["nesten","Mangler én",nesten],["fav","★ Favoritter",nfav],...allSamlinger().map(x=>["sam:"+x,x,all.filter(r=>(r.samlinger||[]).includes(x)).length]),...(uprovd?[["uprovd","Ikke prøvd",uprovd]]:[]),...[].map(b=>["base:"+key(b),b,all.filter(r=>key(baseOf(r))===key(b)).length])];
   $("#filters").innerHTML=chips.map(([id,l,n])=>`<button class="chip" data-f="${esc(id)}" aria-pressed="${state.filter===id}">${esc(l)}<span class="n">${n}</span></button>`).join("");
 }
 const GROUPS={
@@ -621,6 +665,8 @@ state.group="familie"; try{const g=localStorage.getItem("cb-group");if(g in GROU
 function groupOf(r,g){return g==="sprit"?(baseOf(r)||""):(r[GROUPS[g].felt]||"")}
 function groupsOf(r,g){const v=groupOf(r,g);return Array.isArray(v)?(v.length?v:[g==="samling"?"Uten samling":""]):[v]}
 const allSamlinger=()=>[...new Set(state.recipes.flatMap(r=>r.samlinger||[]))].sort((a,b)=>a.localeCompare(b,"nb"));
+/* Lange sammensatte navn deles på riktig sted: «Bringebær-margarita». */
+const delNavn=n=>esc(n).replace(/([a-zæøå]{4})(margarita|mezcalrita|daiquiri|spøkels)/gi,"$1&shy;$2");
 function cardHTML(r){
     const miss=missing(r), base=baseOf(r);
     const pill = miss.length===0 ? `<span class="pill ok">Kan lages</span>` : miss.length===1 ? `<span class="pill warn">Mangler ${esc(miss[0].navn)}</span>` : `<span class="pill no">Mangler ${miss.length}</span>`;
@@ -628,14 +674,14 @@ function cardHTML(r){
     const eyebrow=[base, state.group!=="familie"&&r.familie?r.familie:"", state.group!=="servering"&&r.servering?r.servering:""].filter(Boolean).join(" · ");
     return `<div class="drink${r.bilde?" has-img":""}" data-id="${esc(r.id)}" role="button" tabindex="0" aria-label="${esc(r.navn)}">
       ${r.bilde?`<div class="thumb fr"><img class="fg" src="${esc(r.bilde)}" alt="" loading="lazy" data-box="${esc(boxAttr(r))}" data-fill=".9"></div>`:""}
-      <div class="head">${eyebrow?`<div class="base">${esc(eyebrow)}</div>`:""}<h3>${esc(r.navn)}</h3></div>
+      <div class="head">${eyebrow?`<div class="base">${esc(eyebrow)}</div>`:""}<h3>${delNavn(r.navn)}</h3></div>
       <button class="star" data-fav="${esc(r.id)}" aria-pressed="${!!r.favoritt}" aria-label="${r.favoritt?"Fjern fra favoritter":"Legg til i favoritter"}">★</button>
       <p class="ing">${esc(required(r).map(i=>i.navn).join(" · "))}</p>
       <div class="status">${pill}${tags.map(t=>`<span class="tagx">${t}</span>`).join("")}</div>
     </div>`;
 }
 function renderGroupBy(){
-  $("#groupby").innerHTML=`<span>Grupper etter</span>`+Object.entries(GROUPS).map(([k,g])=>`<button data-g="${k}" aria-pressed="${state.group===k}">${g.navn}</button>`).join("");
+  $("#groupby").innerHTML=`<label for="g-sel">Grupper etter</label><select id="g-sel">${Object.entries(GROUPS).map(([k,g])=>`<option value="${k}" ${state.group===k?"selected":""}>${g.navn}</option>`).join("")}</select>`+Object.entries(GROUPS).map(([k,g])=>`<button data-g="${k}" aria-pressed="${state.group===k}">${g.navn}</button>`).join("");
 }
 function renderMenu(){
   const n=state.recipes.length;
@@ -716,7 +762,11 @@ function showRecipe(id){
   const rows=(r.ingredienser||[]).map(i=>{
     const has=hasIng(i);
     const a=(typeof i.mengde==="number")?fmt(i.mengde*serv/(r.porsjoner||1)):(i.mengde||"");
-    return `<tr><td class="amt">${esc(a)} ${esc(i.enhet||"")}</td><td>${esc(i.navn)}${i.merke?` <span class="merke">· ${esc(scaleNote(i.merke,serv/(r.porsjoner||1)))}</span>`:""}${i.forslag?`<span class="forslag">eller ${esc(i.forslag)}</span>`:""}${i.valgfri?` <span class="opt">(valgfri)</span>`:""}${onList(key(i.navn),i.navn)?`<span class="onlist">På ${STORES[(state.shop.find(x=>!x.kjopt&&(x.key===key(i.navn)||key(x.navn)===key(i.navn)))||{}).sted||"butikk"].toLowerCase()}-listen</span>`:""}${(()=>{const fl=flasksOf(key(i.navn)).concat(i.type?flasksOf(key(i.type)):[]);const alt=fl.length?[]:altKeys(i).flatMap(flasksOf);return fl.length?`<span class="inbar">I barskapet: ${esc(fl.map(f=>f.navn).join(", "))}</span>`:alt.length?`<span class="inbar">I barskapet (alternativ): ${esc(alt.map(f=>f.navn).join(", "))}</span>`:""})()}</td><td class="have">${(()=>{const k=key(i.type||i.navn),ol=onList(k,i.navn)||onList(key(i.navn),i.navn);const lab=ol?`${i.navn} står på handlelisten. Trykk for å fjerne.`:`Legg ${i.navn} på handlelisten`;
+    return `<tr><td class="amt">${esc(a)} ${esc(i.enhet||"")}</td><td>${esc(i.navn)}${i.merke?` <span class="merke">· ${esc(scaleNote(i.merke,serv/(r.porsjoner||1)))}</span>`:""}${i.valgfri?` <span class="opt">· valgfri</span>`:""}${i.forslag?`<span class="forslag">eller ${esc(i.forslag)}</span>`:""}${(()=>{
+      const fl=flasksOf(key(i.navn)).concat(i.type?flasksOf(key(i.type)):[]), alt=fl.length?[]:altKeys(i).flatMap(flasksOf);
+      const vare=has&&state.shop.find(x=>!x.kjopt&&(x.key===key(i.navn)||key(x.navn)===key(i.navn)));
+      const t=[fl.length?"I barskapet: "+fl.map(f=>f.navn).join(", "):alt.length?"I barskapet (alternativ): "+alt.map(f=>f.navn).join(", "):"",vare?`${fl.length||alt.length?"på":"På"} ${STORES[vare.sted||"butikk"].toLowerCase()}-listen`:""].filter(Boolean).join(" · ");
+      return t?`<span class="inbar">${esc(t)}</span>`:""})()}</td><td class="have">${(()=>{const k=key(i.type||i.navn),ol=onList(k,i.navn)||onList(key(i.navn),i.navn);const lab=ol?`${i.navn} står på handlelisten. Trykk for å fjerne.`:`Legg ${i.navn} på handlelisten`;
       const cart=has?"":`<button class="dotbtn cart${ol?" on":""}${popKey===k?" pop":""}" data-dot="${esc(k)}" data-navn="${esc(i.navn)}" aria-pressed="${ol}" aria-label="${esc(lab)}" title="${esc(lab)}">${ol?`<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 3h2.2l2 9.2h8.6L17 6H5.2Z" fill="currentColor" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M8.4 8.6l1.6 1.6 3-3" fill="none" stroke="var(--surface)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="7.6" cy="16" r="1.4" fill="currentColor"/><circle cx="13.6" cy="16" r="1.4" fill="currentColor"/></svg>`:`<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 3h2.2l2 9.2h8.6L17 6H5.2" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><circle cx="7.6" cy="16" r="1.4" fill="currentColor"/><circle cx="13.6" cy="16" r="1.4" fill="currentColor"/></svg>`}</button>`;
       const hl=`${has?"Har":"Har ikke"} ${i.navn}. Trykk for å endre.`;
       return `<div class="hv">${cart}<button class="dotbtn" data-hv="${esc(k)}" aria-pressed="${has}" aria-label="${esc(hl)}" title="${esc(hl)}"><span class="dot ${has?"":(i.valgfri?"opt":"miss")}"></span></button></div>`})()}</td></tr>`}).join("");
@@ -735,10 +785,10 @@ function showRecipe(id){
           <div class="serv"><span class="note">Antall</span>${(r.porsjonsvalg||[...new Set([0.5,1,2,4,6,r.porsjoner||1])]).slice().sort((x,y)=>x-y).map(n=>`<button class="chip" data-serv="${n}" aria-pressed="${serv===n}">${fmt(n)}</button>`).join("")}</div>
         </div>
         <table class="spec">${rows}</table>
-        <p class="spec-hint"><i><span class="dot"></span>Har</i><i><span class="dot miss"></span>Mangler</i><i style="color:var(--brass)"><svg style="width:14px;height:14px" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 3h2.2l2 9.2h8.6L17 6H5.2" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><circle cx="7.6" cy="16" r="1.4" fill="currentColor"/><circle cx="13.6" cy="16" r="1.4" fill="currentColor"/></svg><span style="color:var(--muted)">På listen</span></i><span>Trykk på prikken når du har ingrediensen, og på vogna for å legge den på handlelisten.</span></p>
+        <p class="spec-hint"><i><span class="dot"></span>Har</i><i><span class="dot miss"></span>Mangler</i><i style="color:var(--brass)"><svg style="width:14px;height:14px" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 3h2.2l2 9.2h8.6L17 6H5.2" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><circle cx="7.6" cy="16" r="1.4" fill="currentColor"/><circle cx="13.6" cy="16" r="1.4" fill="currentColor"/></svg><span style="color:var(--muted)">Handleliste</span></i></p>
       </div>
       ${r.metode?`<div><p class="label">Slik gjør du</p>${(t=>t.length>1?`<ol class="numbered">${t.map(x=>`<li>${esc(x)}</li>`).join("")}</ol>`:`<p class="method">${esc(t[0]||r.metode)}</p>`)(stepsOf(r))}</div>`:`<p class="note" style="margin:0">Ingen fremgangsmåte notert.</p>`}
-      ${facts.length?`<div class="facts">${facts.map(([k,v])=>`<div class="fact"><b>${k}</b>${esc(v)}</div>`).join("")}</div>`:""}
+      ${facts.length?`<dl class="facts">${facts.map(([k,v])=>`<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl>`:""}
       ${r.notater?`<div><p class="label">Notater</p><p class="method">${esc(r.notater)}</p></div>`:""}
       ${loggHTML(r)}
       <div class="actions">
@@ -796,7 +846,7 @@ function ingRow(i={},idx){
     <button type="button" class="iconbtn rm" data-act="rmrow" aria-label="Fjern ingrediens">✕</button>
     <select class="input cat" id="in-c-${idx}" aria-label="Kategori">${CATS.map(c=>`<option ${((i.kat||catOf(i.navn||""))===c)?"selected":""}>${c}</option>`).join("")}</select>
     <input class="input merkein" id="in-m-${idx}" placeholder="Merke / notat" value="${esc(i.merke||"")}" aria-label="Merke eller notat">
-    <input class="input forslagin" id="in-f-${idx}" placeholder="Alternativer, f.eks. Cointreau / Triple Sec" value="${esc(i.forslag||"")}" aria-label="Alternativer">
+    <input class="input forslagin" id="in-f-${idx}" placeholder="Alternativer" value="${esc(i.forslag||"")}" aria-label="Alternativer">
     <label class="optl"><input type="checkbox" id="in-o-${idx}" ${i.valgfri?"checked":""}> Valgfri</label>
   </div>`;
 }
@@ -826,7 +876,7 @@ function showForm(id){
       </div>
       <div class="field"><span>Ingredienser</span><div class="inglist" id="inglist">${ings.map(i=>ingRow(i,rowIdx++)).join("")}</div>
         <button type="button" class="btn ghost" data-act="addrow" style="justify-self:start;margin-top:6px">+ Ingrediens</button></div>
-      <label class="field"><span>Slik gjør du</span><textarea class="input" id="f-met">${esc(r?.metode||"")}</textarea></label>
+      <label class="field"><span>Slik gjør du</span><textarea class="input" id="f-met" rows="${Math.min(14,Math.max(4,String(r?.metode||"").split("\n").reduce((n,x)=>n+Math.ceil((x.length+1)/38),0)))}">${esc(r?.metode||"")}</textarea></label>
       <div class="row2">
         <label class="field"><span>Stikkord (komma)</span><input class="input" id="f-tags" value="${esc((r?.tags||[]).join(", "))}" placeholder="sur, sommer, klassiker"></label>
         <label class="field"><span>Kilde</span><input class="input" id="f-kilde" value="${esc(r?.kilde||"")}"></label>
@@ -930,7 +980,7 @@ function renderPantry(){
   const gain=new Map();
   for(const r of state.recipes){const m=missing(r);if(m.length===1){const k=key(m[0].navn);if(!gain.has(k))gain.set(k,[]);gain.get(k).push(r)}}
   const top=[...gain.entries()].map(([k,rs])=>[k,rs.length,rs.sort((a,b)=>a.navn.localeCompare(b.navn,"nb"))]).sort((a,b)=>b[1]-a[1]).slice(0,5);
-  $("#next").innerHTML= top.length && state.have.size ? `<div class="next"><p class="label">Kjøp neste</p><ol>${top.map(([k,n,rs])=>`<li>${esc(cat.get(k)?.navn||k)} <span class="gain"><button type="button" data-gain aria-expanded="false">gir ${n} ${n===1?"ny drink":"nye drinker"}</button><span class="pop"><span class="popin" role="menu"><b>Kan lages med ${esc((cat.get(k)?.navn||k).toLowerCase())}</b>${rs.map(r=>`<button type="button" role="menuitem" data-goto="${esc(r.id)}">${esc(r.navn)}</button>`).join("")}</span></span></span> ${onList(k)?`<span>· på listen</span>`:`<button class="btn ghost tiny" data-shopadd="${esc(k)}" style="padding:2px 10px;margin-left:4px">+ Liste</button>`}</li>`).join("")}</ol></div>` : "";
+  $("#next").innerHTML= top.length && state.have.size ? `<div class="next"><p class="label">Kjøp neste</p><ol class="buy">${top.map(([k,n,rs])=>`<li><div>${esc(cat.get(k)?.navn||k)} <span class="gain"><button type="button" data-gain aria-expanded="false">gir ${n} ${n===1?"ny drink":"nye drinker"}</button><span class="pop"><span class="popin" role="menu"><b>Kan lages med ${esc((cat.get(k)?.navn||k).toLowerCase())}</b>${rs.map(r=>`<button type="button" role="menuitem" data-goto="${esc(r.id)}">${esc(r.navn)}</button>`).join("")}</span></span></span></div>${onList(k)?`<span class="onl">På listen</span>`:`<button class="btn ghost tiny" data-shopadd="${esc(k)}" aria-label="Legg ${esc(cat.get(k)?.navn||k)} på handlelisten">+ Liste</button>`}</li>`).join("")}</ol></div>` : "";
   const groups=CATS.map(c=>[c,[...cat.entries()].filter(([k,v])=>v.kat===c && (flere?treff.has(k)||ukjent.some(o=>foldTxt(k).includes(o)):!pq||foldTxt(k).includes(foldTxt(pq)))).sort((a,b)=>(b[1].uses-a[1].uses)||a[1].navn.localeCompare(b[1].navn,"nb"))]).filter(g=>g[1].length)
     .map(([c,items])=>{const kids=items.filter(([k])=>SUBTYPES[k]&&items.some(([p])=>p===SUBTYPES[k]));const rest=items.filter(x=>!kids.includes(x));
       for(const kid of kids){const i=rest.findIndex(([p])=>p===SUBTYPES[kid[0]]);rest.splice(i+1,0,kid)}return [c,rest]});
@@ -978,7 +1028,7 @@ function showCabinet(k){
     return `<div class="flask">
       ${bottleSVG(f)}
       <div style="min-width:0"><h4>${esc(f.navn)}</h4>${f.cl||f.abv||f.notat?`<p class="sub">${[(f.cl||f.abv)?`<span style="font-family:var(--f-mono);font-size:.82rem">${[f.cl?f.cl+" cl":"",f.abv?String(f.abv).replace(".",",")+" %":""].filter(Boolean).join(" · ")}</span>`:"",f.notat?esc(f.notat):""].filter(Boolean).join(" · ")}</p>`:""}
-        <p class="hint">Trykk eller dra på flasken der væsken står.</p></div>
+</div>
       <div class="tools" style="flex-direction:column;align-items:flex-end"><button class="iconbtn" data-act="fl-edit" data-fid="${esc(f.id)}" aria-label="Rediger ${esc(f.navn)}">✎</button>${onList(null,f.navn)?`<span class="note" style="font-size:.75rem">På listen</span>`:`<button class="btn ghost tiny" data-act="fl-buy" data-fid="${esc(f.id)}" style="${lv<=.25?"border-color:var(--warn);color:var(--warn)":""}">Kjøp ny</button>`}</div>
       ${editing?`<form class="flask-edit" data-fid="${esc(f.id)}" id="fl-edit-form">
         <label class="field"><span>Navn</span><input class="input" id="fe-navn" value="${esc(f.navn)}" required></label>
@@ -1002,7 +1052,7 @@ function showCabinet(k){
       <h2>${esc(info.navn)}</h2><div class="meta">${list.length} ${list.length===1?"flaske":"flasker"}</div>
       <button class="x" data-act="close" aria-label="Lukk">✕</button></div>
     <div class="sheet-body">
-      ${list.length?`<div class="cabinet">${cards}</div>`:`<p class="note" style="margin:0">Ingen flasker registrert her ennå.</p>`}
+      ${list.length?`<div class="cabinet"><p class="note" style="margin:0">Dra på flasken for å vise hvor mye som er igjen.</p>${cards}</div>`:`<p class="note" style="margin:0">Ingen flasker registrert her ennå.</p>`}
       <form class="form" id="fl-add-form" style="gap:10px">
         <p class="label" style="margin:0">Legg til flaske</p>
         <input class="input" id="fa-navn" placeholder="Navn, f.eks. ${esc(info.kat==="Brennevin"?"Lagavulin 16":erSaft(k)?"super juice":"Merke og variant")}" required aria-label="Navn">
@@ -1115,7 +1165,7 @@ function shopSuggestions(){
   [...gain.entries()].sort((a,b)=>b[1]-a[1]).slice(0,6).forEach(([k,n])=>push(cat.get(k)?.navn||k,k,`gir ${n} ${n===1?"ny drink":"nye drinker"}`));
   return out.slice(0,12);
 }
-let shopSugg=[];
+let shopSugg=[], alleForslag=false;
 function renderShop(){
   const open=state.shop.filter(i=>!i.kjopt);
   for(const s of Object.keys(STORES)){const n=open.filter(i=>i.sted===s).length;$("#cnt-"+s).textContent=n?`${n} ${n===1?"vare":"varer"}`:"Tom";
@@ -1132,7 +1182,7 @@ function renderShop(){
   $("#shop-done").hidden=!state.shop.some(i=>i.kjopt);
   $("#shop-ings").innerHTML=[...catalog().values()].map(c=>`<option value="${esc(c.navn)}">`).join("");
   shopSugg=shopSuggestions();
-  $("#shop-sugg").innerHTML=shopSugg.length?`<div class="next" style="margin-top:0"><p class="label">Forslag</p><div class="sugg">${shopSugg.map((x,ix)=>`<button data-sugg="${ix}">+ ${esc(x.navn)}<small>${esc(x.why)}</small></button>`).join("")}</div></div>`:"";
+  $("#shop-sugg").innerHTML=shopSugg.length?`<div class="next" style="margin-top:0"><p class="label">Forslag</p><div class="sugg">${(alleForslag?shopSugg:shopSugg.slice(0,6)).map((x,ix)=>`<button data-sugg="${ix}">+ ${esc(x.navn)}<small>${esc(x.why)}</small></button>`).join("")}</div>${!alleForslag&&shopSugg.length>6?`<button type="button" class="lnk" id="sugg-all" style="margin-top:12px">Vis ${shopSugg.length-6} til</button>`:""}</div>`:"";
 }
 document.querySelector(".stores").addEventListener("click",e=>{const b=e.target.closest("[data-store]");if(!b)return;state.store=b.dataset.store;try{localStorage.setItem("cb-store",state.store)}catch{};renderShop()});
 $("#shoplist").addEventListener("change",e=>{if(e.target.dataset.settype){const it=state.shop.find(i=>i.id===e.target.dataset.settype);if(it&&e.target.value){it.key=e.target.value;const st=stedFor(it.key,it.navn);if(st!==it.sted){it.sted=st;toast(it.navn+" flyttet til "+STORES[st].toLowerCase())}queueShop();renderShop()}return}
@@ -1145,7 +1195,7 @@ $("#shoplist").addEventListener("click",e=>{
 });
 $("#shop-add").onclick=()=>{const n=$("#shop-name").value.trim();if(!n)return;const t=inferType(n);const it=addToShop(n,t,null,true,!!t&&t!==key(n));if(it.sted!==state.store){state.store=it.sted}$("#shop-name").value="";renderShop();toast(`${n} på ${STORES[it.sted].toLowerCase()}-listen`)};
 $("#shop-name").addEventListener("keydown",e=>{if(e.key==="Enter")$("#shop-add").click()});
-$("#shop-sugg").addEventListener("click",e=>{const b=e.target.closest("[data-sugg]");if(!b)return;const x=shopSugg[Number(b.dataset.sugg)];if(x)addToShop(x.navn,x.k,x.forName)});
+$("#shop-sugg").addEventListener("click",e=>{if(e.target.id==="sugg-all"){alleForslag=true;renderShop();return}const b=e.target.closest("[data-sugg]");if(!b)return;const x=shopSugg[Number(b.dataset.sugg)];if(x)addToShop(x.navn,x.k,x.forName)});
 $("#shop-done").onclick=()=>{const done=state.shop.filter(i=>i.kjopt);let nf=0;for(const i of done){if(i.key&&catalog().has(i.key)){state.have.add(i.key);
     if(key(i.navn)!==i.key&&TAXFREE_CATS.includes(kindOf(i.key))){const ex=state.flasker.find(f=>key(f.navn)===key(i.navn));if(ex)ex.niva=1;else{const f={id:"f"+Date.now().toString(36)+Math.random().toString(36).slice(2,6),navn:i.navn,type:i.key,niva:1};if(i.vmp)f.vmp=i.vmp;state.flasker.push(f);nf++}}}}
     if(nf)setTimeout(()=>toast(`${nf} ${nf===1?"flaske":"flasker"} lagt i barskapet`),2300);
@@ -1199,7 +1249,8 @@ function priceBlock(i){
   const v=i.vmp, t=i.tf, open=priceOpen===i.id;
   let h=`<div class="vmp">`;
   h+= v? `<span>Vinmonopolet</span><b>${krx(v.pris)}</b><span>${v.cl} cl · ${kr(perL(v.pris,v.cl))}/l${v.utgatt?" · utgått":""}</span>`:`<span>Ingen Vinmonopol-pris lagt inn</span>`;
-  h+=`<a href="${esc(v?.url||vmpSearch(v?.navn||i.navn))}" target="_blank" rel="noopener">${v?.url?"Se varen":"Søk på vinmonopolet.no"} ↗</a><button type="button" class="lnk" data-prunde-one="${esc(i.id)}">${v?"Oppdater pris":"Legg inn pris"}</button></div>`;
+  h+=`</div>`;
+  const lenker=`<div class="lenker"><a href="${esc(v?.url||vmpSearch(v?.navn||i.navn))}" target="_blank" rel="noopener">${v?.url?"Se varen":"Søk på vinmonopolet.no"} ↗</a><button type="button" class="lnk" data-prunde-one="${esc(i.id)}">${v?"Oppdater pris":"Legg inn pris"}</button>${open?"":`<button type="button" class="lnk" data-popen="${esc(i.id)}">${t?"Endre priser":"Taxfree-pris"}</button>`}</div>`;
   if(v?.navn&&key(v.navn)!==key(i.navn)) h+=`<span class="src">Sammenlignet med ${esc(v.navn)}${v.sjekket?`, pris sjekket ${esc(v.sjekket)}`:""}</span>`;
   else if(v?.sjekket) h+=`<span class="src">Pris sjekket ${esc(v.sjekket)}</span>`;
   if(v&&t){
@@ -1207,6 +1258,7 @@ function priceBlock(i){
     const good=b<a;
     h+=`<div><span class="verdict ${good?"good":"bad"}"><b>${good?`${pct} % billigere`:`${-pct} % dyrere`}</b><span>Taxfree ${krx(t.pris)} for ${t.cl} cl (${kr(b)}/l)${same?` · ${good?"sparer":"taper"} ${kr(Math.abs(v.pris-t.pris))}`:` · tilsvarer ${kr(Math.abs(a-b)*t.cl/100)} ${good?"spart":"ekstra"} på flasken`}</span></span></div>`;
   }
+  h+=lenker;
   if(open){
     h+=`<form data-pform="${esc(i.id)}">
       <label class="field"><span>Taxfree-pris (kr)</span><input class="input" id="tf-p" inputmode="decimal" value="${t?String(t.pris).replace(".",","):""}" placeholder="F.eks. 399" autofocus></label>
@@ -1215,7 +1267,7 @@ function priceBlock(i){
       <label class="field"><span>Flaske</span><select class="input" id="vm-cl">${VOLS.map(c=>`<option value="${c}" ${(v?.cl||i.cl||70)===c?"selected":""}>${c} cl</option>`).join("")}</select></label>
       <div class="actions">${t?`<button type="button" class="btn ghost tiny" data-pclear="${esc(i.id)}">Nullstill taxfree</button>`:""}<button type="button" class="btn ghost tiny" data-pclose="1">Avbryt</button><button class="btn primary tiny" type="submit">Sammenlign</button></div>
     </form>`;
-  } else h+=`<div><button class="btn ghost tiny" data-popen="${esc(i.id)}">${t?"Endre priser":"Legg inn taxfree-pris"}</button></div>`;
+  }
   return `<div class="pr">${h}</div>`;
 }
 $("#shoplist").addEventListener("click",e=>{
@@ -1538,7 +1590,9 @@ $("#pmulti").addEventListener("click",e=>{const b=e.target.closest("button");if(
 $("#secnav").addEventListener("click",e=>{const b=e.target.closest("[data-sec]");if(!b)return;state.section=b.dataset.sec||null;renderMenu();
   const nav=$("#secnav");const top=nav.getBoundingClientRect().top+window.scrollY-8;if(window.scrollY>top)window.scrollTo({top,behavior:"smooth"});
   nav.querySelector('[aria-pressed="true"]')?.scrollIntoView({inline:"center",block:"nearest",behavior:"smooth"})});
-$("#groupby").addEventListener("click",e=>{const b=e.target.closest("[data-g]");if(!b)return;state.group=b.dataset.g;state.section=null;try{localStorage.setItem("cb-group",state.group)}catch{};renderMenu()});
+function setGroup(g){state.group=g;state.section=null;try{localStorage.setItem("cb-group",g)}catch{};renderMenu()}
+$("#groupby").addEventListener("click",e=>{const b=e.target.closest("[data-g]");if(b)setGroup(b.dataset.g)});
+$("#groupby").addEventListener("change",e=>{setGroup(e.target.value);$("#g-sel").focus()});
 $("#filters").addEventListener("click",e=>{const b=e.target.closest("[data-f]");if(!b)return;state.filter=(state.filter===b.dataset.f&&b.dataset.f!=="alle")?"alle":b.dataset.f;renderMenu()});
 $("#menu").addEventListener("keydown",e=>{if((e.key==="Enter"||e.key===" ")&&e.target.classList.contains("drink")){e.preventDefault();e.target.click()}});
 $("#menu").addEventListener("click",e=>{const st=e.target.closest(".star");if(st){toggleFav(st.dataset.fav);return}const b=e.target.closest(".drink");if(b){deck=deckFromCard(b);const r=state.recipes.find(x=>x.id===b.dataset.id);serv=1;showRecipe(b.dataset.id)}});
@@ -1738,7 +1792,7 @@ function showSettings(){
   <div class="sheet-body"><p class="syncst" id="set-status"></p>
   <form id="set-form" class="field" autocomplete="off"><label class="label" for="set-tok">Tilgangsnøkkel${st.token?" · lagret på denne enheten":""}</label>
    <div class="tok"><input id="set-tok" class="input" type="password" placeholder="${st.token?"••••••••  (lim inn ny for å bytte)":"github_pat_…"}" autocomplete="off" spellcheck="false"><button class="btn primary" type="submit">Lagre nøkkel</button></div></form>
-  <div class="actions"><button class="btn" type="button" id="set-sync">Synk nå</button>${st.token?`<button class="btn ghost" type="button" id="set-rm">Fjern nøkkel fra denne enheten</button>`:""}</div>
+  <div class="actions" style="justify-content:flex-start"><button class="btn" type="button" id="set-sync">Synk nå</button>${st.token?`<button class="btn ghost" type="button" id="set-rm">Fjern nøkkel fra denne enheten</button>`:""}</div>
   <div class="setnote"><p>Appen lagrer alt i repoet <a href="https://github.com/${owner}/${repo}" target="_blank" rel="noopener">${owner}/${repo}</a>. Uten nøkkel kan du se alt, men ikke lagre. Nøkkelen blir bare liggende på denne enheten. Ikke del den med noen, heller ikke med Claude.</p>
   <p><b>Lage nøkkel</b> (én gang per enhet):</p><ol>
    <li>Åpne <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">GitHub → Fine-grained token</a>.</li>
