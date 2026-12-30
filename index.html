@@ -824,15 +824,40 @@ function drinkArt(r){
       del[k%2?0:1].push(l(pkt(o)+pkt(u).replace("M","L")+"Z",k%2?"under s":"f s"))}
     return del[0].join("")+del[1].join("")};
 
-  if(type==="krem"){ /* en topp med skum fra sifongen, med limeskive */
-    /* sprøytet med stjernetyll: riflene følger en spiral opp mot spissen */
-    const y0=157,H=84,n=9,vri=1.9, R=u=>37*Math.pow(1-u,.8)*(1+.42*sin(PI*Math.min(1,u*1.15))*(1-u)), skrå=u=>9*u*u*u*u;
-    const P=(u,a)=>{const q=R(u)*(1+.08*Math.abs(cos(n*(a+vri*u)/2)));return [66+skrå(u)+q*cos(a),y0-H*u+q*.15*sin(a)]};
-    const v=[],h=[];for(let i=0;i<=60;i++){const u=i/60;let a=1e3,b=-1e3,ya,yb;for(let k=0;k<=60;k++){const [x,y]=P(u,PI*k/60);if(x<a){a=x;ya=y}if(x>b){b=x;yb=y}}v.push([a,ya]);h.unshift([b,yb])}
-    const bunn=[];for(let k=1;k<60;k++){const p=P(0,PI*k/60);if(p[0]>v[0][0]+1.5&&p[0]<h[60][0]-1.5)bunn.push(p)}
-    let s=sett(97,101,16,1.05,skive("sitrus",false))+l(pkt(v)+pkt(h).replace("M","L")+pkt(bunn).replace("M","L")+"Z","f");
-    for(let k=0;k<n;k++){let d=[],ut="";for(let i=0;i<=40;i++){const u=i/40*.96,a=PI/n*(2*k+1)-vri*u,m=((a%(2*PI))+2*PI)%(2*PI);if(m>.12&&m<PI-.12)d.push(P(u,a));else{if(d.length>3)ut+=pkt(d);d=[]}}if(d.length>3)ut+=pkt(d);if(ut)s+=l(ut,"n")}
-    return `<svg class="art" viewBox="0 0 132 180" preserveAspectRatio="xMidYMax slice" aria-hidden="true">${s}</svg>`}
+  if(type==="krem"){ /* komponenter: råvaren selv, eller skummet på en drink */
+    const svg=s=>`<svg class="art" viewBox="0 0 132 180" preserveAspectRatio="xMidYMax slice" aria-hidden="true">${s}</svg>`, navn=key(r.navn);
+    /* snittflate på sitrus: skall, hvit hinne og båter */
+    const snitt=(R,n)=>{const a=PI/n-.07, i=R*.12, y=R*.76, P=(q,v)=>f(q*sin(v))+" "+f(-q*cos(v));let s=`<circle r="${R}" class="f"/><circle r="${f(R*.87)}" class="h"/>`;
+      for(let k=0;k<n;k++) s+=`<path class="n" transform="rotate(${f(k*360/n+8)})" d="M0 ${f(-i-1)}L${P(y*.93,-a)}Q${P(y*1.09,-a*.75)} ${P(y*1.05,0)}Q${P(y*1.09,a*.75)} ${P(y*.93,a)}Z"/><path class="h" transform="rotate(${f(k*360/n+8)})" d="M${P(R*.42,-.09)}L${P(R*.56,-.07)}M${P(R*.5,.12)}L${P(R*.64,.1)}"/>`;
+      return s};
+    const porer=(n,a,b)=>{const p=[];for(let i=0;i<n;i++){const v=i*2.4,q=Math.sqrt((i+.5)/n);p.push([a*q*cos(v),b*q*sin(v)])}return prikk(p,.7)};
+    if(/kokos/.test(navn+" "+ing)&&!/skum/.test(navn)){ /* delt i to: utsiden bak, snittflaten foran */
+      let ut=l("M-35 9C-37 -19 -20 -37 1 -37C22 -37 37 -19 35 9C22 17 -22 17 -35 9Z","f"), fib="";
+      for(let i=0;i<46;i++){const v=PI*(1.03+.94*rnd()), q=.3+.62*Math.sqrt(rnd()), x=35*q*cos(v), y=9+44*q*sin(v), L=5+rnd()*5, t=x/35*.9; if(Math.hypot(x-4,y+20)<13) continue; fib+=`M${f(x)} ${f(y)}q${f(L*.2*t)} ${f(L*.5)} ${f(L*t*.7)} ${f(L)}`}
+      ut+=l(fib,"h")+`<ellipse cx="-2" cy="-23" rx="2.9" ry="3.5" class="p"/><ellipse cx="10" cy="-22" rx="2.9" ry="3.5" class="p"/><ellipse cx="4.5" cy="-13.5" rx="2.6" ry="3.2" class="p"/>`;
+      let inn=`<circle r="38" class="p"/>`, tr="";
+      for(let i=0;i<54;i++){const v=2*PI*i/54+rnd()*.06,L=39.5+rnd()*2.2;tr+=`M${f(37*cos(v))} ${f(37*sin(v))}L${f(L*cos(v+.05))} ${f(L*sin(v+.05))}`}
+      inn+=l(tr,"n")+`<circle r="33.4" class="fu"/><ellipse cx="1" cy="1" rx="23.5" ry="22.5"/>`;
+      for(let i=0;i<5;i++){const q=20.5-i*3.6,a0=PI*(1.02+i*.03),a1=PI*(1.62-i*.05),p=[];for(let k=0;k<=12;k++){const a=a0+(a1-a0)*k/12;p.push([1+q*cos(a),1+q*.96*sin(a)])}inn+=l(pkt(p),"h")}
+      inn+=l("M-28 6Q-27 15 -20 21M14 -26Q22 -22 26 -14","h");
+      return svg(sett(86,85,17,1,ut)+sett(54,116,0,1.02,inn))}
+    if(/lemon|sitron|lime/.test(navn)){
+      const L=/lime/.test(navn);
+      const hel=L?l("M-31 1C-31 -17 -18 -29 0 -29C15 -29 26 -21 30 -8C32 -5 35 -4 35 0C35 4 32 5 30 8C26 21 15 29 0 29C-18 29 -31 18 -31 1Z","f")
+        :l("M-40 1C-39 -4 -35 -5 -32 -10C-25 -23 -13 -28 1 -28C15 -28 26 -21 33 -10C36 -6 42 -6 43 0C42 6 36 6 33 10C26 21 15 28 1 28C-13 28 -25 23 -32 11C-35 6 -39 6 -40 1Z","f");
+      const kurv=l([0,1,2,3,4].map(i=>`M${f(-20+i*3)} ${f(22-i*3.1)}Q${f(2+i)} ${f(28-i*3.6)} ${f(22-i*1.2)} ${f(15-i*2.4)}`).join(""),"h");
+      const bakre=L?l("M-22 0C-20 20 -8 32 7 31C22 30 32 18 31 4C30 -3 27 -10 22 -14Z","f"):l("M-26 -6C-24 14 -10 26 6 31C10 33 12 38 17 37C22 36 21 31 23 27C31 18 33 6 28 -8Z","f");
+      const kvist=l("M50 62C49 55 51 49 56 44");
+      return svg(blad(51,55,-62,1.02)+blad(56,46,48,.98)+(L?blad(53,50,-6,.92):"")+kvist
+        +sett(L?52:54,L?89:88,L?-100:-112,1,`<g transform="rotate(180)">${hel}</g>`+kurv+sett(-2,-6,0,1,porer(L?16:22,22,15)))
+        +sett(84,124,L?-14:-20,1,bakre+snitt(L?28:29,L?10:9)))}
+    /* skum: myke lag i spiral, som krem på en kakao, her på toppen av drinken */
+    const gl=ART_GLASS.coupe, lag=(y,w,h,v)=>sett(66,y,v,1,l(`M${-w} 0C${f(-w-4)} ${f(-h*.62)} ${f(-w*.72)} ${f(-h)} ${f(-w*.35)} ${-h}H${f(w*.35)}C${f(w*.72)} ${-h} ${f(w+4)} ${f(-h*.62)} ${w} 0C${f(w*.8)} ${f(h*.5)} ${f(-w*.8)} ${f(h*.5)} ${-w} 0Z`,"f")
+      +l(`M${f(-w*.62)} ${f(-h*.1)}Q${f(-w*.2)} ${f(h*.24)} ${f(w*.3)} ${f(h*.12)}M${f(w*.5)} ${f(h*.02)}Q${f(w*.7)} ${f(-h*.08)} ${f(w*.8)} ${f(-h*.3)}`,"h"));
+    let s=bak(66,41)+lag(67,38,15,-3)+lag(55,29,14,-5)+lag(43.5,19.5,12.5,-6)
+      +sett(6.6,8.5,0,.9,l("M55 27C53 19 62 18 66 11C67 8 66 6 63 5C72 3 77 10 76 17C80 21 79 28 75 29C69 32 58 32 55 27Z","f")+l("M62 25Q70 25 72 17","h"));
+    let sk="";for(let y=84,i=0;y<gl.b;y+=3.9,i++){const w=gl.hb(y)-3.2;if(w<13)break;sk+=bue(y,w,.12,.6+.2*sin(i*1.15+.6),"h")}
+    return svg(s+l("M25 66A41 34 0 0 0 107 66A41 5.33 0 0 1 25 66Z","fu")+foran(78,gl.hb(78)-1.6,"h")+sk+l(artStett(100),"f")+bue(156,19,.3,1,"h")+l(gl.d)+foran(66,41))}
 
   const skum=/eggehvite|foamee/.test(ing), kull=/soda|tonic|cola|brus|ingefærøl/.test(ing), alt=ing+" | "+pynt;
   const lime=/limehjul|limeskive|limebåt/.test(pynt)||hel("lime"), grape=/grapefrukt/.test(pynt)||hel("grapefrukt"), agurk=/agurk/.test(pynt), hjul=lime||grape||agurk;
