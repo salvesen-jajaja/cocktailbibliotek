@@ -8,17 +8,22 @@
   "appelsinbitter",
   "bourbon",
   "campari",
+  "cocktailbær",
   "cointreau",
   "crème de cassis",
   "egg",
   "eggehvite",
   "foamee",
   "gin",
+  "havsalt",
   "helmelk",
+  "honning",
   "hylleblomstlikør",
   "is",
+  "kaffelikør",
   "kremfløte",
   "lime",
+  "limejuice",
   "lys rom",
   "lønnesirup",
   "mezcal",
@@ -28,26 +33,20 @@
   "salt",
   "scotch",
   "single malt whisky",
+  "sitron",
+  "sitronjuice",
   "soyasaus",
   "sukker",
   "sukkerbit",
   "sukkerlake",
+  "te",
   "tequila",
   "tonic",
   "triple sec",
   "tørket lime",
   "tørket sitron",
-  "vodka",
-  "cocktailbær",
-  "elderflower liqueur",
-  "havsalt",
-  "honning",
-  "kaffelikør",
-  "limejuice",
-  "sitron",
-  "sitronjuice",
-  "te",
-  "vann"
+  "vann",
+  "vodka"
  ],
  "custom": [
   {
@@ -77,10 +76,6 @@
   {
    "kat": "Likør",
    "navn": "Hylleblomstlikør"
-  },
-  {
-   "kat": "Likør",
-   "navn": "Elderflower Liqueur"
   }
  ],
  "flasker": [
@@ -198,7 +193,7 @@
    "id": "fmvk4i4o5s0vv",
    "navn": "Edinburgh Gin Destillery Elderflower Liqueur",
    "niva": 0.52,
-   "type": "elderflower liqueur"
+   "type": "hylleblomstlikør"
   },
   {
    "abv": 35,
