@@ -3686,7 +3686,8 @@
     "kat": "Sirup",
     "mengde": 10,
     "navn": "Ingefærsirup",
-    "valgfri": false
+    "valgfri": false,
+    "merke": "trolig den sterke, med ingefærjuice"
    },
    {
     "enhet": "ml",
