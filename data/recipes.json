@@ -3896,5 +3896,135 @@
    "likør",
    "sous vide"
   ]
+ },
+ "lemon-aide": {
+  "navn": "Lemon Aide",
+  "familie": "Komponenter",
+  "garnityr": "",
+  "glass": "",
+  "servering": "",
+  "ingredienser": [
+   {
+    "enhet": "g",
+    "kat": "Frukt & juice",
+    "mengde": 15,
+    "navn": "Sitron",
+    "valgfri": false,
+    "merke": "bare skall"
+   },
+   {
+    "enhet": "g",
+    "kat": "Annet",
+    "mengde": 15,
+    "navn": "Sukker",
+    "valgfri": false
+   },
+   {
+    "enhet": "g",
+    "kat": "Annet",
+    "mengde": 13.5,
+    "navn": "Sitronsyre",
+    "valgfri": false
+   },
+   {
+    "enhet": "g",
+    "kat": "Annet",
+    "mengde": 1.5,
+    "navn": "Eplesyre",
+    "valgfri": false
+   },
+   {
+    "enhet": "g",
+    "kat": "Annet",
+    "mengde": 0.5,
+    "navn": "Havsalt",
+    "valgfri": false
+   },
+   {
+    "enhet": "ml",
+    "kat": "Mixere",
+    "mengde": 250,
+    "navn": "Vann",
+    "valgfri": false
+   }
+  ],
+  "metode": "Skrell sitronen med minst mulig av det hvite, og vei skallet.\nHa de tørre ingrediensene over skallet.\nLa det stå i 2–6 timer for best resultat.\nTilsett vann og kjør i blender i 15–30 sekunder.\nSil gjennom osteklede, filterduk eller silduk.\nHell på flaske og sett i kjøleskapet.",
+  "notater": "Brukes i stedet for sitronjuice. Gir mer ut av frukten og holder lenger.\nHolder i kjøleskap i opptil 3 uker.\nHar du en annen mengde skall, øk eller senk alt i samme forhold.",
+  "kilde": "Steve the Bartender (Pseudo Juice)",
+  "provd": true,
+  "samlinger": [],
+  "tags": [
+   "pseudo juice",
+   "super juice",
+   "sitronjuice"
+  ],
+  "variantgruppe": "Pseudo Juice",
+  "variant": "Lemon Aide",
+  "variantnr": 1
+ },
+ "lime-support": {
+  "navn": "Lime Support",
+  "familie": "Komponenter",
+  "garnityr": "",
+  "glass": "",
+  "servering": "",
+  "ingredienser": [
+   {
+    "enhet": "g",
+    "kat": "Frukt & juice",
+    "mengde": 15,
+    "navn": "Lime",
+    "valgfri": false,
+    "merke": "bare skall"
+   },
+   {
+    "enhet": "g",
+    "kat": "Annet",
+    "mengde": 15,
+    "navn": "Sukker",
+    "valgfri": false
+   },
+   {
+    "enhet": "g",
+    "kat": "Annet",
+    "mengde": 12,
+    "navn": "Sitronsyre",
+    "valgfri": false
+   },
+   {
+    "enhet": "g",
+    "kat": "Annet",
+    "mengde": 6,
+    "navn": "Eplesyre",
+    "valgfri": false
+   },
+   {
+    "enhet": "g",
+    "kat": "Annet",
+    "mengde": 0.5,
+    "navn": "Havsalt",
+    "valgfri": false
+   },
+   {
+    "enhet": "ml",
+    "kat": "Mixere",
+    "mengde": 250,
+    "navn": "Vann",
+    "valgfri": false
+   }
+  ],
+  "metode": "Skrell limen med minst mulig av det hvite, og vei skallet.\nHa de tørre ingrediensene over skallet.\nLa det stå i 2–6 timer for best resultat.\nTilsett vann og kjør i blender i 15–30 sekunder.\nSil gjennom osteklede, filterduk eller silduk.\nHell på flaske og sett i kjøleskapet.",
+  "notater": "Brukes i stedet for limejuice. Gir mer ut av frukten og holder lenger.\nHolder i kjøleskap i opptil 3 uker.\nHar du en annen mengde skall, øk eller senk alt i samme forhold.",
+  "kilde": "Steve the Bartender (Pseudo Juice)",
+  "provd": true,
+  "samlinger": [],
+  "tags": [
+   "pseudo juice",
+   "super juice",
+   "limejuice"
+  ],
+  "variantgruppe": "Pseudo Juice",
+  "variant": "Lime Support",
+  "variantnr": 2
  }
 }
