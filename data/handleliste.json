@@ -24,21 +24,6 @@
    "sted": "butikk"
   },
   {
-   "for": [],
-   "id": "smvjea67rp7u",
-   "key": "bourbon",
-   "kjopt": false,
-   "navn": "Buffalo Trace",
-   "sted": "taxfree",
-   "vmp": {
-    "cl": 70,
-    "navn": "Buffalo Trace Kentucky Straight Bourbon Whiskey",
-    "pris": 499.9,
-    "sjekket": "25.12.2026",
-    "url": "https://www.vinmonopolet.no/Land/USA/Kentucky/Buffalo-Trace-Kentucky-Straight-Bourbon-Whiskey/p/9224401"
-   }
-  },
-  {
    "for": [
     "Mezcalrita"
    ],
