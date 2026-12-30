@@ -13,6 +13,20 @@ Appen er en statisk PWA på GitHub Pages (`index.html` + `store.js` + `sw.js`). 
 - `data/handleliste.json`: `items` med `butikk` (`taxfree`/`butikken`), `vmp` `{pris, cl, url, sjekket, utgatt}`.
 - JSON skrives med `indent=1`, `ensure_ascii=False` og linjeskift på slutten.
 
+## Navneregler (bestemt av Richard, des. 2026)
+- Ingrediensnavn på norsk; faguttrykk på engelsk (Shaken, Stirred, Built, Long, On the rocks, Served up, Spirit-forward, Rich, mixing glass). Glass på engelsk (Coupe, Rocks, Martini, Copper mug).
+- **Testet produkt står som ingrediens** (f.eks. «JC Silver», «Dry Curaçao»). Feltet `type` holder sprittypen («Tequila») – brukes til pantry og gruppering. Alternativer i `forslag`, skrevet «Cointreau / Triple Sec»; appen viser «eller …» i liten skrift under.
+- Bare sprittype som ingrediens (uten produkt): ingen `forslag`; appen viser «I barskapet: …» under.
+- Merkevarer som *er* ingrediensen beholdes (Aperol, Campari, Drambuie, Angostura).
+- Ikke produsentnavn i oppskriften (Dry Curaçao, ikke Pierre Ferrand Dry Curaçao) – det hører til barskapet.
+- Alle hjemmelagde siruper/sukkerlake har notis `1:1` eller `2:1` (rich = 2:1). Ferdigprodukter (lønnesirup, maraschinosirup) uten.
+- Eggehvite skrives «Foamee / Eggehvite», 3 drp (ikke i Margaritaskum – sifon).
+- Dråper = `drp`. Alle mengder i ml.
+- Kort åpner på 1 drink; valg 0,5 · 1 · 2 · 4 · 6 (eller `porsjonsvalg` per oppskrift). `porsjoner` = hvor mange drinker mengdene gjelder.
+- Varianter av samme drink (f.eks. Daiquiri med ulik rom): egne kort med felles `variantgruppe`, `variant` (kort etikett, f.eks. «Aged Rum») og `variantnr`. Navn som Cocktail Codex: «Daiquiri (Aged Rum)».
+- Flere bilder av samme oppskrift: `bilde` + `fokus` er hovedbildet, eldre bilder i `bilder: [{bilde, fokus}]`.
+- Pantry: gamle navn slås sammen via `PANTRY_ALIAS` i index.html. Flasker i barskapet har `profil` målt fra produktbilde; to flasker av samme produkt = to oppføringer (åpnet/uåpnet).
+
 ## Bilder («rydd i bildene»)
 Bilder brukeren legger til i appen havner som `images/app-*.jpg` uten `fokus`. Når brukeren ber om opprydding:
 1. Se på hvert bilde som mangler `fokus` (eller har dårlig utsnitt).
