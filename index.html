@@ -494,7 +494,11 @@ const PANTRY_NAME={"hylleblomstlikør":"Hylleblomstlikør"};
 /* Alternativer: «Dry Curaçao» med alternativene «Cointreau eller triple sec» teller som tilgjengelig hvis du har en av dem. */
 const altKeys=i=>String(i.forslag||"").split(/,|\/|\beller\b/).map(key).filter(Boolean);
 /* Et testet produkt («JC Silver») har også en type («Tequila»): har du typen hjemme, kan drinken lages. */
-function hasIng(i){return state.have.has(key(i.navn))||String(i.navn).split("/").some(x=>state.have.has(key(x)))||(i.type&&state.have.has(key(i.type)))||altKeys(i).some(x=>state.have.has(x))}
+/* Hel frukt teller som saften, og egg som eggehvite. Ikke omvendt. */
+const MADE_FROM={"limejuice":"lime","sitronjuice":"sitron","appelsinjuice":"appelsin","grapefruktjuice":"grapefrukt","eggehvite":"egg","eggeplomme":"egg"};
+const rawFor=k=>state.have.has(MADE_FROM[k])?MADE_FROM[k]:null;
+function hasIng(i){const names=[key(i.navn),...String(i.navn).split("/").map(key),key(i.type)].filter(Boolean);
+  return names.some(x=>state.have.has(x)||rawFor(x))||altKeys(i).some(x=>state.have.has(x))}
 function missing(r){return required(r).filter(i=>!hasIng(i))}
 function baseOf(r){const ing=r.ingredienser||[];const b=ing.find(i=>i.kat==="Brennevin");if(r.base)return r.base;if(b)return b.type||b.navn;
   return (r.tags||[]).some(t=>/alkoholfri|mocktail/i.test(t))||!ing.some(i=>["Likør","Vermut & aperitiff"].includes(i.kat))?"Mocktails":""}
@@ -1079,7 +1083,10 @@ $("#sheet").addEventListener("click",e=>{
   const fav=e.target.closest("[data-fav]"); if(fav){toggleFav(fav.dataset.fav);return}
   const hvb=e.target.closest("[data-hv]");
   if(hvb){const k=hvb.dataset.hv,rid=$("#sheet").dataset.id,sc=$("#sheet").scrollTop;
-    if(state.have.has(k)){state.have.delete(k);toast("Fjernet fra pantry")}else{state.have.add(k);toast("Registrert i pantry")}
+    const raw=rawFor(k);
+    if(state.have.has(k)){state.have.delete(k);toast(raw?`Fjernet, men du har fortsatt ${raw}`:"Fjernet fra pantry")}
+    else if(raw){toast(`Du har ${raw}. Er det tomt, fjern det i pantry.`);return}
+    else{state.have.add(k);toast("Registrert i pantry")}
     queuePantry();renderMenu();showRecipe(rid);$("#sheet").scrollTop=sc;return}
   const dot=e.target.closest("[data-dot]");
   if(dot){const k=dot.dataset.dot, navn=dot.dataset.navn, rid=$("#sheet").dataset.id, r=state.recipes.find(x=>x.id===rid);
