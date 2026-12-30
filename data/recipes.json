@@ -3773,5 +3773,122 @@
   "variant": "Aged Rum",
   "variantnr": 6,
   "rot": "Old Fashioned"
+ },
+ "creme-de-cacao": {
+  "navn": "Crème de Cacao",
+  "familie": "Infusjoner",
+  "base": "Rom eller rye",
+  "garnityr": "",
+  "glass": "",
+  "servering": "",
+  "bilde": "images/creme-de-cacao-ferdig.jpg",
+  "fokus": {
+   "x0": 0.16,
+   "y0": 0.07,
+   "x1": 0.81,
+   "y1": 0.82
+  },
+  "bilder": [
+   {
+    "bilde": "images/creme-de-cacao-1-bonner.jpg",
+    "fokus": {
+     "x0": 0.1,
+     "y0": 0.14,
+     "x1": 0.86,
+     "y1": 0.87
+    }
+   },
+   {
+    "bilde": "images/creme-de-cacao-2-skall.jpg",
+    "fokus": {
+     "x0": 0.33,
+     "y0": 0,
+     "x1": 0.8,
+     "y1": 1
+    }
+   },
+   {
+    "bilde": "images/creme-de-cacao-3-risting.jpg",
+    "fokus": {
+     "x0": 0.14,
+     "y0": 0.21,
+     "x1": 1,
+     "y1": 0.67
+    }
+   },
+   {
+    "bilde": "images/creme-de-cacao-4-sprit.jpg",
+    "fokus": {
+     "x0": 0.07,
+     "y0": 0,
+     "x1": 0.95,
+     "y1": 0.93
+    }
+   },
+   {
+    "bilde": "images/creme-de-cacao-5-sousvide.jpg",
+    "fokus": {
+     "x0": 0.05,
+     "y0": 0.09,
+     "x1": 0.88,
+     "y1": 0.95
+    }
+   },
+   {
+    "bilde": "images/creme-de-cacao-6-siling.jpg",
+    "fokus": {
+     "x0": 0.02,
+     "y0": 0.23,
+     "x1": 0.97,
+     "y1": 0.9
+    }
+   },
+   {
+    "bilde": "images/creme-de-cacao-7-sukker.jpg",
+    "fokus": {
+     "x0": 0,
+     "y0": 0.04,
+     "x1": 1,
+     "y1": 0.75
+    }
+   }
+  ],
+  "ingredienser": [
+   {
+    "enhet": "",
+    "kat": "Annet",
+    "mengde": null,
+    "navn": "Kakaobønner",
+    "valgfri": false,
+    "merke": "hele, god kvalitet, f.eks. Criollo"
+   },
+   {
+    "enhet": "",
+    "kat": "Brennevin",
+    "mengde": null,
+    "navn": "Plantation Gran Añejo",
+    "valgfri": false,
+    "type": "Mørk rom",
+    "forslag": "Rittenhouse Rye"
+   },
+   {
+    "enhet": "",
+    "kat": "Annet",
+    "mengde": null,
+    "navn": "Demerarasukker",
+    "valgfri": false
+   }
+  ],
+  "metode": "Rist kakaobønnene i ovnen (bilde 2).\nKnus bønnene og fjern skallene (bilde 3).\nRist de skallede bønnene litt til (bilde 4).\nHa bønnene i en vakuumpose med rom eller rye (bilde 5).\nKjør sous vide på 78 °C i 1,5 time, eller la det stå på glass i 2–14 dager (bilde 6).\nSil bort bønnene (bilde 7).\nRør inn demerarasukker til det er løst, og hell på flaske (bilde 8).",
+  "notater": "Laget i to utgaver, én med rom og én med rye.\nRistetips fra kakaoposen: 150 °C i 5 min, 135 °C i 15 min og 130 °C i 10 min.\nIkke notert: mengder, og hvor lenge bønnene ristes etter at skallet er av.",
+  "kilde": "Lagt inn 30.12.2026",
+  "provd": true,
+  "samlinger": [],
+  "tags": [
+   "kakao",
+   "sjokolade",
+   "likør",
+   "sous vide"
+  ]
  }
 }
