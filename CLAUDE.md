@@ -61,6 +61,7 @@ Drinker uten bilde får en illustrasjon som appen tegner fra oppskriften (`drink
 Bilde til venstre. Over navnet: spriten (eller varianten). Under: «rot · teknikk» med ikon, og én linje om drinken kan lages. Samme system øverst i oppskriften. Ingenting skal stå to ganger: sier navnet familien, står bare teknikken under (`kortNavn`, `kortLinje`). Ingen ingrediensliste, og ingenting under bildet. Navnet får høyst to linjer, med linjeskift på et naturlig sted (`kortTittel`). Hold kortene like høye uansett drink.
 
 ## Endre appen
+- Logoen (`icons/`, kilde `icons/logo.svg`) er tegningen av Gin Basil Gimlet i buerammen: kremfarget bue og messingramme på appens grønne. Små størrelser er uten skravering. Øk `?v=` på ikonlenkene i `index.html` og `manifest.webmanifest` når ikonene endres.
 - `index.html` inneholder all CSS og app-logikk. `store.js` etterligner db-APIet fra Claude-artefakten (`db.collection/doc`, `onSnapshot`, `set`, `update`, `delete`, `assets.upload`).
 - Øk `CACHE`-navnet i `sw.js` når skallet endres, så telefoner får ny versjon.
 - Test mobilvisning (375 og 320 px bredde): ingen sidelengs scrolling.
