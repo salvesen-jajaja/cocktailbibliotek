@@ -1,7 +1,7 @@
 {
  "alkoholfri-iste": {
   "bilde": "images/b9ab3db4df1f187a588b33837979f8a2.jpg",
-  "familie": "Sour",
+  "familie": "Daiquiri",
   "fokus": {
    "x0": 0.22,
    "x1": 0.77,
@@ -54,10 +54,11 @@
   "tags": [
    "alkoholfri"
   ],
-  "teknikk": "Shaken"
+  "teknikk": "Shaken",
+  "stil": "Sour"
  },
  "amaretto-gimlet": {
-  "familie": "Gimlet",
+  "familie": "Daiquiri",
   "garnityr": "",
   "glass": "",
   "ingredienser": [
@@ -97,15 +98,13 @@
   "notater": "Stod med spørsmålstegn i notatet (Amaretto Gimlet?).",
   "provd": true,
   "servering": "Served up",
-  "tags": [
-   "sur",
-   "shaken"
-  ],
-  "teknikk": "Shaken"
+  "tags": [],
+  "teknikk": "Shaken",
+  "stil": "Gimlet"
  },
  "amaretto-sour": {
   "bilde": "images/f3aeff358fb2bd37240563c8b83f4ddb.jpg",
-  "familie": "Sour",
+  "familie": "Sidecar",
   "fokus": {
    "x0": 0.2,
    "x1": 0.8,
@@ -208,10 +207,11 @@
   "samlinger": [],
   "servering": "Served up",
   "tags": [
-   "sur",
    "skummende"
   ],
-  "teknikk": "Shaken"
+  "teknikk": "Shaken",
+  "stil": "Sour",
+  "base": "Amaretto"
  },
  "anejo-amontillado-egg-nog": {
   "navn": "Tequila Egg Nog",
@@ -220,7 +220,6 @@
   "metode": "Pisk eggene glatte på lav hastighet i kjøkkenmaskin eller blender.\nTilsett sukkeret litt etter litt til det er rørt inn og oppløst.\nTilsett sherry, tequila, melk og fløte, litt om gangen.\nSett i kjøleskapet over natten, og server i små, kalde kopper.\nRiv over fersk muskatnøtt før servering.",
   "tags": [
    "jul",
-   "eggnog",
    "kremet"
   ],
   "kilde": "Lagt inn 16.12.2026",
@@ -282,15 +281,15 @@
    }
   ],
   "samlinger": [],
-  "familie": "Cremet & dessert",
+  "familie": "Flip",
   "servering": "Served up",
-  "teknikk": "",
+  "teknikk": "Blended",
   "porsjoner": 2,
   "oppdatert": "2026-12-27T10:15:58.086Z"
  },
  "basil-agave-smash": {
   "bilde": "images/99e0d0e841296e41b73e6a42d3b29061.jpg",
-  "familie": "Smash",
+  "familie": "Daiquiri",
   "fokus": {
    "x0": 0.24,
    "x1": 0.72,
@@ -359,11 +358,12 @@
    "urtete",
    "skummende"
   ],
-  "teknikk": "Shaken"
+  "teknikk": "Shaken",
+  "stil": "Smash"
  },
  "basilberry-flower": {
   "bilde": "images/845d441e9191dcf3a1906a09b9c6d180.jpg",
-  "familie": "Sour",
+  "familie": "Daiquiri",
   "fokus": {
    "x0": 0.22,
    "x1": 0.82,
@@ -449,7 +449,8 @@
    "urtete",
    "bær"
   ],
-  "teknikk": "Shaken"
+  "teknikk": "Shaken",
+  "stil": "Sour"
  },
  "batanga": {
   "bilde": "images/7117fd7da1eaad6b14a7a76c9bc1199c.jpg",
@@ -499,18 +500,16 @@
   "notater": "",
   "provd": true,
   "servering": "Long",
-  "tags": [
-   "long",
-   "built"
-  ],
+  "tags": [],
   "teknikk": "Built",
   "ramme": {
    "y": -0.05
-  }
+  },
+  "stil": "Highball"
  },
  "blabaerspokels": {
   "bilde": "images/0fffa1d59b5d55472a4ac64258b37a49.jpg",
-  "familie": "Margarita",
+  "familie": "Sidecar",
   "fokus": {
    "x0": 0.2,
    "x1": 0.82,
@@ -577,18 +576,18 @@
   "provd": true,
   "servering": "Served up",
   "tags": [
-   "margarita",
    "frukt",
    "spicy"
   ],
   "teknikk": "Shaken",
   "ramme": {
    "y": 0.05
-  }
+  },
+  "stil": "Margarita"
  },
  "booze-cruise": {
   "bilde": "images/b562bd9e40cd2e37712a06dba8961f91.jpg",
-  "familie": "Margarita",
+  "familie": "Sidecar",
   "fokus": {
    "x0": 0.21,
    "x1": 0.81,
@@ -646,13 +645,13 @@
   "provd": true,
   "servering": "On the rocks",
   "tags": [
-   "margarita",
    "skummende"
   ],
-  "teknikk": "Shaken"
+  "teknikk": "Shaken",
+  "stil": "Margarita"
  },
  "bright-margarita": {
-  "familie": "Margarita",
+  "familie": "Sidecar",
   "garnityr": "Havsalt på kanten",
   "glass": "",
   "ingredienser": [
@@ -710,15 +709,13 @@
   "notater": "",
   "provd": true,
   "servering": "On the rocks",
-  "tags": [
-   "sur",
-   "shaken"
-  ],
-  "teknikk": "Shaken"
+  "tags": [],
+  "teknikk": "Shaken",
+  "stil": "Margarita"
  },
  "bringebaermargarita": {
   "bilde": "images/f24c801008dd72c4263f790b3dcb8b00.jpg",
-  "familie": "Margarita",
+  "familie": "Sidecar",
   "fokus": {
    "x0": 0.26,
    "x1": 0.74,
@@ -783,16 +780,16 @@
   "provd": true,
   "servering": "Served up",
   "tags": [
-   "margarita",
    "frukt"
   ],
   "teknikk": "Shaken",
   "ramme": {
    "y": 0.05
-  }
+  },
+  "stil": "Margarita"
  },
  "campari-gin-fizz": {
-  "familie": "Fizz",
+  "familie": "Daiquiri",
   "garnityr": "",
   "glass": "",
   "ingredienser": [
@@ -848,14 +845,14 @@
   "provd": true,
   "servering": "Long",
   "tags": [
-   "long",
    "skummende"
   ],
-  "teknikk": "Shaken"
+  "teknikk": "Shaken",
+  "stil": "Fizz & Collins"
  },
  "campos-de-fresas": {
   "bilde": "images/3a1566fb195a21bcadd350bccfc2da54.jpg",
-  "familie": "Margarita",
+  "familie": "Sidecar",
   "fokus": {
    "x0": 0.18,
    "x1": 0.82,
@@ -921,10 +918,10 @@
   "provd": true,
   "servering": "On the rocks",
   "tags": [
-   "margarita",
    "frukt"
   ],
-  "teknikk": "Shaken"
+  "teknikk": "Shaken",
+  "stil": "Margarita"
  },
  "cranberry-old-fashioned": {
   "bilde": "images/0168d978f162b60e942dc57a50fea2a2.jpg",
@@ -978,7 +975,6 @@
   "provd": true,
   "servering": "On the rocks",
   "tags": [
-   "stirred",
    "høst"
   ],
   "teknikk": "Stirred"
@@ -1016,11 +1012,9 @@
   "notater": "Også kjent som Cubby Lib Lib.",
   "provd": true,
   "servering": "Long",
-  "tags": [
-   "long",
-   "built"
-  ],
-  "teknikk": "Built"
+  "tags": [],
+  "teknikk": "Built",
+  "stil": "Highball"
  },
  "daiquiri": {
   "familie": "Daiquiri",
@@ -1056,14 +1050,12 @@
   "notater": "Demerarasirup: 50/50 demerarasukker og vann, varmes til sukkeret er rørt ut.",
   "provd": true,
   "servering": "Served up",
-  "tags": [
-   "sur",
-   "shaken"
-  ],
+  "tags": [],
   "teknikk": "Shaken",
   "variantgruppe": "Daiquiri",
   "variant": "Dark Rum",
-  "variantnr": 3
+  "variantnr": 3,
+  "stil": "Daiquiri"
  },
  "daiquiri-aged-rum": {
   "familie": "Daiquiri",
@@ -1105,8 +1097,7 @@
   ],
   "servering": "Served up",
   "tags": [
-   "klassiker",
-   "sur"
+   "klassiker"
   ],
   "teknikk": "Shaken",
   "variantgruppe": "Daiquiri",
@@ -1122,7 +1113,8 @@
   "favoritt": true,
   "ramme": {
    "y": 0.025
-  }
+  },
+  "stil": "Daiquiri"
  },
  "daiquiri-light-rum": {
   "familie": "Daiquiri",
@@ -1164,8 +1156,7 @@
   ],
   "servering": "Served up",
   "tags": [
-   "klassiker",
-   "sur"
+   "klassiker"
   ],
   "teknikk": "Shaken",
   "variantgruppe": "Daiquiri",
@@ -1180,10 +1171,11 @@
   },
   "ramme": {
    "x": 0.07
-  }
+  },
+  "stil": "Daiquiri"
  },
  "dark-og-stormy": {
-  "familie": "Mule & Buck",
+  "familie": "Highball",
   "garnityr": "",
   "glass": "",
   "ingredienser": [
@@ -1215,14 +1207,12 @@
   "notater": "",
   "provd": true,
   "servering": "Long",
-  "tags": [
-   "long",
-   "built"
-  ],
-  "teknikk": "Built"
+  "tags": [],
+  "teknikk": "Built",
+  "stil": "Mule & Buck"
  },
  "dry-martini": {
-  "familie": "Spirit-forward",
+  "familie": "Martini",
   "garnityr": "Oliven eller sitron",
   "glass": "Martini",
   "ingredienser": [
@@ -1263,13 +1253,12 @@
   "provd": true,
   "servering": "Served up",
   "tags": [
-   "stirred",
    "klassiker"
   ],
   "teknikk": "Stirred"
  },
  "el-diablo": {
-  "familie": "Mule & Buck",
+  "familie": "Highball",
   "garnityr": "",
   "glass": "Highball",
   "ingredienser": [
@@ -1308,14 +1297,12 @@
   "notater": "",
   "provd": true,
   "servering": "Long",
-  "tags": [
-   "long",
-   "built"
-  ],
-  "teknikk": "Built"
+  "tags": [],
+  "teknikk": "Built",
+  "stil": "Mule & Buck"
  },
  "gin-basil-gimlet": {
-  "familie": "Gimlet",
+  "familie": "Daiquiri",
   "garnityr": "",
   "glass": "",
   "ingredienser": [
@@ -1356,13 +1343,13 @@
   "provd": false,
   "servering": "Served up",
   "tags": [
-   "urtete",
-   "shaken"
+   "urtete"
   ],
-  "teknikk": "Shaken"
+  "teknikk": "Shaken",
+  "stil": "Gimlet"
  },
  "gin-basil-smash": {
-  "familie": "Smash",
+  "familie": "Daiquiri",
   "garnityr": "",
   "glass": "Rocks",
   "ingredienser": [
@@ -1403,13 +1390,13 @@
   "provd": false,
   "servering": "On the rocks",
   "tags": [
-   "urtete",
-   "shaken"
+   "urtete"
   ],
-  "teknikk": "Shaken"
+  "teknikk": "Shaken",
+  "stil": "Smash"
  },
  "gin-gimlet": {
-  "familie": "Gimlet",
+  "familie": "Daiquiri",
   "garnityr": "",
   "glass": "",
   "ingredienser": [
@@ -1442,14 +1429,12 @@
   "notater": "",
   "provd": true,
   "servering": "Served up",
-  "tags": [
-   "sur",
-   "shaken"
-  ],
-  "teknikk": "Shaken"
+  "tags": [],
+  "teknikk": "Shaken",
+  "stil": "Gimlet"
  },
  "gin-gin-mule": {
-  "familie": "Mule & Buck",
+  "familie": "Highball",
   "garnityr": "",
   "glass": "Copper mug",
   "ingredienser": [
@@ -1496,10 +1481,9 @@
   "notater": "",
   "provd": true,
   "servering": "Long",
-  "tags": [
-   "long"
-  ],
-  "teknikk": "Built"
+  "tags": [],
+  "teknikk": "Built",
+  "stil": "Mule & Buck"
  },
  "gin-og-tonic": {
   "familie": "Highball",
@@ -1527,14 +1511,12 @@
   "notater": "Gode kombinasjoner:\n• Roku – Fever-Tree hylleblomst, rosa pepper og rosmarin\n• Hendrick's Neptune – god med Fever-Tree Mediterranean, agurk og pepper\n• Kinobi – Fever-Tree hylleblomst, einebær og sitron, eller einebær og rosa pepper",
   "provd": true,
   "servering": "Long",
-  "tags": [
-   "long",
-   "built"
-  ],
-  "teknikk": "Built"
+  "tags": [],
+  "teknikk": "Built",
+  "stil": "Highball"
  },
  "gin-sour": {
-  "familie": "Sour",
+  "familie": "Daiquiri",
   "garnityr": "",
   "glass": "",
   "ingredienser": [
@@ -1584,10 +1566,10 @@
   "provd": true,
   "servering": "Served up",
   "tags": [
-   "sur",
    "skummende"
   ],
-  "teknikk": "Shaken"
+  "teknikk": "Shaken",
+  "stil": "Sour"
  },
  "ginfusion": {
   "bilde": "images/e382636fca9a37de220766c72261c981.jpg",
@@ -1655,7 +1637,6 @@
   "samlinger": [],
   "servering": "",
   "tags": [
-   "infusjon",
    "iSi"
   ],
   "teknikk": ""
@@ -1715,11 +1696,9 @@
   "provd": true,
   "samlinger": [],
   "servering": "Long",
-  "tags": [
-   "long",
-   "built"
-  ],
-  "teknikk": "Built"
+  "tags": [],
+  "teknikk": "Built",
+  "stil": "Highball"
  },
  "hemingway-daiquiri": {
   "bilde": "images/827f5cb3927370e3aef19a93bfd88722.jpg",
@@ -1785,15 +1764,13 @@
   "notater": "",
   "provd": true,
   "servering": "Served up",
-  "tags": [
-   "sur",
-   "shaken"
-  ],
-  "teknikk": "Shaken"
+  "tags": [],
+  "teknikk": "Shaken",
+  "stil": "Daiquiri"
  },
  "high-five": {
   "bilde": "images/1b6935cd76344cfb77f505264353938c.jpg",
-  "familie": "Sour",
+  "familie": "Daiquiri",
   "fokus": {
    "x0": 0.09,
    "x1": 0.81,
@@ -1846,17 +1823,16 @@
   "notater": "",
   "provd": true,
   "servering": "On the rocks",
-  "tags": [
-   "shaken"
-  ],
+  "tags": [],
   "teknikk": "Shaken",
   "ramme": {
    "zoom": 1.12
-  }
+  },
+  "stil": "Sour"
  },
  "i-spilled-mango-on-my-linens": {
   "bilde": "images/d161151cc1ff23117099c2d94084ee70.jpg",
-  "familie": "Sour",
+  "familie": "Daiquiri",
   "fokus": {
    "x0": 0.25,
    "x1": 0.74,
@@ -1924,11 +1900,12 @@
    "frisk",
    "frukt"
   ],
-  "teknikk": "Shaken"
+  "teknikk": "Shaken",
+  "stil": "Sour"
  },
  "lemon-pie-cocktail": {
   "bilde": "images/lemon-pie-cocktail.jpg",
-  "familie": "Cremet & dessert",
+  "familie": "Flip",
   "fokus": {
    "x0": 0.18,
    "y0": 0.26,
@@ -1983,7 +1960,7 @@
  },
  "mango-furioso": {
   "bilde": "images/81b503c6109586589c955acf699d9871.jpg",
-  "familie": "Margarita",
+  "familie": "Sidecar",
   "fokus": {
    "x0": 0.16,
    "x1": 0.93,
@@ -2053,16 +2030,16 @@
   "provd": true,
   "servering": "Served up",
   "tags": [
-   "margarita",
    "frukt",
    "spicy"
   ],
   "teknikk": "Shaken",
-  "porsjoner": 2
+  "porsjoner": 2,
+  "stil": "Margarita"
  },
  "mangorita": {
   "bilde": "images/2ec4fd4717b36af44fb0b68de154f15a.jpg",
-  "familie": "Margarita",
+  "familie": "Sidecar",
   "fokus": {
    "x0": 0.31,
    "x1": 0.69,
@@ -2119,13 +2096,13 @@
   "provd": true,
   "servering": "Served up",
   "tags": [
-   "margarita",
    "frukt"
   ],
-  "teknikk": "Shaken"
+  "teknikk": "Shaken",
+  "stil": "Margarita"
  },
  "manhattan": {
-  "familie": "Spirit-forward",
+  "familie": "Martini",
   "garnityr": "Orange twist eller cocktailbær",
   "glass": "Coupe",
   "ingredienser": [
@@ -2221,9 +2198,7 @@
   "notater": "",
   "provd": true,
   "servering": "On the rocks",
-  "tags": [
-   "stirred"
-  ],
+  "tags": [],
   "teknikk": "Stirred"
  },
  "margaritaskum": {
@@ -2278,14 +2253,13 @@
   "provd": true,
   "servering": "",
   "tags": [
-   "margarita",
    "topping",
    "skummende"
   ],
   "teknikk": ""
  },
  "mezcal-hyll-grape": {
-  "familie": "Margarita",
+  "familie": "Sidecar",
   "garnityr": "",
   "glass": "",
   "ingredienser": [
@@ -2339,14 +2313,12 @@
   "notater": "Mengdene antatt i ml.",
   "provd": true,
   "servering": "On the rocks",
-  "tags": [
-   "margarita",
-   "mezcal"
-  ],
+  "tags": [],
   "teknikk": "Shaken",
   "variantgruppe": "Mezcalrita",
   "variant": "Elderflower",
-  "variantnr": 2
+  "variantnr": 2,
+  "stil": "Margarita"
  },
  "mezcal-old-fashioned": {
   "navn": "Mezcal Old Fashioned",
@@ -2401,13 +2373,12 @@
   "provd": true,
   "favoritt": false,
   "tags": [
-   "stirred",
    "mini"
   ]
  },
  "miss-basil": {
   "bilde": "images/e9c9b1760e8cd8a40384de8f0e4e50c2.jpg",
-  "familie": "Sour",
+  "familie": "Daiquiri",
   "fokus": {
    "x0": 0.18,
    "x1": 0.77,
@@ -2466,10 +2437,11 @@
    "urtete",
    "skummende"
   ],
-  "teknikk": "Shaken"
+  "teknikk": "Shaken",
+  "stil": "Sour"
  },
  "negroni": {
-  "familie": "Spirit-forward",
+  "familie": "Martini",
   "garnityr": "",
   "glass": "Rocks",
   "ingredienser": [
@@ -2565,7 +2537,6 @@
   "provd": true,
   "servering": "On the rocks",
   "tags": [
-   "stirred",
    "klassiker"
   ],
   "teknikk": "Stirred"
@@ -2657,11 +2628,9 @@
   "notater": "",
   "provd": true,
   "servering": "Long",
-  "tags": [
-   "long",
-   "built"
-  ],
-  "teknikk": "Built"
+  "tags": [],
+  "teknikk": "Built",
+  "stil": "Highball"
  },
  "paloma-sour": {
   "familie": "Highball",
@@ -2706,11 +2675,9 @@
   "notater": "",
   "provd": true,
   "servering": "Long",
-  "tags": [
-   "long",
-   "shaken"
-  ],
-  "teknikk": "Shaken"
+  "tags": [],
+  "teknikk": "Shaken",
+  "stil": "Highball"
  },
  "paloma-tonic": {
   "bilde": "images/e30ebd6aa09b4f168135bfade6c37b1c.jpg",
@@ -2770,15 +2737,13 @@
   "notater": "",
   "provd": true,
   "servering": "Long",
-  "tags": [
-   "long",
-   "shaken"
-  ],
-  "teknikk": "Shaken"
+  "tags": [],
+  "teknikk": "Shaken",
+  "stil": "Highball"
  },
  "remington-rosemary": {
   "bilde": "images/e9700a45c6772c2bfa96e8765ef8544a.jpg",
-  "familie": "Margarita",
+  "familie": "Sidecar",
   "fokus": {
    "x0": 0.21,
    "x1": 0.8,
@@ -2857,11 +2822,11 @@
   "provd": true,
   "servering": "On the rocks",
   "tags": [
-   "margarita",
    "røyk",
    "spicy"
   ],
-  "teknikk": "Shaken"
+  "teknikk": "Shaken",
+  "stil": "Margarita"
  },
  "rosemary-gin-og-tonic": {
   "familie": "Highball",
@@ -2902,14 +2867,12 @@
   "oppdatert": "2026-10-22T23:01:09.930Z",
   "provd": true,
   "servering": "Long",
-  "tags": [
-   "long",
-   "built"
-  ],
-  "teknikk": "Built"
+  "tags": [],
+  "teknikk": "Built",
+  "stil": "Highball"
  },
  "rusty-nail": {
-  "familie": "Spirit-forward",
+  "familie": "Old Fashioned",
   "garnityr": "Lemon twist",
   "glass": "Rocks",
   "ingredienser": [
@@ -2949,13 +2912,11 @@
   "notater": "",
   "provd": false,
   "servering": "On the rocks",
-  "tags": [
-   "stirred"
-  ],
+  "tags": [],
   "teknikk": "Stirred"
  },
  "sidecar": {
-  "familie": "Sour",
+  "familie": "Sidecar",
   "garnityr": "Sukkerkant",
   "glass": "Coupe",
   "ingredienser": [
@@ -3000,14 +2961,14 @@
   ],
   "servering": "Served up",
   "tags": [
-   "klassiker",
-   "sur"
+   "klassiker"
   ],
-  "teknikk": "Shaken"
+  "teknikk": "Shaken",
+  "stil": "Sidecar"
  },
  "smugglers-cove-barbados-rum-punch": {
   "bilde": "images/92b83bfd79a99466d80961040f92ea7f.jpg",
-  "familie": "Punch & Tiki",
+  "familie": "Daiquiri",
   "favoritt": true,
   "fokus": {
    "x0": 0.19,
@@ -3064,14 +3025,13 @@
   "notater": "",
   "provd": true,
   "servering": "On the rocks",
-  "tags": [
-   "sur"
-  ],
-  "teknikk": "Shaken"
+  "tags": [],
+  "teknikk": "Shaken",
+  "stil": "Punch"
  },
  "spicy-mezcalrita": {
   "bilde": "images/spicy-mezcalrita-2.jpg",
-  "familie": "Margarita",
+  "familie": "Sidecar",
   "favoritt": true,
   "fokus": {
    "x0": 0.23,
@@ -3129,10 +3089,7 @@
   "porsjoner": 2,
   "provd": true,
   "servering": "On the rocks",
-  "tags": [
-   "margarita",
-   "mezcal"
-  ],
+  "tags": [],
   "teknikk": "Shaken",
   "bilder": [
    {
@@ -3147,11 +3104,12 @@
   ],
   "variantgruppe": "Mezcalrita",
   "variant": "Classic",
-  "variantnr": 1
+  "variantnr": 1,
+  "stil": "Margarita"
  },
  "sunday-service": {
   "bilde": "images/c802dc1c359c63a32a50f671260a05d9.jpg",
-  "familie": "Sour",
+  "familie": "Daiquiri",
   "fokus": {
    "x0": 0.19,
    "x1": 0.83,
@@ -3205,14 +3163,13 @@
   "notater": "",
   "provd": true,
   "servering": "On the rocks",
-  "tags": [
-   "shaken"
-  ],
-  "teknikk": "Shaken"
+  "tags": [],
+  "teknikk": "Shaken",
+  "stil": "Sour"
  },
  "tequila-eastside": {
   "bilde": "images/b3e7a3d63de9863a52749a3f1bfa5072.jpg",
-  "familie": "Sour",
+  "familie": "Daiquiri",
   "favoritt": true,
   "fokus": {
    "x0": 0.03,
@@ -3267,13 +3224,13 @@
   "provd": true,
   "servering": "On the rocks",
   "tags": [
-   "frisk",
-   "shaken"
+   "frisk"
   ],
-  "teknikk": "Shaken"
+  "teknikk": "Shaken",
+  "stil": "Sour"
  },
  "tom-collins": {
-  "familie": "Fizz",
+  "familie": "Daiquiri",
   "garnityr": "",
   "glass": "Highball",
   "ingredienser": [
@@ -3320,13 +3277,13 @@
   ],
   "servering": "Long",
   "tags": [
-   "klassiker",
-   "long"
+   "klassiker"
   ],
-  "teknikk": "Built"
+  "teknikk": "Built",
+  "stil": "Fizz & Collins"
  },
  "whisky-sour": {
-  "familie": "Sour",
+  "familie": "Daiquiri",
   "garnityr": "",
   "glass": "",
   "ingredienser": [
@@ -3377,10 +3334,10 @@
   "provd": true,
   "servering": "Served up",
   "tags": [
-   "sur",
    "skummende",
    "klassiker"
   ],
-  "teknikk": "Shaken"
+  "teknikk": "Shaken",
+  "stil": "Sour"
  }
 }

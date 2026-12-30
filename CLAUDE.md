@@ -8,7 +8,7 @@ Appen er en statisk PWA på GitHub Pages (`index.html` + `store.js` + `sw.js`). 
 - Be aldri brukeren om tilgangsnøkkelen og skriv den aldri inn noe sted.
 
 ## Dataformat
-- `data/recipes.json`: objekt `{ "<id>": oppskrift }`. id er kebab-case av navnet (f.eks. `amaretto-sour`). Felter: `navn`, `familie`, `servering`, `glass`, `garnityr`, `porsjoner`, `metode` (norsk), `notat`, `kilde`, `tags`, `provd` (bool), `favoritt` (bool), `bilde` (`images/<fil>.jpg`), `fokus` (`{x0,y0,x1,y1}` andeler som rammer inn drinken i bildet), `ingredienser`: `[{navn, mengde, enhet, kat, merke?, valgfri}]`. Bruk metriske mål (ml, g, stk, dash). Se eksisterende oppskrifter for kategorier (`kat`).
+- `data/recipes.json`: objekt `{ "<id>": oppskrift }`. id er kebab-case av navnet (f.eks. `amaretto-sour`). Felter: `navn`, `familie`, `stil`, `teknikk`, `servering`, `glass`, `garnityr`, `porsjoner`, `metode` (norsk), `notat`, `kilde`, `tags`, `provd` (bool), `favoritt` (bool), `bilde` (`images/<fil>.jpg`), `fokus` (`{x0,y0,x1,y1}` andeler som rammer inn drinken i bildet), `ingredienser`: `[{navn, mengde, enhet, kat, merke?, valgfri}]`. Bruk metriske mål (ml, g, stk, dash). Se eksisterende oppskrifter for kategorier (`kat`).
 - `data/pantry.json`: `have` (nøkler for ingredienser hjemme), `custom` (egne ingredienser `{navn,kat}`), `flasker` (barskap med `niva`, `cl`, `profil`, `vmp` …).
 - `data/handleliste.json`: `items` med `butikk` (`taxfree`/`butikken`), `vmp` `{pris, cl, url, sjekket, utgatt}`.
 - JSON skrives med `indent=1`, `ensure_ascii=False` og linjeskift på slutten.
@@ -47,8 +47,15 @@ Barskap-flasker kan få `profil` (`{kork, pts:[[y,w]…]}`) laget fra et bilde a
 
 Drinker uten bilde får en illustrasjon som appen tegner fra oppskriften (`drinkArt` i index.html): vintage menytegning i én farge, med glass fra `glass`/`servering` og pynt fra `garnityr` (det første forslaget) og ingrediensene. Pynt skal sitte riktig: skiver og chili på kanten, twist som slank spiral liggende over kanten, urter og spyd nedi drinken. Isen flyter ikke: én stor isbit står på bunnen i Rocks, og isbitene er stablet fra bunnen i Highball. Blir en tegning feil, rett helst `glass` eller `garnityr` på oppskriften. Den forsvinner når drinken får `bilde`.
 
+## Familie og teknikk (bestemt av Andreas 30.12.2026)
+- `familie` er én av de seks rotdrinkene i Cocktail Codex (Death & Co.): `Old Fashioned` (sprit, litt sødme, bitter), `Martini` (sprit og vermut, også Manhattan og Negroni), `Daiquiri` (sprit, sitrus, sukker), `Sidecar` (sprit, sitrus, og likør som viktig del av sødmen, også margarita), `Highball` (sprit og brus/tonic), `Flip` (egg eller fløte gir fylden). I tillegg `Komponenter` og `Infusjoner`, som ikke er drinker.
+- `stil` er undergruppen i familien: Margarita, Gimlet, Sour, Smash, Fizz & Collins, Punch, Mule & Buck, eller familienavnet selv. Utelates i Old Fashioned, Martini og Flip.
+- `teknikk` skal alltid fylles ut på drinker: `Shaken`, `Stirred`, `Built` eller `Blended`.
+- `base` settes bare når spriten over navnet ellers blir feil (Amaretto Sour har `"base": "Amaretto"`).
+- `tags` vises ikke i appen, bare i søk. Ikke gjenta familie, stil, teknikk eller sprit der.
+
 ## Kortene i oversikten (valgt av brukeren des. 2026)
-Bilde til venstre, så navn, «sprit · servering» og én linje om drinken kan lages. Ingen ingrediensliste, og ingenting under bildet. Navnet får høyst to linjer, med linjeskift på et naturlig sted (`kortTittel`). Hold kortene like høye uansett drink.
+Bilde til venstre. Over navnet: spriten (eller varianten). Under: «familie · teknikk» med ikon, og én linje om drinken kan lages. Samme system øverst i oppskriften. Ingenting skal stå to ganger: sier navnet familien, står bare teknikken under (`kortNavn`, `kortLinje`). Ingen ingrediensliste, og ingenting under bildet. Navnet får høyst to linjer, med linjeskift på et naturlig sted (`kortTittel`). Hold kortene like høye uansett drink.
 
 ## Endre appen
 - `index.html` inneholder all CSS og app-logikk. `store.js` etterligner db-APIet fra Claude-artefakten (`db.collection/doc`, `onSnapshot`, `set`, `update`, `delete`, `assets.upload`).
