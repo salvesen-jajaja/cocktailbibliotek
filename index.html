@@ -301,6 +301,15 @@ html,body{overflow-x:clip;overscroll-behavior-x:none}
 .drink.has-img > .status{grid-column:1 / -1}
 @media (max-width:420px){.drink{padding:14px}.drink h3{font-size:1.32rem}.drink.has-img{column-gap:12px}}
 .sheet-head h2{overflow-wrap:anywhere}
+/* Flere varer på én gang i pantry */
+#pmulti{display:grid;gap:10px;justify-items:start;margin-top:10px}
+#pmulti[hidden]{display:none}
+#pmulti .chips:empty{display:none}
+.pmny,.pmhar{padding:5px 12px;border-radius:999px;font-size:.92rem;overflow-wrap:anywhere}
+.pmny{background:var(--ok-bg);color:var(--ok);font-weight:500}
+.pmhar{color:var(--muted);border:1px dashed var(--line)}
+.pmuk{display:flex;flex-wrap:wrap;gap:6px;align-items:center;color:var(--muted);font-size:.92rem}
+.pmuk .chip{color:var(--ink)}
 /* Nummererte steg i oppskriften */
 .numbered{list-style:none;counter-reset:n;margin:0;padding:0;display:grid;gap:10px;max-width:65ch}
 .numbered li{counter-increment:n;display:grid;grid-template-columns:1.5em minmax(0,1fr);align-items:baseline;overflow-wrap:anywhere}
@@ -433,8 +442,9 @@ html,body{overflow-x:clip;overscroll-behavior-x:none}
       </div>
       <div style="display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap"><p class="note" style="margin:0;max-width:52ch">Trykk på det du har hjemme. Tallet viser hvor mange oppskrifter som bruker ingrediensen. Ingredienser med flasker i barskapet åpnes med et trykk.</p><button class="btn primary" id="add-flask">+ Flaske</button></div>
       <div class="searchrow" style="margin-top:14px">
-        <input class="search" id="pq" type="search" placeholder="Finn ingrediens" autocomplete="off">
+        <input class="search" id="pq" type="search" placeholder="Søk, eller skriv gin, lime, soda" aria-label="Finn ingrediens, eller skriv flere varer med komma mellom" autocomplete="off" enterkeyhint="done">
       </div>
+      <div id="pmulti" aria-live="polite" hidden></div>
       <div id="next"></div>
       <div class="shelf" id="shelf"></div>
       <div class="addrow">
@@ -796,15 +806,52 @@ async function deleteRecipe(id,btn){
 }
 
 /* ---------- pantry ---------- */
+/* Flere varer på én gang: «gin, lime, soda» i søkefeltet. Merkenavn teller som typen sin. */
+const foldTxt=x=>key(x).normalize("NFD").replace(/[\u0300-\u036f]/g,"");
+function pantryList(cat){
+  const txt=key(state.pq); if(cat.has(txt)||!/[,;\n]|\s+og\s+/.test(txt)) return null;
+  const names=new Map([...cat.keys()].map(k=>[foldTxt(k),k])), seen=new Set();
+  return txt.split(/[,;\n]+/).flatMap(d=>cat.has(d.trim())?[d]:d.split(/\s+og\s+/)).map(d=>d.trim()).filter(d=>d&&!seen.has(d)&&seen.add(d)).map(ord=>{
+    const alias=PANTRY_ALIAS[ord];
+    const k=names.get(foldTxt(ord))||(alias&&cat.has(alias)?alias:null)||(BRANDS.find(([re,t])=>re.test(ord)&&cat.has(t))||[])[1]||null;
+    return {ord,k}});
+}
+function renderMulti(cat,list){
+  const el=$("#pmulti"); el.hidden=!list?.length; if(el.hidden){el.innerHTML="";return}
+  const nye=[...new Set(list.filter(x=>x.k&&!state.have.has(x.k)).map(x=>x.k))];
+  el.innerHTML=`<div class="chips">${list.map(({ord,k})=>{
+      if(!k) return "";
+      const n=cat.get(k).navn, vis=foldTxt(n)===foldTxt(ord)?n:`${ord} → ${n}`;
+      return state.have.has(k)?`<span class="pmhar">${esc(vis)} · har</span>`:`<span class="pmny">${esc(vis)}</span>`}).join("")}</div>
+    ${list.filter(x=>!x.k).map(({ord})=>{const o=foldTxt(ord), f=[...cat.keys()].filter(k=>foldTxt(k).includes(o)).sort((a,b)=>a.length-b.length).slice(0,4);
+      return `<div class="pmuk"><span>${f.length?"Hva er":"Fant ikke"} «${esc(ord)}»${f.length?"?":""}</span>${f.map(k=>`<button type="button" class="chip" data-pmvelg="${esc(k)}" data-ord="${esc(ord)}">${esc(cat.get(k).navn)}</button>`).join("")}<button type="button" class="chip" data-pmegen="${esc(ord)}">Ny ingrediens</button></div>`}).join("")}
+    ${nye.length?`<button type="button" class="btn primary" id="pm-add">Legg til ${nye.length===1?esc(cat.get(nye[0]).navn.toLowerCase()):nye.length+" varer"}</button>`:""}`;
+}
+/* Bytter ut eller fjerner ett ord i feltet, og beholder resten. */
+function pantrySwap(ord,ny){
+  const rest=pantryList(catalog()).map(x=>x.ord===ord?ny:x.ord).filter(Boolean);
+  state.pq=rest.length?rest.join(", ")+(rest.length===1?",":""):""; $("#pq").value=state.pq; renderPantry();
+}
+function addMany(){
+  const cat=catalog(), list=pantryList(cat); if(!list) return;
+  const nye=[...new Set(list.filter(x=>x.k&&!state.have.has(x.k)).map(x=>x.k))]; if(!nye.length) return;
+  const klare=()=>state.recipes.filter(r=>!missing(r).length).length, for_=klare();
+  nye.forEach(k=>state.have.add(k)); const flere=klare()-for_;
+  const rest=list.filter(x=>!x.k).map(x=>x.ord);
+  state.pq=rest.length?rest.join(", ")+(rest.length===1?",":""):""; $("#pq").value=state.pq;
+  queuePantry(); render();
+  toast(`${nye.length===1?cat.get(nye[0]).navn:nye.length+" varer"} lagt til${flere>0?` · ${flere} ${flere===1?"ny drink":"nye drinker"} kan lages`:""}`);
+}
 function renderPantry(){
-  const cat=catalog(); const pq=key(state.pq);
+  const cat=catalog(); const pq=key(state.pq); const flere=pantryList(cat), treff=flere&&new Set(flere.map(x=>x.k).filter(Boolean)), ukjent=flere?flere.filter(x=>!x.k).map(x=>foldTxt(x.ord)):[];
+  renderMulti(cat,flere);
   $("#pan-sum").textContent=`${state.have.size} ingredienser · ${state.recipes.filter(r=>missing(r).length===0).length} drinker klare`;
   // what to buy next
   const gain=new Map();
   for(const r of state.recipes){const m=missing(r);if(m.length===1){const k=key(m[0].navn);if(!gain.has(k))gain.set(k,[]);gain.get(k).push(r)}}
   const top=[...gain.entries()].map(([k,rs])=>[k,rs.length,rs.sort((a,b)=>a.navn.localeCompare(b.navn,"nb"))]).sort((a,b)=>b[1]-a[1]).slice(0,5);
   $("#next").innerHTML= top.length && state.have.size ? `<div class="next"><p class="label">Kjøp neste</p><ol>${top.map(([k,n,rs])=>`<li>${esc(cat.get(k)?.navn||k)} <span class="gain"><button type="button" data-gain aria-expanded="false">gir ${n} ${n===1?"ny drink":"nye drinker"}</button><span class="pop"><span class="popin" role="menu"><b>Kan lages med ${esc((cat.get(k)?.navn||k).toLowerCase())}</b>${rs.map(r=>`<button type="button" role="menuitem" data-goto="${esc(r.id)}">${esc(r.navn)}</button>`).join("")}</span></span></span> ${onList(k)?`<span>· på listen</span>`:`<button class="btn ghost tiny" data-shopadd="${esc(k)}" style="padding:2px 10px;margin-left:4px">+ Liste</button>`}</li>`).join("")}</ol></div>` : "";
-  const groups=CATS.map(c=>[c,[...cat.entries()].filter(([k,v])=>v.kat===c && (!pq||k.includes(pq))).sort((a,b)=>(b[1].uses-a[1].uses)||a[1].navn.localeCompare(b[1].navn,"nb"))]).filter(g=>g[1].length)
+  const groups=CATS.map(c=>[c,[...cat.entries()].filter(([k,v])=>v.kat===c && (flere?treff.has(k)||ukjent.some(o=>foldTxt(k).includes(o)):!pq||k.includes(pq))).sort((a,b)=>(b[1].uses-a[1].uses)||a[1].navn.localeCompare(b[1].navn,"nb"))]).filter(g=>g[1].length)
     .map(([c,items])=>{const kids=items.filter(([k])=>SUBTYPES[k]&&items.some(([p])=>p===SUBTYPES[k]));const rest=items.filter(x=>!kids.includes(x));
       for(const kid of kids){const i=rest.findIndex(([p])=>p===SUBTYPES[kid[0]]);rest.splice(i+1,0,kid)}return [c,rest]});
   const fg=favs?.grupper||[];
@@ -1378,6 +1425,11 @@ $("#tab-pan").onclick=()=>setTab("pan");
 $("#tab-shop").onclick=()=>setTab("shop");
 $("#q").addEventListener("input",e=>{state.q=e.target.value;renderMenu()});
 $("#pq").addEventListener("input",e=>{state.pq=e.target.value;renderPantry()});
+$("#pq").addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();addMany()}});
+$("#pmulti").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
+  if(b.id==="pm-add") addMany();
+  else if(b.dataset.pmvelg) pantrySwap(b.dataset.ord,b.dataset.pmvelg);
+  else if(b.dataset.pmegen){const ord=b.dataset.pmegen;pantrySwap(ord,"");$("#add-name").value=ord[0].toUpperCase()+ord.slice(1);$("#add-name").scrollIntoView({block:"center"});$("#add-cat").focus({preventScroll:true})}});
 $("#secnav").addEventListener("click",e=>{const b=e.target.closest("[data-sec]");if(!b)return;state.section=b.dataset.sec||null;renderMenu();
   const nav=$("#secnav");const top=nav.getBoundingClientRect().top+window.scrollY-8;if(window.scrollY>top)window.scrollTo({top,behavior:"smooth"});
   nav.querySelector('[aria-pressed="true"]')?.scrollIntoView({inline:"center",block:"nearest",behavior:"smooth"})});
