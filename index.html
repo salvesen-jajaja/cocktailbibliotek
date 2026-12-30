@@ -377,7 +377,7 @@ html,body{overflow-x:clip;overscroll-behavior-x:none}
 .gal > .hero{flex:0 0 100%;scroll-snap-align:start;scroll-snap-stop:always}
 .gdots{position:absolute;left:0;right:0;bottom:12px;display:flex;justify-content:center;gap:7px;pointer-events:none}
 .gdots i{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.45);box-shadow:0 0 0 1px rgba(0,0,0,.28)}
-.gdots i.on{background:#fff}
+.gdots i.on{background:#fff;box-shadow:0 0 0 1.5px rgba(0,0,0,.5)}
 .gcount{position:absolute;top:12px;right:12px;padding:4px 9px;border-radius:999px;background:rgba(0,0,0,.38);color:#fff;font:500 .68rem/1 var(--f-mono);letter-spacing:.08em;pointer-events:none}
 
 .vbar{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:10px 16px;background:var(--surface);border-bottom:1px solid var(--brass-soft)}
@@ -451,20 +451,20 @@ input[type=checkbox]{accent-color:var(--ok)}
 .item{padding:14px 2px}
 @media (max-width:420px){.ingrow .input{padding-left:9px;padding-right:6px}.ingrow{grid-template-columns:minmax(0,1.7fr) minmax(0,.8fr) minmax(62px,1fr) 36px}}
 @media (max-width:350px){.brand .count{font-size:.64rem;letter-spacing:0}.sync{padding:6px 9px}#pq{padding-left:12px;padding-right:8px}}
-.art{--gl:rgba(255,255,255,.5);--ln:#2c4f42;display:block;width:100%;height:100%}
-.art .ln{fill:none;stroke:var(--ln);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.art .gl{fill:var(--gl)}
-.art .is{fill:#fff;fill-opacity:.42;stroke:#fff;stroke-opacity:.75;stroke-width:1.2;stroke-linejoin:round}
-.art .benk{fill:var(--benk,#c4d0bf)}
-.art .skygge{fill:#0d2a20;opacity:.16}
-.tegnet{--flate:#dde5d8;--benk:#c4d0bf}
+.tegnet{--flate:#fbf6ea;--ln:#23443a}
+.art{display:block;width:100%;height:100%;fill:none;stroke:var(--ln);stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round}
+.art .f{fill:var(--flate)}
+.art .h{stroke-width:1.05}
+.art .n{stroke-width:1.3}
+.art .fu{fill:var(--flate);stroke:none}
+.art .p{fill:var(--ln);stroke:none}
+.art .mork{fill:color-mix(in srgb,var(--ln) 55%,var(--flate));stroke-width:1.6}
+.art .lys{stroke:var(--flate);stroke-width:1.2}
 .drink.has-img > .thumb.tegnet{background:var(--flate);overflow:hidden}
-.hero.tegnet{height:auto;overflow:hidden;background:linear-gradient(var(--flate) 87.2%,var(--benk) 87.2%)}
+.hero.tegnet{height:auto;overflow:hidden;background:var(--flate)}
 .hero.tegnet .art{position:absolute;inset:0;margin:auto;width:auto;height:100%;aspect-ratio:132/180}
-.hero.tegnet .art .benk{fill:none}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .tegnet{--flate:#234a3b;--benk:#1a392d}:root:not([data-theme="light"]) .tegnet .art{--ln:#e5dcc4;--gl:rgba(255,255,255,.12)}}
-:root[data-theme="dark"] .tegnet{--flate:#234a3b;--benk:#1a392d}
-:root[data-theme="dark"] .tegnet .art{--ln:#e5dcc4;--gl:rgba(255,255,255,.12)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .tegnet{--flate:#1b4335;--ln:#efe8d6}}
+:root[data-theme="dark"] .tegnet{--flate:#1b4335;--ln:#efe8d6}
 </style>
 
 <header class="counter">
@@ -679,64 +679,124 @@ const allSamlinger=()=>[...new Set(state.recipes.flatMap(r=>r.samlinger||[]))].s
 /* Lange sammensatte navn deles på riktig sted: «Bringebær-margarita». */
 const delNavn=n=>esc(n).replace(/([a-zæøå]{4})(margarita|mezcalrita|daiquiri|spøkels)/gi,"$1&shy;$2");
 /* ---------- illustrasjon når drinken mangler bilde ----------
-   Tegnes ut fra oppskriften: glass, farge, is, skum og pynt. Forsvinner av seg selv når drinken får bilde. */
-const ART_FARGE=[ /* første treff vinner */
-  [/fløte|melk/,"#f1e3c6"],[/cola/,"#6a3520"],[/cassis|blåbær|bjørnebær/,"#94374f"],[/campari.*søt vermut|søt vermut.*campari/,"#bd4128"],[/campari/,"#e0705c"],
-  [/bringebær|jordbær|tranebær|grenadine/,"#d4566a"],[/aperol/,"#ec8a4b"],[/kaffe|espresso/,"#5b3a28"],[/mango/,"#f0b03f"],[/søt vermut/,"#a94a22"],[/(mørk rom|lagret rom).*ingefær/,"#cf9650"],
-  [/basilikum/,"#b9cc78"],[/pink gin/,"#f3c6bf"],[/grapefrukt/,"#f3b59a"],[/amaretto/,"#dfac58"],[/(cognac|bourbon|whisk|rye).*juice/,"#e5b45e"],[/mørk rom.*juice/,"#d79c4f"],
-  [/bourbon|scotch|whisk|rye|cognac|mørk rom|añejo/,"#c07a30"],[/hyllebl|sitron/,"#efe3a0"],[/lime/,"#dfe3a6"],[/./,"#e4ecdf"]];
-const ART_FOT="V151M46 154Q66 147 86 154Q66 158 46 154Z";
-const ART_GLASS={ /* ut: omriss, drikk: væsken, y/rx/ry: overflaten, kant: [y, rx] for glasskanten, ytre: høyre kant der pynten festes */
-  coupe:{ut:"M25 66C25 98 46 109 66 109S107 98 107 66",drikk:"M27.5 76C31 98 49 106 66 106S101 98 104.5 76Z",y:76,rx:38.5,ry:4.5,kant:[66,41],fot:"M66 109"+ART_FOT,ytre:102},
-  martini:{ut:"M22 62L66 112L110 62",drikk:"M31 72L66 109L101 72Z",y:72,rx:35,ry:4,kant:[62,44],fot:"M66 112"+ART_FOT,ytre:104},
-  rocks:{ut:"M31 86L36 150Q36.5 156 42 156H90Q95.5 156 96 150L101 86",drikk:"M33 100L37 146Q37.5 150 42 150H90Q94.5 150 95 146L99 100Z",y:100,rx:33,ry:4,kant:[86,35],ytre:97,is:"M46 96l24-5 9 19-23 7zM60 121l22-5 6 19-22 6z"},
-  highball:{ut:"M43 50L46 151Q46.3 156 51 156H81Q85.7 156 86 151L89 50",drikk:"M44.5 66L47.5 146Q47.7 150 51 150H81Q84.3 150 84.5 146L87.5 66Z",y:66,rx:21.5,ry:3.2,kant:[50,23],ytre:86,is:"M50 63l18-4 5 16-18 5zM61 86l18-4 4 16-18 5zM50 109l18-4 5 16-18 5z"},
-  krus:{ut:"M34 82L37 150Q37.5 156 43 156H85Q90.5 156 91 150L94 82",y:86,rx:29,ry:5,kant:[82,30],ytre:90,krus:true,is:"M46 79l17-6 8 11-16 6zM68 79l14-3 4 10-14 2z"},
-  kopp:{ut:"M36 98C36 130 44 150 66 150S96 130 96 98",drikk:"M38 106C40 130 48 146.5 66 146.5S92 130 94 106Z",y:106,rx:28,ry:4,kant:[98,30],fot:"M52 155H80M95 108C112 104 112 132 90 132",ytre:92},
-  sifon:{ut:"M42 92Q42 78 58 74V60H74V74Q90 78 90 92V150Q90 156 84 156H48Q42 156 42 150Z",fot:"M58 60V50H74V60M62 50V42H86Q93 42 93 50",sifon:true}
+   Vintage menytegning i én farge. Glass og pynt hentes fra oppskriften. Forsvinner av seg selv når drinken får bilde.
+   Lagene tegnes bakfra: bakkanten av glasset, det som er inni, pynt som sitter på kanten, og til slutt glassveggen og forkanten. */
+const ART_E=.13; /* hvor mye vi ser ned i glasset: høyde/bredde på alle ellipser */
+const artStett=y=>`M64.2 ${y}C64.9 ${y+18} 64.9 132 64.4 142C63.8 151 54 154.5 41 156.5A25 4 0 0 0 91 156.5C78 154.5 68.2 151 67.6 142C67.1 132 67.1 ${y+18} 67.8 ${y}`;
+/* k: kant [y, radius], o: væskens overflate, b: hvor skyggen slutter, hb: halv bredde i høyde y, d: glassveggen, fot: står på stett, t: tynne streker */
+const ART_GLASS={
+  coupe:{k:[66,41],o:78,b:97,hb:y=>41*Math.sqrt(Math.max(0,1-((y-66)/34)**2)),d:"M25 66A41 34 0 0 0 107 66",fot:100},
+  martini:{k:[58,45],o:69,b:101,hb:y=>45*(108-y)/50,d:"M21 58L66 108L111 58",fot:107},
+  rocks:{k:[84,37],o:99,b:124,hb:y=>37-(y-84)*.064,d:"M29 84L33.5 154A32.5 4.6 0 0 0 98.5 154L103 84",bunn:147,snitt:true},
+  highball:{k:[48,22],o:60,b:146,hb:y=>22-(y-48)*.022,d:"M44 48L46.4 155A19.6 3.4 0 0 0 85.6 155L88 48",bunn:148},
+  krus:{k:[84,29],d:"M37 84C34.5 106 35 134 39 154A27 4 0 0 0 93 154C97 134 97.5 106 95 84"},
+  kopp:{k:[98,30],o:107,b:143,hb:y=>30*Math.sqrt(Math.max(0,1-((y-98)/48)**2)),d:"M36 98A30 48 0 0 0 96 98",liten:true},
+  krem:{}
 };
 function artGlass(r){
   const g=(r.glass||"").toLowerCase();
-  if(r.familie==="Komponenter") return "sifon";
+  if(r.familie==="Komponenter") return "krem";
   if(/mug/.test(g)) return "krus"; if(/kopp|cup/.test(g)) return "kopp"; if(/martini/.test(g)) return "martini"; if(/coupe|nick/.test(g)) return "coupe";
   if(/highball|collins|long/.test(g)) return "highball"; if(/rocks|tumbler/.test(g)) return "rocks";
   return r.servering==="Long"?"highball":r.servering==="Served up"?"coupe":"rocks";
 }
 function drinkArt(r){
-  const ing=(r.ingredienser||[]).map(i=>key(i.navn)+(i.type?" "+key(i.type):"")).join(" | "), pynt=(r.garnityr||"").toLowerCase(), alt=ing+" | "+pynt;
-  const g=ART_GLASS[artGlass(r)], farge=ART_FARGE.find(([re])=>re.test(ing+"."))[1], har=re=>re.test(alt);
+  let frø=[...(r.id||r.navn||"")].reduce((h,c)=>(h*31+c.charCodeAt(0))>>>0,7);
+  const rnd=()=>{frø=(frø*1664525+1013904223)>>>0;return frø/4294967296}, f=n=>+n.toFixed(1), {sin,cos,PI}=Math;
+  const ing=(r.ingredienser||[]).map(i=>key(i.navn)+(i.type?" "+key(i.type):"")).join(" | ");
+  const pynt=(r.garnityr||"").toLowerCase().split(/,| eller /)[0]; /* flere forslag: tegn det første */
   const hel=navn=>new RegExp("(^|\\| )"+navn+"( \\||$)").test(ing); /* frukten selv, ikke saften */
-  const skum=/eggehvite|foamee/.test(ing)&&!g.sifon, [ky,krx]=g.kant||[], x=g.ytre, bak=[], foran=[];
-  const hjul=(c,k)=>`<g transform="translate(${x-2} ${ky-1})"><circle r="13" fill="${k}"/><circle r="10.5" fill="#fbf6e4"/><circle r="9.3" fill="${c}"/><path d="M-9 0H9M-4.5 -8L4.5 8M4.5 -8L-4.5 8" stroke="#fbf6e4" stroke-width="1.5"/></g>`;
-  const blad=(dx,v,c,s)=>`<g transform="translate(${x+dx} ${ky+4}) rotate(${v}) scale(${s})"><path d="M0 0C-9 -8 -8 -20 0 -27C8 -20 9 -8 0 0Z" fill="${c}"/><path d="M0 -2V-22" stroke="#f3f0dc" opacity=".6"/></g>`;
-  const skall=c=>`<path d="M${x-8} ${ky+4}c-8 -14 12 -18 9 -5s10 11 12 2" fill="none" stroke="${c}" stroke-width="5" stroke-linecap="round"/>`;
-  if(!g.sifon){
-    if(har(/rosmarin|rosemary/)) bak.push(`<path transform="translate(${x-14} ${ky+12}) rotate(16)" stroke="#5f8f6b" stroke-width="2.2" stroke-linecap="round" fill="none" d="M0 0V-44M0 -8l-7 -6M0 -8l7 -6M0 -16l-7 -6M0 -16l7 -6M0 -24l-6 -6M0 -24l6 -6M0 -32l-5 -6M0 -32l5 -6"/>`);
-    else if(har(/mynte/)) bak.push(blad(-14,-28,"#5f9468",1.05)+blad(-10,34,"#5f9468",1.05)+blad(-12,2,"#74a878",1.15));
-    else if(har(/basilikum/)) bak.push(blad(-16,-22,"#5d9150",1.1)+blad(-11,24,"#76a861",1.15));
-    if(/limehjul|limeskive|limebåt/.test(pynt)||hel("lime")) foran.push(hjul("#b7cf72","#6f9a45"));
-    else if(/grapefrukt/.test(pynt)||hel("grapefrukt")) foran.push(hjul("#ef9a80","#eab04f"));
-    if(/oliven/.test(pynt)) foran.push(`<path d="M52 98L97 46" stroke="#9a7634" stroke-width="1.8"/><ellipse cx="66" cy="82" rx="6.5" ry="5.5" fill="#8a9a4a" transform="rotate(-49 66 82)"/><ellipse cx="75" cy="71.5" rx="6.5" ry="5.5" fill="#8a9a4a" transform="rotate(-49 75 71.5)"/>`);
-    else if(/orange|appelsin/.test(pynt)) foran.push(skall("#e08a35"));
-    else if(/sitron|lemon/.test(pynt)) foran.push(skall("#e6c142"));
-    if(/chili/.test(ing)) foran.push(`<path d="M${x-13} ${ky+8}c4 -12 14 -14 19 -24c4 12 -6 24 -19 24z" fill="#c43c32"/><path d="M${x+6} ${ky-16}q1 -5 5 -6" fill="none" stroke="#4f7558" stroke-width="2.4" stroke-linecap="round"/>`);
+  const type=artGlass(r), g=ART_GLASS[type], [ky,kr]=g.k||[0,0], kh=66+kr;
+  const l=(d,k="")=>`<path d="${d}"${k?` class="${k}"`:""}/>`, sett=(x,y,v,s,inn)=>`<g transform="translate(${f(x)} ${f(y)}) rotate(${v}) scale(${s})">${inn}</g>`;
+  const prikk=(p,rad)=>p.map(([a,b])=>`<circle cx="${f(a)}" cy="${f(b)}" r="${rad}" class="p"/>`).join("");
+  const pkt=p=>p.map(([a,b],i)=>(i?"L":"M")+f(a)+" "+f(b)).join("");
+  /* bue på en ellipse: bak = øvre halvdel, foran = nedre */
+  const bue=(y,w,a0,a1,k)=>{const n=14,p=[];for(let i=0;i<=n;i++){const a=a0+(a1-a0)*i/n;p.push([66+w*cos(a),y+w*ART_E*sin(a)])}return l(pkt(p),k)};
+  const bak=(y,w,k)=>bue(y,w,PI,2*PI,k), foran=(y,w,k)=>bue(y,w,0,PI,k);
+  /* sitrusskive og agurk: skåret opp og tredd ned på kanten, så glassveggen går inn i snittet */
+  const skive=(kind,snitt=true)=>`<circle r="16" class="f"/>`+(kind==="agurk"
+      ?`<circle r="13.2" class="h"/>`+[0,1,2,3,4,5,6,7].map(i=>`<path transform="rotate(${i*45+22})" class="h" d="M0 -5.5Q1.9 -8 0 -10.5Q-1.9 -8 0 -5.5Z"/>`).join("")
+      :`<circle r="13.5" class="h"/>`+[0,1,2,3,4,5,6,7].map(i=>`<path transform="rotate(${i*45+22.5})" class="h" d="M0 -2.6L4 -9.8Q3.4 -11.9 0 -11.9T-4 -9.8Z"/>`).join(""))
+      +(snitt?`<path d="M-1 2.5L-3 17.2H3L1 2.5Z" class="fu"/><path d="M-1.3 3L-2.9 15.7M1.3 3L2.9 15.7" class="h"/>`:"");
+  const blad=(x,y,v,s)=>sett(x,y,v,s,l("M0 0C-13 -8 -12 -24 0 -37C12 -24 13 -8 0 0Z","f")+l("M0 0V-33M0 -7Q-5 -9 -8 -14M0 -7Q5 -9 8 -14M0 -14Q-5 -16 -7.5 -21M0 -14Q5 -16 7.5 -21M0 -21Q-3 -23 -5 -27M0 -21Q3 -23 5 -27","h"));
+  /* isbit sett litt ovenfra. Det som stikker opp av væsken har tykk strek, resten tynn */
+  const isbit=(cx,topp,s,v)=>{
+    const h=s/2, hj=[[-h,-h],[h,-h],[h,h],[-h,h]].map(([a,b])=>[a*cos(v)-b*sin(v),a*sin(v)+b*cos(v)]), E=.24;
+    const t=hj.map(([x,z])=>[cx+x,topp+z*E]), ned=t.map(([x,y])=>[x,y+s*.95]);
+    const vI=t.reduce((m,p,i)=>p[0]<t[m][0]?i:m,0), hI=t.reduce((m,p,i)=>p[0]>t[m][0]?i:m,0), fI=hj.reduce((m,p,i)=>p[1]>hj[m][1]?i:m,0);
+    const V=t[vI],H=t[hI],F=t[fI],Vn=ned[vI],Hn=ned[hI],Fn=ned[fI], under=g.o&&topp>g.o;
+    const glans=l(`M${f(V[0]+3.5)} ${f(V[1]+6)}V${f(V[1]+s*.55)}`,"h");
+    return l(pkt([V,t[(fI+2)%4],H,Hn,Fn,Vn])+"Z",under?"f h":"f")+l(pkt([V,F,H])+pkt([F,Fn]),"h")+glans};
+  /* skall i korketrekker: utsiden med porer, innsiden skravert */
+  const spiral=(p0,p1,turns,A,W)=>{
+    const n=22*turns*2, ax=p1[0]-p0[0], ay=p1[1]-p0[1], L=Math.hypot(ax,ay), T=[ax/L,ay/L], N=[-T[1],T[0]], biter=[];
+    const kantP=(t,side)=>{const th=2*PI*turns*t, smal=Math.min(1,.35+t*8,.2+(1-t)*8), a=A*(.8+.2*sin(PI*t));return [p0[0]+ax*t+N[0]*-a*cos(th)+T[0]*side*W*smal/2,p0[1]+ay*t+N[1]*-a*cos(th)+T[1]*side*W*smal/2]};
+    for(let h=0;h<turns*2;h++){const a=[],b=[];for(let i=0;i<=22;i++){const t=(h+i/22)/(turns*2);a.push(kantP(t,-1));b.unshift(kantP(t,1))}
+      const fram=h%2===0, porer=[];
+      if(fram)for(let i=4;i<20;i+=4){const t=(h+i/22)/(turns*2),[x1,y1]=kantP(t,-1),[x2,y2]=kantP(t,1);for(const q of i%8?[.33,.7]:[.5])porer.push([x1+(x2-x1)*q,y1+(y2-y1)*q])}
+      biter.push({fram,s:l(pkt(a)+pkt(b).replace("M","L")+"Z",fram?"f":"mork")+prikk(porer,.6)})}
+    return biter.filter(b=>!b.fram).map(b=>b.s).join("")+biter.filter(b=>b.fram).map(b=>b.s).join("")};
+
+  if(type==="krem"){ /* en topp med skum fra sifongen, med limeskive */
+    /* sprøytet med stjernetyll: riflene følger en spiral opp mot spissen */
+    const y0=157,H=84,n=9,vri=1.9, R=u=>37*Math.pow(1-u,.8)*(1+.42*sin(PI*Math.min(1,u*1.15))*(1-u)), skrå=u=>9*u*u*u*u;
+    const P=(u,a)=>{const q=R(u)*(1+.08*Math.abs(cos(n*(a+vri*u)/2)));return [66+skrå(u)+q*cos(a),y0-H*u+q*.15*sin(a)]};
+    const v=[],h=[];for(let i=0;i<=60;i++){const u=i/60;let a=1e3,b=-1e3,ya,yb;for(let k=0;k<=60;k++){const [x,y]=P(u,PI*k/60);if(x<a){a=x;ya=y}if(x>b){b=x;yb=y}}v.push([a,ya]);h.unshift([b,yb])}
+    const bunn=[];for(let k=1;k<60;k++){const p=P(0,PI*k/60);if(p[0]>v[0][0]+1.5&&p[0]<h[60][0]-1.5)bunn.push(p)}
+    let s=sett(97,101,16,1.05,skive("sitrus",false))+l(pkt(v)+pkt(h).replace("M","L")+pkt(bunn).replace("M","L")+"Z","f");
+    for(let k=0;k<n;k++){let d=[],ut="";for(let i=0;i<=40;i++){const u=i/40*.96,a=PI/n*(2*k+1)-vri*u,m=((a%(2*PI))+2*PI)%(2*PI);if(m>.12&&m<PI-.12)d.push(P(u,a));else{if(d.length>3)ut+=pkt(d);d=[]}}if(d.length>3)ut+=pkt(d);if(ut)s+=l(ut,"n")}
+    return `<svg class="art" viewBox="0 0 132 180" preserveAspectRatio="xMidYMax slice" aria-hidden="true">${s}</svg>`}
+
+  const skum=/eggehvite|foamee/.test(ing), kull=/soda|tonic|cola|brus|ingefærøl/.test(ing), alt=ing+" | "+pynt;
+  const lime=/limehjul|limeskive|limebåt/.test(pynt)||hel("lime"), grape=/grapefrukt/.test(pynt)||hel("grapefrukt"), agurk=/agurk/.test(pynt), hjul=lime||grape||agurk;
+  let inni="", kantpynt="", ytterst="";
+  const o=g.o, wo=o?g.hb(o)-1.6:0;
+
+  /* 1. urter: stilken står i drinken og lener seg mot kanten */
+  const urtX=hjul?66-kr*.35:66+kr*.52;
+  if(/rosmarin|rosemary/.test(alt)){
+    const v=hjul?-9:11; let s=l("M0 20Q-1 0 1 -36");
+    for(let i=0;i<11;i++){const y=-2-i*3.3,w=8.5-i*.4;s+=l(`M0 ${f(y)}Q${f(-w*.7)} ${f(y-1)} ${f(-w)} ${f(y-6.5)}M0 ${f(y)}Q${f(w*.7)} ${f(y-1)} ${f(w)} ${f(y-6.5)}`,"n")}
+    inni+=sett(urtX,ky+2,v,1,s)}
+  else if(/mynte/.test(alt)) inni+=blad(54,ky+4,-34,.86)+blad(79,ky+4,36,.86)+blad(66,ky+5,2,1.05);
+  else if(/basilikum/.test(alt)) inni+=l(`M${f(urtX-7)} ${o+15}Q${f(urtX-2)} ${o} ${f(urtX)} ${ky-3}`)+blad(urtX-1,ky-1,-34,.82)+blad(urtX+1,ky-1,30,.92);
+
+  /* 2. væske og is */
+  if(o){
+    inni+=bak(o,wo,"h");
+    if(type==="rocks") inni+=isbit(62,95,27,.5);
+    if(type==="highball") inni+=isbit(71,116,18,.95)+isbit(59.5,skum?84:89,18.5,.4)+(skum?"":isbit(69,57,18.5,.75));
+    if(/oliven/.test(pynt)) inni+=l("M53 86.6L107 43")+`<circle cx="108" cy="42.2" r="2.2" class="p"/>`+[[58.5,82.2],[69,73.7],[79.5,65.2]].map(([a,b])=>sett(a,b,-39,1,`<ellipse rx="6.4" ry="5" class="f"/><circle cx="3.8" r="1.5" class="p"/><path d="M-3.5 -1.5Q-2 -3 0 -3.2" class="h"/>`)).join("");
+    if(/bær|cherry/.test(pynt)) inni+=l("M60 88C60 78 64 68 72 60")+`<circle cx="60" cy="91" r="5.8" class="p"/><path d="M57 89.5Q58 87.5 60 87.3" class="lys"/>`;
+    inni+=foran(o,wo,"h");
+    let y0=o;
+    if(skum){y0=o+10;const w1=g.hb(y0)-1.6,F=[];for(let i=0;i<=14;i++)F.push([66+wo*cos(PI*i/14),o+wo*ART_E*sin(PI*i/14)]);for(let i=14;i>=0;i--)F.push([66+w1*cos(PI*i/14),y0+w1*ART_E*sin(PI*i/14)]);inni+=`<ellipse cx="66" cy="${o}" rx="${f(wo)}" ry="${f(wo*ART_E)}" class="f h"/>`+l(pkt(F)+"Z","f h");const p=[];for(let i=0;i<30;i++){const a=PI*(.06+.88*rnd()),y=o+2.5+rnd()*6;p.push([66+(g.hb(y)-3)*cos(a),y+(g.hb(y)-3)*ART_E*sin(a)])}inni+=prikk(p,.65);
+      if(/bitter/.test(ing)) inni+=[[-13,.5],[0,1.6],[13,.5]].map(([x,y])=>`<ellipse cx="${66+x}" cy="${f(o+y-.8)}" rx="2.7" ry="1.3" class="p"/>`).join("")}
+    /* skravur rundt høyre side, som i gamle graveringer */
+    if(type!=="highball") for(let y=y0+5,i=0;y<g.b;y+=3.9,i++){const w=g.hb(y)-3.2;if(w<13)break;inni+=bue(y,w,.12,.6+.2*sin(i*1.15+.6),"h")}
+    if(kull) inni+=[[50,132],[80.5,104],[50,112],[81,136],[49.5,82],[64,141],[80,88],[57,137],[75,142]].map(([a,b],i)=>`<circle cx="${a}" cy="${b}" r="${[1.7,1.1,1.2][i%3]}" class="h"/>`).join("");
+    if(/muskat/.test(alt)) inni+=prikk([...Array(12)].map(()=>{const a=rnd()*2*PI,q=.75*Math.sqrt(rnd());return [66+wo*q*cos(a),o+wo*ART_E*q*sin(a)]}),.9);
+    if(g.bunn) inni+=foran(g.bunn,g.hb(g.bunn)-1.8,"h");
   }
-  const prikk=(l,rad,c,o=1)=>l.map(([a,b])=>`<circle cx="${a}" cy="${b}" r="${rad}" fill="${c}" opacity="${o}"/>`).join("");
-  let inni;
-  if(g.krus) inni=`<ellipse cx="66" cy="${ky}" rx="${krx}" ry="5" fill="#8d4a26"/><path d="${g.is}" class="is"/><path d="M93 96C116 92 114 138 91 136" fill="none" stroke="#b5683d" stroke-width="5.5"/><path d="${g.ut}Q66 92 34 82Z" fill="#c8784a"/><path d="M43 94L45.5 148" stroke="#f0b48c" stroke-width="4" stroke-linecap="round" opacity=".7"/>`;
-  else if(g.sifon) inni=`<path d="${g.ut}" fill="#b9c4bd"/><path d="M50 96V146" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".6"/>`;
-  else{
-    const y=g.y, h=skum?9:0, a=66-g.rx, b=66+g.rx;
-    inni=`<path d="${g.ut}Z" class="gl"/><path d="${g.drikk}" fill="${farge}"/>${g.is?`<path d="${g.is}" class="is"/>`:""}`
-      +(skum?`<path d="M${a} ${y}V${y-h}H${b}V${y}Q66 ${y+7} ${a} ${y}Z" fill="#fbf4e3"/><ellipse cx="66" cy="${y-h}" rx="${g.rx}" ry="${g.ry}" fill="#fffaf0"/>`
-        :`<ellipse cx="66" cy="${y}" rx="${g.rx}" ry="${g.ry}" fill="${farge}"/><ellipse cx="66" cy="${y}" rx="${g.rx}" ry="${g.ry}" fill="#fff" opacity=".32"/>`)
-      +(skum&&/bitter/.test(ing)?prikk([[54,y-h],[66,y-h],[78,y-h]],1.9,"#8f3b22"):"")
-      +(/muskat/.test(alt)?prikk([[56,y],[63,y+1.5],[70,y-1],[76,y+1],[66,y-1.5]],1.1,"#7a4a28"):"")
-      +(/cocktailbær|kirsebær|cherry/.test(pynt)&&!/oliven/.test(pynt)?prikk([[58,y+17]],6.5,"#7d1f2b")+prikk([[56,y+15]],1.6,"#fff",.6):"")
-      +(/soda|tonic|cola|brus|ingefærøl/.test(ing)?prikk([[56,136],[74,128],[60,102],[77,108],[70,142],[54,90]],1.5,"#fff",.75):"");
-  }
-  const salt=/havsalt|saltkant|sukkerkant/.test(alt)&&ky;
-  return `<svg class="art" viewBox="0 0 132 180" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><path d="M0 157H132V180H0Z" class="benk"/><ellipse cx="66" cy="158" rx="38" ry="4" class="skygge"/>${bak.join("")}${inni}<path d="${g.ut}" class="ln"/>${g.fot?`<path d="${g.fot}" class="ln"/>`:""}${ky?`<ellipse cx="66" cy="${ky}" rx="${krx}" ry="${g.ry}" class="ln"/>`:""}${salt?`<ellipse cx="66" cy="${ky}" rx="${krx}" ry="${g.ry}" fill="none" stroke="#fff" stroke-width="4.5" stroke-dasharray="1 5" stroke-linecap="round"/>`:""}${foran.join("")}</svg>`;
+  /* 3. pynt på kanten: halve inni glasset, halve utenfor */
+  if(hjul) kantpynt=sett(kh-.3,ky-3,0,1,skive(agurk?"agurk":"sitrus"));
+  else if(/chili/.test(ing)) kantpynt=sett(kh+1,ky-1,-4,1.1,l("M-5 -12C-7.5 0 -3 14 12 23C10 12 7.5 2 5.5 -12Q0 -9 -5 -12Z","f")+l("M-6 -11.5C-5 -16 5 -16 6.5 -11.5Q3 -9 .5 -11Q-2.5 -9 -6 -11.5ZM0 -15C-.5 -20 2 -24 7 -25","f")+l("M-1.5 -6C-2 2 0 8 4 13","h"));
+  if(/(orange|appelsin|sitron|lemon)/.test(pynt)){
+    /* skallet ligger over kanten og henger i spiral på utsiden */
+    ytterst=spiral([kh-5,ky-13],[kh+9.5,ky+39],2.5,7.5,10.5)}
+
+  /* 4. glasset selv */
+  let glass="";
+  if(type==="krus") glass=l("M96.3 98C112 93 119 104 117 118S106 142 94.6 140M96.8 105C107 101 112 107 110.5 118S104 135 95.6 133")+l(g.d+`A29 3.77 0 0 1 37 84Z`,"fu")
+    +[...Array(34)].map((_,i)=>{const rad=i%6,k=Math.floor(i/6),x=88-k*7-(rad%2)*3.5,y=99+rad*8.5;return x>93-k*2?"":l(`M${f(x-2)} ${y}q2 2.2 4 0`,"h")}).join("")+foran(91,29.4,"h")+foran(149,27.5,"h");
+  if(g.snitt){let d="";const a=126,b=g.bunn,w=y=>g.hb(y)-1.6;const P=(u,y)=>{const x=u*w(y);return [66+x,y+w(y)*ART_E*Math.sqrt(1-u*u)]};
+    const n=7;for(let i=0;i<n;i++){const u0=-1+2*i/n,u1=-1+2*(i+1)/n,sn=v=>sin(v*PI/2);d+=pkt([P(sn(u0),a),P(sn(u1),b)])+pkt([P(sn(u1),a),P(sn(u0),b)])}glass+=l(d,"h")+foran(a,w(a),"h")}
+  if(g.fot) glass+=l(artStett(g.fot),"f")+bue(156,19,.3,1,"h");
+  if(g.liten) glass+=`<path d="M95.5 105C109 100 117 109 113 120S99 133 90.5 131M95.5 111C105 107.5 110.5 112 108 119S98.5 127.5 93 126"/>`+`<ellipse cx="66" cy="157.5" rx="19" ry="3" class="f"/>`+l("M59 145C59.5 151 56 154 50 156.5Q66 160 82 156.5C76 154 72.5 151 73 145","f");
+  glass+=l(g.d);
+  let salt="";
+  if(/havsalt|saltkant|sukkerkant/.test(alt)){const p=[];for(let i=0;i<64;i++){const a=PI*i/63;p.push([66+(kr+.6)*cos(a),ky+kr*ART_E*sin(a)+rnd()*5-1])}for(let i=0;i<26;i++){const a=PI+PI*i/25;p.push([66+kr*cos(a),ky+kr*ART_E*sin(a)-rnd()*2])}salt=prikk(p,1)}
+  return `<svg class="art" viewBox="0 0 132 180" preserveAspectRatio="xMidYMax slice" aria-hidden="true">${bak(ky,kr)}${type==="krus"?isbit(52,ky-5,15,.5)+isbit(77,ky-4,14,.9):""}${inni}${kantpynt}${glass}${foran(ky,kr)}${salt}${ytterst}</svg>`;
 }
 function cardHTML(r){
     const miss=missing(r), base=baseOf(r);
