@@ -3715,5 +3715,63 @@
   "variantgruppe": "Sour",
   "variant": "Ginger Southside",
   "variantnr": 5
+ },
+ "old-fashioned-aged-rum": {
+  "bilde": "images/old-fashioned-aged-rum.jpg",
+  "familie": "Old Fashioned",
+  "fokus": {
+   "x0": 0.307,
+   "x1": 0.665,
+   "y0": 0.514,
+   "y1": 0.866
+  },
+  "garnityr": "Orange twist",
+  "glass": "Rocks",
+  "ingredienser": [
+   {
+    "enhet": "ml",
+    "kat": "Brennevin",
+    "mengde": 60,
+    "navn": "Angostura 1824",
+    "valgfri": false,
+    "type": "Mørk rom",
+    "forslag": "Appleton Estate Reserve Blend / El Dorado 12"
+   },
+   {
+    "enhet": "ml",
+    "kat": "Sirup",
+    "mengde": 5,
+    "navn": "Lønnesirup",
+    "valgfri": false
+   },
+   {
+    "enhet": "dash",
+    "kat": "Bitter",
+    "mengde": 2,
+    "navn": "Angostura bitter",
+    "valgfri": false
+   },
+   {
+    "enhet": "",
+    "kat": "Frukt & juice",
+    "mengde": null,
+    "merke": "twist",
+    "navn": "Appelsin",
+    "valgfri": true
+   }
+  ],
+  "kilde": "Lagt inn 30.12.2026",
+  "metode": "Rør rom, lønnesirup og bitter med is i et mixing glass.\nSil over is i et Rocks-glass.\nSpritz appelsinskallet over drinken og ha det i glasset.",
+  "navn": "Old Fashioned (Aged Rum)",
+  "notater": "Målene er et forslag ut fra de andre Old Fashioned-oppskriftene, ikke de som ble brukt på bildet.",
+  "provd": true,
+  "samlinger": [],
+  "servering": "On the rocks",
+  "tags": [],
+  "teknikk": "Stirred",
+  "variantgruppe": "Old Fashioned",
+  "variant": "Aged Rum",
+  "variantnr": 6,
+  "rot": "Old Fashioned"
  }
 }
