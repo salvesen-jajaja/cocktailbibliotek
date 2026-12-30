@@ -2327,7 +2327,10 @@
    "margarita",
    "mezcal"
   ],
-  "teknikk": "Shaken"
+  "teknikk": "Shaken",
+  "variantgruppe": "Mezcalrita",
+  "variant": "Elderflower",
+  "variantnr": 2
  },
  "mezcal-old-fashioned": {
   "navn": "Mezcal Old Fashioned",
@@ -3125,7 +3128,10 @@
      "y1": 1
     }
    }
-  ]
+  ],
+  "variantgruppe": "Mezcalrita",
+  "variant": "Classic",
+  "variantnr": 1
  },
  "sunday-service": {
   "bilde": "images/c802dc1c359c63a32a50f671260a05d9.jpg",
