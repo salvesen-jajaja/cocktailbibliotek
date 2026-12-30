@@ -45,6 +45,8 @@ Bilder brukeren legger til i appen havner som `images/app-*.jpg` uten `fokus`. N
 
 Barskap-flasker kan få `profil` (`{kork, pts:[[y,w]…]}`) laget fra et bilde av flasken – samme metode som i den gamle Claude-versjonen.
 
+Drinker uten bilde får en illustrasjon som appen tegner fra oppskriften (`drinkArt` i index.html): glass fra `glass`/`servering`, farge fra ingrediensene (`ART_FARGE`), pynt fra `garnityr` og ingrediensene. Blir en tegning feil, rett helst `glass` eller `garnityr` på oppskriften. Den forsvinner når drinken får `bilde`.
+
 ## Endre appen
 - `index.html` inneholder all CSS og app-logikk. `store.js` etterligner db-APIet fra Claude-artefakten (`db.collection/doc`, `onSnapshot`, `set`, `update`, `delete`, `assets.upload`).
 - Øk `CACHE`-navnet i `sw.js` når skallet endres, så telefoner får ny versjon.

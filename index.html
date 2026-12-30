@@ -376,13 +376,10 @@ html,body{overflow-x:clip;overscroll-behavior-x:none}
 .gal::-webkit-scrollbar{display:none}
 .gal > .hero{flex:0 0 100%;scroll-snap-align:start;scroll-snap-stop:always}
 .gdots{position:absolute;left:0;right:0;bottom:12px;display:flex;justify-content:center;gap:7px;pointer-events:none}
-.gdots i{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.45);box-shadow:0 0 0 1px rgba(0,0,0,.12)}
+.gdots i{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.45);box-shadow:0 0 0 1px rgba(0,0,0,.28)}
 .gdots i.on{background:#fff}
 .gcount{position:absolute;top:12px;right:12px;padding:4px 9px;border-radius:999px;background:rgba(0,0,0,.38);color:#fff;font:500 .68rem/1 var(--f-mono);letter-spacing:.08em;pointer-events:none}
 
-.hero.ph{background-color:var(--marble);display:grid;place-content:center;text-align:center;gap:6px;color:#efe6cf}
-.hero.ph span{font-family:var(--f-display);font-style:italic;font-size:1.8rem}
-.hero.ph small{font-family:var(--f-mono);font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;opacity:.75}
 .vbar{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:10px 16px;background:var(--surface);border-bottom:1px solid var(--brass-soft)}
 .vbar::-webkit-scrollbar{display:none}
 .vbar .chip{flex:none}
@@ -454,6 +451,20 @@ input[type=checkbox]{accent-color:var(--ok)}
 .item{padding:14px 2px}
 @media (max-width:420px){.ingrow .input{padding-left:9px;padding-right:6px}.ingrow{grid-template-columns:minmax(0,1.7fr) minmax(0,.8fr) minmax(62px,1fr) 36px}}
 @media (max-width:350px){.brand .count{font-size:.64rem;letter-spacing:0}.sync{padding:6px 9px}#pq{padding-left:12px;padding-right:8px}}
+.art{--gl:rgba(255,255,255,.5);--ln:#2c4f42;display:block;width:100%;height:100%}
+.art .ln{fill:none;stroke:var(--ln);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.art .gl{fill:var(--gl)}
+.art .is{fill:#fff;fill-opacity:.42;stroke:#fff;stroke-opacity:.75;stroke-width:1.2;stroke-linejoin:round}
+.art .benk{fill:var(--benk,#c4d0bf)}
+.art .skygge{fill:#0d2a20;opacity:.16}
+.tegnet{--flate:#dde5d8;--benk:#c4d0bf}
+.drink.has-img > .thumb.tegnet{background:var(--flate);overflow:hidden}
+.hero.tegnet{height:auto;overflow:hidden;background:linear-gradient(var(--flate) 87.2%,var(--benk) 87.2%)}
+.hero.tegnet .art{position:absolute;inset:0;margin:auto;width:auto;height:100%;aspect-ratio:132/180}
+.hero.tegnet .art .benk{fill:none}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .tegnet{--flate:#234a3b;--benk:#1a392d}:root:not([data-theme="light"]) .tegnet .art{--ln:#e5dcc4;--gl:rgba(255,255,255,.12)}}
+:root[data-theme="dark"] .tegnet{--flate:#234a3b;--benk:#1a392d}
+:root[data-theme="dark"] .tegnet .art{--ln:#e5dcc4;--gl:rgba(255,255,255,.12)}
 </style>
 
 <header class="counter">
@@ -667,13 +678,73 @@ function groupsOf(r,g){const v=groupOf(r,g);return Array.isArray(v)?(v.length?v:
 const allSamlinger=()=>[...new Set(state.recipes.flatMap(r=>r.samlinger||[]))].sort((a,b)=>a.localeCompare(b,"nb"));
 /* Lange sammensatte navn deles på riktig sted: «Bringebær-margarita». */
 const delNavn=n=>esc(n).replace(/([a-zæøå]{4})(margarita|mezcalrita|daiquiri|spøkels)/gi,"$1&shy;$2");
+/* ---------- illustrasjon når drinken mangler bilde ----------
+   Tegnes ut fra oppskriften: glass, farge, is, skum og pynt. Forsvinner av seg selv når drinken får bilde. */
+const ART_FARGE=[ /* første treff vinner */
+  [/fløte|melk/,"#f1e3c6"],[/cola/,"#6a3520"],[/cassis|blåbær|bjørnebær/,"#94374f"],[/campari.*søt vermut|søt vermut.*campari/,"#bd4128"],[/campari/,"#e0705c"],
+  [/bringebær|jordbær|tranebær|grenadine/,"#d4566a"],[/aperol/,"#ec8a4b"],[/kaffe|espresso/,"#5b3a28"],[/mango/,"#f0b03f"],[/søt vermut/,"#a94a22"],[/(mørk rom|lagret rom).*ingefær/,"#cf9650"],
+  [/basilikum/,"#b9cc78"],[/pink gin/,"#f3c6bf"],[/grapefrukt/,"#f3b59a"],[/amaretto/,"#dfac58"],[/(cognac|bourbon|whisk|rye).*juice/,"#e5b45e"],[/mørk rom.*juice/,"#d79c4f"],
+  [/bourbon|scotch|whisk|rye|cognac|mørk rom|añejo/,"#c07a30"],[/hyllebl|sitron/,"#efe3a0"],[/lime/,"#dfe3a6"],[/./,"#e4ecdf"]];
+const ART_FOT="V151M46 154Q66 147 86 154Q66 158 46 154Z";
+const ART_GLASS={ /* ut: omriss, drikk: væsken, y/rx/ry: overflaten, kant: [y, rx] for glasskanten, ytre: høyre kant der pynten festes */
+  coupe:{ut:"M25 66C25 98 46 109 66 109S107 98 107 66",drikk:"M27.5 76C31 98 49 106 66 106S101 98 104.5 76Z",y:76,rx:38.5,ry:4.5,kant:[66,41],fot:"M66 109"+ART_FOT,ytre:102},
+  martini:{ut:"M22 62L66 112L110 62",drikk:"M31 72L66 109L101 72Z",y:72,rx:35,ry:4,kant:[62,44],fot:"M66 112"+ART_FOT,ytre:104},
+  rocks:{ut:"M31 86L36 150Q36.5 156 42 156H90Q95.5 156 96 150L101 86",drikk:"M33 100L37 146Q37.5 150 42 150H90Q94.5 150 95 146L99 100Z",y:100,rx:33,ry:4,kant:[86,35],ytre:97,is:"M46 96l24-5 9 19-23 7zM60 121l22-5 6 19-22 6z"},
+  highball:{ut:"M43 50L46 151Q46.3 156 51 156H81Q85.7 156 86 151L89 50",drikk:"M44.5 66L47.5 146Q47.7 150 51 150H81Q84.3 150 84.5 146L87.5 66Z",y:66,rx:21.5,ry:3.2,kant:[50,23],ytre:86,is:"M50 63l18-4 5 16-18 5zM61 86l18-4 4 16-18 5zM50 109l18-4 5 16-18 5z"},
+  krus:{ut:"M34 82L37 150Q37.5 156 43 156H85Q90.5 156 91 150L94 82",y:86,rx:29,ry:5,kant:[82,30],ytre:90,krus:true,is:"M46 79l17-6 8 11-16 6zM68 79l14-3 4 10-14 2z"},
+  kopp:{ut:"M36 98C36 130 44 150 66 150S96 130 96 98",drikk:"M38 106C40 130 48 146.5 66 146.5S92 130 94 106Z",y:106,rx:28,ry:4,kant:[98,30],fot:"M52 155H80M95 108C112 104 112 132 90 132",ytre:92},
+  sifon:{ut:"M42 92Q42 78 58 74V60H74V74Q90 78 90 92V150Q90 156 84 156H48Q42 156 42 150Z",fot:"M58 60V50H74V60M62 50V42H86Q93 42 93 50",sifon:true}
+};
+function artGlass(r){
+  const g=(r.glass||"").toLowerCase();
+  if(r.familie==="Komponenter") return "sifon";
+  if(/mug/.test(g)) return "krus"; if(/kopp|cup/.test(g)) return "kopp"; if(/martini/.test(g)) return "martini"; if(/coupe|nick/.test(g)) return "coupe";
+  if(/highball|collins|long/.test(g)) return "highball"; if(/rocks|tumbler/.test(g)) return "rocks";
+  return r.servering==="Long"?"highball":r.servering==="Served up"?"coupe":"rocks";
+}
+function drinkArt(r){
+  const ing=(r.ingredienser||[]).map(i=>key(i.navn)+(i.type?" "+key(i.type):"")).join(" | "), pynt=(r.garnityr||"").toLowerCase(), alt=ing+" | "+pynt;
+  const g=ART_GLASS[artGlass(r)], farge=ART_FARGE.find(([re])=>re.test(ing+"."))[1], har=re=>re.test(alt);
+  const hel=navn=>new RegExp("(^|\\| )"+navn+"( \\||$)").test(ing); /* frukten selv, ikke saften */
+  const skum=/eggehvite|foamee/.test(ing)&&!g.sifon, [ky,krx]=g.kant||[], x=g.ytre, bak=[], foran=[];
+  const hjul=(c,k)=>`<g transform="translate(${x-2} ${ky-1})"><circle r="13" fill="${k}"/><circle r="10.5" fill="#fbf6e4"/><circle r="9.3" fill="${c}"/><path d="M-9 0H9M-4.5 -8L4.5 8M4.5 -8L-4.5 8" stroke="#fbf6e4" stroke-width="1.5"/></g>`;
+  const blad=(dx,v,c,s)=>`<g transform="translate(${x+dx} ${ky+4}) rotate(${v}) scale(${s})"><path d="M0 0C-9 -8 -8 -20 0 -27C8 -20 9 -8 0 0Z" fill="${c}"/><path d="M0 -2V-22" stroke="#f3f0dc" opacity=".6"/></g>`;
+  const skall=c=>`<path d="M${x-8} ${ky+4}c-8 -14 12 -18 9 -5s10 11 12 2" fill="none" stroke="${c}" stroke-width="5" stroke-linecap="round"/>`;
+  if(!g.sifon){
+    if(har(/rosmarin|rosemary/)) bak.push(`<path transform="translate(${x-14} ${ky+12}) rotate(16)" stroke="#5f8f6b" stroke-width="2.2" stroke-linecap="round" fill="none" d="M0 0V-44M0 -8l-7 -6M0 -8l7 -6M0 -16l-7 -6M0 -16l7 -6M0 -24l-6 -6M0 -24l6 -6M0 -32l-5 -6M0 -32l5 -6"/>`);
+    else if(har(/mynte/)) bak.push(blad(-14,-28,"#5f9468",1.05)+blad(-10,34,"#5f9468",1.05)+blad(-12,2,"#74a878",1.15));
+    else if(har(/basilikum/)) bak.push(blad(-16,-22,"#5d9150",1.1)+blad(-11,24,"#76a861",1.15));
+    if(/limehjul|limeskive|limebåt/.test(pynt)||hel("lime")) foran.push(hjul("#b7cf72","#6f9a45"));
+    else if(/grapefrukt/.test(pynt)||hel("grapefrukt")) foran.push(hjul("#ef9a80","#eab04f"));
+    if(/oliven/.test(pynt)) foran.push(`<path d="M52 98L97 46" stroke="#9a7634" stroke-width="1.8"/><ellipse cx="66" cy="82" rx="6.5" ry="5.5" fill="#8a9a4a" transform="rotate(-49 66 82)"/><ellipse cx="75" cy="71.5" rx="6.5" ry="5.5" fill="#8a9a4a" transform="rotate(-49 75 71.5)"/>`);
+    else if(/orange|appelsin/.test(pynt)) foran.push(skall("#e08a35"));
+    else if(/sitron|lemon/.test(pynt)) foran.push(skall("#e6c142"));
+    if(/chili/.test(ing)) foran.push(`<path d="M${x-13} ${ky+8}c4 -12 14 -14 19 -24c4 12 -6 24 -19 24z" fill="#c43c32"/><path d="M${x+6} ${ky-16}q1 -5 5 -6" fill="none" stroke="#4f7558" stroke-width="2.4" stroke-linecap="round"/>`);
+  }
+  const prikk=(l,rad,c,o=1)=>l.map(([a,b])=>`<circle cx="${a}" cy="${b}" r="${rad}" fill="${c}" opacity="${o}"/>`).join("");
+  let inni;
+  if(g.krus) inni=`<ellipse cx="66" cy="${ky}" rx="${krx}" ry="5" fill="#8d4a26"/><path d="${g.is}" class="is"/><path d="M93 96C116 92 114 138 91 136" fill="none" stroke="#b5683d" stroke-width="5.5"/><path d="${g.ut}Q66 92 34 82Z" fill="#c8784a"/><path d="M43 94L45.5 148" stroke="#f0b48c" stroke-width="4" stroke-linecap="round" opacity=".7"/>`;
+  else if(g.sifon) inni=`<path d="${g.ut}" fill="#b9c4bd"/><path d="M50 96V146" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".6"/>`;
+  else{
+    const y=g.y, h=skum?9:0, a=66-g.rx, b=66+g.rx;
+    inni=`<path d="${g.ut}Z" class="gl"/><path d="${g.drikk}" fill="${farge}"/>${g.is?`<path d="${g.is}" class="is"/>`:""}`
+      +(skum?`<path d="M${a} ${y}V${y-h}H${b}V${y}Q66 ${y+7} ${a} ${y}Z" fill="#fbf4e3"/><ellipse cx="66" cy="${y-h}" rx="${g.rx}" ry="${g.ry}" fill="#fffaf0"/>`
+        :`<ellipse cx="66" cy="${y}" rx="${g.rx}" ry="${g.ry}" fill="${farge}"/><ellipse cx="66" cy="${y}" rx="${g.rx}" ry="${g.ry}" fill="#fff" opacity=".32"/>`)
+      +(skum&&/bitter/.test(ing)?prikk([[54,y-h],[66,y-h],[78,y-h]],1.9,"#8f3b22"):"")
+      +(/muskat/.test(alt)?prikk([[56,y],[63,y+1.5],[70,y-1],[76,y+1],[66,y-1.5]],1.1,"#7a4a28"):"")
+      +(/cocktailbær|kirsebær|cherry/.test(pynt)&&!/oliven/.test(pynt)?prikk([[58,y+17]],6.5,"#7d1f2b")+prikk([[56,y+15]],1.6,"#fff",.6):"")
+      +(/soda|tonic|cola|brus|ingefærøl/.test(ing)?prikk([[56,136],[74,128],[60,102],[77,108],[70,142],[54,90]],1.5,"#fff",.75):"");
+  }
+  const salt=/havsalt|saltkant|sukkerkant/.test(alt)&&ky;
+  return `<svg class="art" viewBox="0 0 132 180" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><path d="M0 157H132V180H0Z" class="benk"/><ellipse cx="66" cy="158" rx="38" ry="4" class="skygge"/>${bak.join("")}${inni}<path d="${g.ut}" class="ln"/>${g.fot?`<path d="${g.fot}" class="ln"/>`:""}${ky?`<ellipse cx="66" cy="${ky}" rx="${krx}" ry="${g.ry}" class="ln"/>`:""}${salt?`<ellipse cx="66" cy="${ky}" rx="${krx}" ry="${g.ry}" fill="none" stroke="#fff" stroke-width="4.5" stroke-dasharray="1 5" stroke-linecap="round"/>`:""}${foran.join("")}</svg>`;
+}
 function cardHTML(r){
     const miss=missing(r), base=baseOf(r);
     const pill = miss.length===0 ? `<span class="pill ok">Kan lages</span>` : miss.length===1 ? `<span class="pill warn">Mangler ${esc(miss[0].navn)}</span>` : `<span class="pill no">Mangler ${miss.length}</span>`;
     const tags=[r.eksempel?"Eksempel":"",r.provd===false?"Ikke prøvd":""].filter(Boolean);
     const eyebrow=[base, state.group!=="familie"&&r.familie?r.familie:"", state.group!=="servering"&&r.servering?r.servering:""].filter(Boolean).join(" · ");
-    return `<div class="drink${r.bilde?" has-img":""}" data-id="${esc(r.id)}" role="button" tabindex="0" aria-label="${esc(r.navn)}">
-      ${r.bilde?`<div class="thumb fr"><img class="fg" src="${esc(r.bilde)}" alt="" loading="lazy" data-box="${esc(boxAttr(r))}" data-fill=".9" data-arch="1"></div>`:""}
+    return `<div class="drink has-img" data-id="${esc(r.id)}" role="button" tabindex="0" aria-label="${esc(r.navn)}">
+      ${r.bilde?`<div class="thumb fr"><img class="fg" src="${esc(r.bilde)}" alt="" loading="lazy" data-box="${esc(boxAttr(r))}" data-fill=".9" data-arch="1"></div>`:`<div class="thumb tegnet">${drinkArt(r)}</div>`}
       <div class="head">${eyebrow?`<div class="base">${esc(eyebrow)}</div>`:""}<h3>${delNavn(r.navn)}</h3></div>
       <button class="star" data-fav="${esc(r.id)}" aria-pressed="${!!r.favoritt}" aria-label="${r.favoritt?"Fjern fra favoritter":"Legg til i favoritter"}">★</button>
       <p class="ing">${esc(required(r).map(i=>i.navn).join(" · "))}</p>
@@ -1675,13 +1746,13 @@ function galleryHTML(r){
   const vs=variantsOf(r);
   if(vs.length>1){
     const slides=vs.flatMap(v=>{const g=gallery(v);return g.length?g.map(b=>({...b,v})):[{v,tom:true}]});
-    const sl=(b,i)=>b.tom?`<div class="hero fr ph marble" data-rid="${esc(b.v.id)}" data-label="${esc(vLabel(b.v))}"><span>${esc(vLabel(b.v))}</span><small>Ingen bilde ennå</small></div>`
+    const sl=(b,i)=>b.tom?`<div class="hero fr tegnet" data-rid="${esc(b.v.id)}" data-label="${esc(vLabel(b.v))}">${drinkArt(b.v)}</div>`
       :`<div class="hero fr" data-rid="${esc(b.v.id)}" data-label="${esc(vLabel(b.v))}"><img class="bgblur" src="${esc(b.bilde)}" alt="" aria-hidden="true"><img class="fg" src="${esc(b.bilde)}" alt="${esc(b.v.navn)}" data-box="${esc(boxAttr(b))}" data-fill=".8"></div>`;
     return `<div class="galwrap"><div class="gal" aria-label="Varianter av ${esc(r.variantgruppe)}">${slides.map(sl).join("")}</div>
       <div class="gdots" aria-hidden="true">${slides.map(()=>`<i></i>`).join("")}</div><span class="gcount"></span></div>
       <div class="vbar" role="tablist" aria-label="Varianter">${vs.map(v=>`<button class="chip" role="tab" data-variant="${esc(v.id)}" aria-pressed="${v.id===r.id}">${esc(vLabel(v))}</button>`).join("")}</div>`;
   }
-  const g=gallery(r); if(!g.length) return "";
+  const g=gallery(r); if(!g.length) return `<div class="hero fr tegnet">${drinkArt(r)}</div>`;
   const slide=(b,i)=>`<div class="hero fr"><img class="bgblur" src="${esc(b.bilde)}" alt="" aria-hidden="true"><img class="fg" src="${esc(b.bilde)}" alt="${esc(r.navn)}${i?` – bilde ${i+1}`:""}" data-box="${esc(boxAttr(b))}" data-fill=".8"${i?' loading="lazy"':""}></div>`;
   if(g.length===1) return slide(g[0],0);
   return `<div class="galwrap"><div class="gal" aria-label="Bilder av ${esc(r.navn)}">${g.map(slide).join("")}</div>
