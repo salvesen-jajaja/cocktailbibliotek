@@ -1909,12 +1909,12 @@
   "teknikk": "Shaken"
  },
  "lemon-pie-cocktail": {
-  "bilde": "images/c56ca151d06ac82c9c66b2dcae3bdb69.jpg",
+  "bilde": "images/lemon-pie-cocktail.jpg",
   "familie": "Cremet & dessert",
   "fokus": {
-   "x0": 0.23,
-   "x1": 0.82,
-   "y0": 0.28,
+   "x0": 0.18,
+   "y0": 0.26,
+   "x1": 0.81,
    "y1": 0.93
   },
   "garnityr": "",
