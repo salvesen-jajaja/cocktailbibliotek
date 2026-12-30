@@ -37,7 +37,17 @@
   "triple sec",
   "tørket lime",
   "tørket sitron",
-  "vodka"
+  "vodka",
+  "cocktailbær",
+  "elderflower liqueur",
+  "havsalt",
+  "honning",
+  "kaffelikør",
+  "limejuice",
+  "sitron",
+  "sitronjuice",
+  "te",
+  "vann"
  ],
  "custom": [
   {
@@ -67,6 +77,10 @@
   {
    "kat": "Likør",
    "navn": "Hylleblomstlikør"
+  },
+  {
+   "kat": "Likør",
+   "navn": "Elderflower Liqueur"
   }
  ],
  "flasker": [
@@ -82,7 +96,7 @@
     "cl": 70,
     "navn": "High Coast Timmer Peat Smoke Single Malt",
     "pris": 809.9,
-    "sjekket": "30.12.2026",
+    "sjekket": "22.10.2026",
     "url": "https://www.vinmonopolet.no/Land/Sverige/High-Coast-Timmer-Peat-Smoke-Single-Malt/p/13216201",
     "utgatt": true
    }
@@ -112,7 +126,7 @@
     "cl": 70,
     "navn": "Tanqueray No. 10",
     "pris": 649.9,
-    "sjekket": "30.12.2026",
+    "sjekket": "22.10.2026",
     "url": "https://www.vinmonopolet.no/Land/England/Tanqueray-No-10/p/4524501"
    }
   },
@@ -184,13 +198,13 @@
    "id": "fmvk4i4o5s0vv",
    "navn": "Edinburgh Gin Destillery Elderflower Liqueur",
    "niva": 0.52,
-   "type": "hylleblomstlikør"
+   "type": "elderflower liqueur"
   },
   {
    "abv": 35,
    "cl": 50,
    "id": "fmvk4lmli9lry",
-   "navn": "Laffont Triple Sec",
+   "navn": "Triple Sec",
    "niva": 0.22,
    "type": "triple sec",
    "notat": "Nuits-Saint-Georges, Frankrike"
@@ -660,7 +674,7 @@
    "cl": 70,
    "id": "f-planteray-grande",
    "navn": "Planteray Grande Réserve",
-   "niva": 1,
+   "niva": 0.8428571428571429,
    "type": "mørk rom",
    "notat": "Brun rom, Barbados",
    "form": "bilde",
