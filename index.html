@@ -321,6 +321,11 @@ html,body{overflow-x:clip;overscroll-behavior-x:none}
 .inspo .t b{font-family:var(--f-display);font-style:italic;font-weight:500;font-size:1.35rem;line-height:1.15}
 .inspo .btn{display:inline-flex;align-items:center;gap:8px}
 .inspo svg{width:18px;height:18px}
+.suggestbtn{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.toolbar{grid-template-columns:minmax(0,1fr)}
+.searchrow > .btn{flex:none;padding-left:14px;padding-right:14px}
+@media (max-width:350px){.suggestbtn .lbl{display:none}}
+.suggestbtn svg{width:16px;height:16px;flex:none}
 .deck{position:sticky;bottom:0;z-index:2;display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:6px;padding:8px max(10px,env(safe-area-inset-left,0px)) calc(8px + env(safe-area-inset-bottom,0px));background:color-mix(in srgb,var(--surface) 92%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-top:1px solid var(--brass-soft)}
 .deck button{display:flex;align-items:center;gap:6px;min-width:0;border:0;background:none;color:inherit;cursor:pointer;padding:8px 6px;border-radius:10px;font-size:.9rem}
 .deck button:hover{background:var(--surface-2)}
@@ -370,7 +375,8 @@ html,body{overflow-x:clip;overscroll-behavior-x:none}
     <section id="view-lib">
       <div class="toolbar">
         <div class="searchrow">
-          <input class="search" id="q" type="search" placeholder="Søk etter drink, ingrediens eller stikkord" autocomplete="off">
+          <input class="search" id="q" type="search" placeholder="Søk" aria-label="Søk etter drink, ingrediens eller stikkord" autocomplete="off">
+          <button class="btn suggestbtn" id="suggest" type="button" aria-label="Foreslå en drink">Foreslå</button>
           <button class="btn primary" id="new">+ Ny</button>
         </div>
         <div class="chips" id="filters"></div>
@@ -1470,8 +1476,9 @@ function renderInspo(){
   const el=$("#inspo"); if(!el) return;
   if(!state.loaded.r||!state.recipes.length){el.hidden=true;return}
   const klar=state.recipes.filter(r=>missing(r).length===0).length, en=state.recipes.filter(r=>missing(r).length===1).length;
-  el.hidden=false;
-  el.innerHTML=`<div class="t"><span>Hva skal vi lage?</span><b>${klar?`${klar} ${klar===1?"drink kan":"drinker kan"} lages nå`:`${en} drinker mangler bare én ting`}</b></div><button class="btn primary" id="suggest" type="button">${DICE}Foreslå en drink</button>`;
+  el.hidden=true; /* erstattet av knappen «Foreslå» ved søkefeltet */
+  const btn=$("#suggest"); if(btn){btn.innerHTML=DICE+'<span class="lbl">Foreslå</span>'; btn.title=klar?`Foreslå blant ${klar} drinker du kan lage nå`:`Foreslå blant drinker som mangler én ting`}
+  if(false) el.innerHTML=`<div class="t"><span>Hva skal vi lage?</span><b>${klar?`${klar} ${klar===1?"drink kan":"drinker kan"} lages nå`:`${en} drinker mangler bare én ting`}</b></div><button class="btn primary" id="suggest" type="button">${DICE}Foreslå en drink</button>`;
 }
 function weightedShuffle(list){ /* favoritter og uprøvde litt oftere først */
   return list.map(r=>({r,k:Math.pow(Math.random(),1/(1+(r.favoritt?1:0)+(r.provd===false?.6:0)))})).sort((a,b)=>b.k-a.k).map(x=>x.r);
@@ -1488,7 +1495,7 @@ function suggestDrink(){
   try{localStorage.setItem("cb-sist-forslag",ids[0])}catch{}
   showRecipe(ids[0]);
 }
-$("#inspo").addEventListener("click",e=>{if(e.target.closest("#suggest"))suggestDrink()});
+$("#suggest").addEventListener("click",suggestDrink);
 
 /* ---------- synk og innstillinger ---------- */
 const SYNC_TXT={ok:"Synket",saving:"Lagrer",error:"Feil",offline:"Offline",readonly:"Kun lesing",idle:"Synk"};
