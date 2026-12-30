@@ -122,7 +122,14 @@
    "id": "fmvk22x0c1k90",
    "navn": "Harahorn Gin",
    "niva": 1,
-   "type": "gin"
+   "type": "gin",
+   "vmp": {
+    "cl": 50,
+    "navn": "Harahorn Gin",
+    "pris": 399.9,
+    "sjekket": "30.12.2026",
+    "url": "https://www.vinmonopolet.no/Land/Norge/Agder/Harahorn-Gin/p/2269002"
+   }
   },
   {
    "abv": 40,
@@ -130,7 +137,14 @@
    "id": "fmvk25l2kxrwz",
    "navn": "Harahorn Pink Gin",
    "niva": 1,
-   "type": "rosa gin"
+   "type": "rosa gin",
+   "vmp": {
+    "cl": 50,
+    "navn": "Harahorn Pink Gin",
+    "pris": 399.9,
+    "sjekket": "30.12.2026",
+    "url": "https://www.vinmonopolet.no/Land/Norge/Agder/Harahorn-Pink-Gin/p/12369002"
+   }
   },
   {
    "abv": 47.3,
@@ -138,7 +152,14 @@
    "id": "fmvk27ygb42ft",
    "navn": "Tanqueray London Dry",
    "niva": 1,
-   "type": "gin"
+   "type": "gin",
+   "vmp": {
+    "cl": 70,
+    "navn": "Tanqueray London Dry Gin",
+    "pris": 459.9,
+    "sjekket": "30.12.2026",
+    "url": "https://www.vinmonopolet.no/Land/England/Tanqueray-London-Dry-Gin/p/1201401"
+   }
   },
   {
    "abv": 43.2,
@@ -146,7 +167,15 @@
    "id": "fmvk2bc1wb258",
    "navn": "Montelobos Espadín",
    "niva": 0.6,
-   "type": "mezcal"
+   "type": "mezcal",
+   "vmp": {
+    "cl": 70,
+    "navn": "Montelobos Mezcal Joven",
+    "pris": 649.9,
+    "sjekket": "30.12.2026",
+    "url": "https://www.vinmonopolet.no/Land/Mexico/Montelobos-Mezcal-Joven/p/10879701",
+    "utgatt": true
+   }
   },
   {
    "abv": 20,
@@ -171,7 +200,14 @@
    "id": "fmvk4n2f9iiq7",
    "navn": "Angostura Orange Bitters",
    "niva": 0.5,
-   "type": "appelsinbitter"
+   "type": "appelsinbitter",
+   "vmp": {
+    "cl": 10,
+    "navn": "Angostura Orange Bitters",
+    "pris": 209.9,
+    "sjekket": "30.12.2026",
+    "url": "https://www.vinmonopolet.no/Land/Trinidad-og-Tobago/Angostura-Orange-Bitters/p/5096703"
+   }
   },
   {
    "abv": 44.7,
@@ -179,7 +215,14 @@
    "id": "fmvk4ob48nmrn",
    "navn": "Angostura Aromatic Bitters",
    "niva": 0.7,
-   "type": "angostura bitter"
+   "type": "angostura bitter",
+   "vmp": {
+    "cl": 20,
+    "navn": "Angostura Aromatic Bitters",
+    "pris": 299.9,
+    "sjekket": "30.12.2026",
+    "url": "https://www.vinmonopolet.no/Land/Trinidad-og-Tobago/Angostura-Aromatic-Bitters/p/19604"
+   }
   },
   {
    "abv": 57,
@@ -188,7 +231,14 @@
    "navn": "Smith & Cross Trad. Jamaica Rum",
    "niva": 0.8714285714285714,
    "notat": "Navy Strength",
-   "type": "mørk rom"
+   "type": "mørk rom",
+   "vmp": {
+    "cl": 70,
+    "navn": "Smith & Cross Navy Strength Jamaica Rum",
+    "pris": 719.9,
+    "sjekket": "30.12.2026",
+    "url": "https://www.vinmonopolet.no/Land/Jamaica/Smith-%26-Cross-Navy-Strength-Jamaica-Rum/p/782201"
+   }
   },
   {
    "abv": 40,
@@ -196,7 +246,15 @@
    "id": "fmvk4xpr5dj6l",
    "navn": "Pasote Blanco",
    "niva": 1,
-   "type": "tequila"
+   "type": "tequila",
+   "vmp": {
+    "cl": 70,
+    "navn": "Pasote Blanco",
+    "pris": 609.1,
+    "sjekket": "30.12.2026",
+    "url": "https://www.vinmonopolet.no/Land/Mexico/Pasote-Blanco/p/17072401",
+    "utgatt": true
+   }
   },
   {
    "abv": 25,
@@ -204,7 +262,14 @@
    "id": "fmvk4ym7hh8qs",
    "navn": "Campari",
    "niva": 0.85,
-   "type": "campari"
+   "type": "campari",
+   "vmp": {
+    "cl": 70,
+    "navn": "Campari Bitter",
+    "pris": 424.9,
+    "sjekket": "30.12.2026",
+    "url": "https://www.vinmonopolet.no/Land/Italia/Campari-Bitter/p/1209901"
+   }
   },
   {
    "abv": 40,
@@ -303,7 +368,14 @@
      ]
     ]
    },
-   "type": "gin"
+   "type": "gin",
+   "vmp": {
+    "cl": 50,
+    "navn": "Stockholms Bränneri Dry Gin",
+    "pris": 479.9,
+    "sjekket": "30.12.2026",
+    "url": "https://www.vinmonopolet.no/Land/Sverige/Stockholms-Br%C3%A4nneri-Dry-Gin/p/7768702"
+   }
   },
   {
    "abv": 20,
@@ -385,7 +457,14 @@
      ]
     ]
    },
-   "type": "crème de cassis"
+   "type": "crème de cassis",
+   "vmp": {
+    "cl": 35,
+    "navn": "Gabriel Boudier Crème de Cassis de Dijon",
+    "pris": 239.8,
+    "sjekket": "30.12.2026",
+    "url": "https://www.vinmonopolet.no/Land/Frankrike/Gabriel-Boudier-Cr%C3%A8me-de-Cassis-de-Dijon/p/3037302"
+   }
   },
   {
    "abv": 40,
@@ -464,6 +543,13 @@
       0.122
      ]
     ]
+   },
+   "vmp": {
+    "cl": 70,
+    "navn": "Koskenkorva",
+    "pris": 414.9,
+    "sjekket": "30.12.2026",
+    "url": "https://www.vinmonopolet.no/Land/Finland/Koskenkorva/p/257101"
    }
   },
   {
@@ -826,7 +912,14 @@
    },
    "id": "f-havana3-apen",
    "niva": 0.0571,
-   "notat": "Åpnet, ca. 4 cl igjen – bruk denne først"
+   "notat": "Åpnet, ca. 4 cl igjen – bruk denne først",
+   "vmp": {
+    "cl": 70,
+    "navn": "Havana Club 3 Años",
+    "pris": 409.9,
+    "sjekket": "30.12.2026",
+    "url": "https://www.vinmonopolet.no/Land/Cuba/Havana-Club-3-A%C3%B1os/p/11637301"
+   }
   },
   {
    "abv": 37.5,
@@ -905,7 +998,14 @@
    },
    "id": "f-havana3-ny",
    "niva": 1,
-   "notat": "Uåpnet reserve"
+   "notat": "Uåpnet reserve",
+   "vmp": {
+    "cl": 70,
+    "navn": "Havana Club 3 Años",
+    "pris": 409.9,
+    "sjekket": "30.12.2026",
+    "url": "https://www.vinmonopolet.no/Land/Cuba/Havana-Club-3-A%C3%B1os/p/11637301"
+   }
   }
  ]
 }
