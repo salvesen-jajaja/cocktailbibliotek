@@ -311,6 +311,7 @@ html,body{overflow-x:clip;overscroll-behavior-x:none}
 .pmhar{color:var(--muted);border:1px dashed var(--line)}
 .pmuk{display:flex;flex-wrap:wrap;gap:6px;align-items:center;color:var(--muted);font-size:.92rem}
 .pmuk .chip{color:var(--ink)}
+.toast button{background:none;border:0;padding:4px 0 4px 14px;color:var(--brass-soft);font-weight:600;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
 .toast{width:max-content;max-width:calc(100vw - 32px);text-align:center;border-radius:22px}
 /* Nummererte steg i oppskriften */
 .numbered{list-style:none;counter-reset:n;margin:0;padding:0;display:grid;gap:10px;max-width:65ch}
@@ -484,7 +485,9 @@ const $ = s => document.querySelector(s);
 const key = s => String(s||"").trim().toLowerCase();
 const esc = s => String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const fmt = n => { if(n===""||n==null||isNaN(n)) return ""; const r=Math.round(n*4)/4; return String(r).replace(".",","); };
-function toast(t){const el=$("#toast");el.textContent=t;el.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>el.hidden=true,t.length>40?4500:2200)}
+function toast(t,angre){const el=$("#toast");el.textContent=t;
+  if(angre){const b=document.createElement("button");b.type="button";b.textContent="Angre";b.onclick=()=>{el.hidden=true;angre()};el.append(b)}
+  el.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>el.hidden=true,angre?6000:t.length>40?4500:2200)}
 
 /* ---------- derived data ---------- */
 function required(r){return (r.ingredienser||[]).filter(i=>!i.valgfri && i.navn)}
@@ -553,9 +556,9 @@ function catalog(){
 
 /* ---------- library ---------- */
 function filtered(){
-  const q=key(state.q);
+  const ord=foldTxt(state.q).split(/[\s,]+/).filter(Boolean); /* alle ordene må finnes, med eller uten aksenter */
   let list=state.recipes.slice().sort((a,b)=>a.navn.localeCompare(b.navn,"nb"));
-  if(q) list=list.filter(r=>[r.navn,r.base,r.glass,r.garnityr,r.notater,(r.tags||[]).join(" "),(r.ingredienser||[]).map(i=>[i.navn,i.type,i.forslag].join(" ")).join(" ")].join(" ").toLowerCase().includes(q));
+  if(ord.length) list=list.filter(r=>{const hay=foldTxt([r.navn,baseOf(r),r.familie,r.servering,r.teknikk,r.glass,r.garnityr,r.notater,(r.tags||[]).join(" "),(r.samlinger||[]).join(" "),(r.ingredienser||[]).map(i=>[i.navn,i.type,i.forslag].join(" ")).join(" ")].join(" "));return ord.every(o=>hay.includes(o))});
   const f=state.filter;
   if(f==="klar") list=list.filter(r=>missing(r).length===0);
   else if(f==="nesten") list=list.filter(r=>missing(r).length===1);
@@ -637,8 +640,26 @@ function renderMenu(){
 
 /* ---------- detail sheet ---------- */
 let serv=1, confirmDel=false, popKey=null;
-function openSheet(html){wake(false);$("#sheet").dataset.make="";$("#sheet").innerHTML=html;$("#scrim").hidden=false;document.body.style.overflow="hidden";const f=$("#sheet").querySelector("[autofocus]");if(f)f.focus()}
-function closeSheet(){deck=null;wake(false);made={id:null,done:new Set()};$("#sheet").dataset.make="";$("#sheet").style.transform="";$("#sheet").style.opacity="";$("#scrim").hidden=true;$("#sheet").innerHTML="";$("#sheet").dataset.flask="";document.body.style.overflow=""}
+/* Tilbakeknappen lukker arket. Et åpent ark er ett steg i historikken. */
+let dirty=false, skipPop=false, wantPush=false;
+if(history.state?.ark)history.replaceState(null,"");
+const sheetOpen=()=>!$("#scrim").hidden;
+function markSheet(){if(skipPop){wantPush=true;return}if(history.state?.ark)return;history.pushState({ark:1},"")}
+const mayLeave=()=>!dirty||confirm("Du har endringer som ikke er lagret. Vil du forkaste dem?");
+function askClose(){if(mayLeave())closeSheet()}
+window.addEventListener("popstate",()=>{
+  if(skipPop){skipPop=false;if(wantPush){wantPush=false;if(sheetOpen())markSheet()}return}
+  if(!sheetOpen())return;
+  const make=$("#sheet").dataset.make;
+  if(make){showRecipe(make);$("#sheet").scrollTop=0;return}
+  if(!mayLeave()){markSheet();return}
+  hideSheet();
+});
+$("#sheet").addEventListener("input",e=>{if(e.target.closest("#rform,#fl-edit-form,#fl-add-form,#fl-new-form")&&e.target.dataset.act!=="fl-have")dirty=true});
+$("#sheet").addEventListener("click",e=>{if(e.target.closest("[data-act=rmrow],[data-act=rmimg]"))dirty=true});
+function openSheet(html){dirty=false;markSheet();wake(false);$("#sheet").dataset.make="";$("#sheet").innerHTML=html;$("#scrim").hidden=false;document.body.style.overflow="hidden";const f=$("#sheet").querySelector("[autofocus]");if(f)f.focus()}
+function closeSheet(){const apent=sheetOpen();hideSheet();wantPush=false;if(apent&&history.state?.ark&&!skipPop){skipPop=true;history.back()}}
+function hideSheet(){dirty=false;deck=null;wake(false);made={id:null,done:new Set()};$("#sheet").dataset.make="";$("#sheet").style.transform="";$("#sheet").style.opacity="";$("#scrim").hidden=true;$("#sheet").innerHTML="";$("#sheet").dataset.flask="";document.body.style.overflow=""}
 function showRecipe(id){
   const r=state.recipes.find(x=>x.id===id); if(!r) return;
   confirmDel=false;
@@ -859,7 +880,7 @@ function renderPantry(){
   for(const r of state.recipes){const m=missing(r);if(m.length===1){const k=key(m[0].navn);if(!gain.has(k))gain.set(k,[]);gain.get(k).push(r)}}
   const top=[...gain.entries()].map(([k,rs])=>[k,rs.length,rs.sort((a,b)=>a.navn.localeCompare(b.navn,"nb"))]).sort((a,b)=>b[1]-a[1]).slice(0,5);
   $("#next").innerHTML= top.length && state.have.size ? `<div class="next"><p class="label">Kjøp neste</p><ol>${top.map(([k,n,rs])=>`<li>${esc(cat.get(k)?.navn||k)} <span class="gain"><button type="button" data-gain aria-expanded="false">gir ${n} ${n===1?"ny drink":"nye drinker"}</button><span class="pop"><span class="popin" role="menu"><b>Kan lages med ${esc((cat.get(k)?.navn||k).toLowerCase())}</b>${rs.map(r=>`<button type="button" role="menuitem" data-goto="${esc(r.id)}">${esc(r.navn)}</button>`).join("")}</span></span></span> ${onList(k)?`<span>· på listen</span>`:`<button class="btn ghost tiny" data-shopadd="${esc(k)}" style="padding:2px 10px;margin-left:4px">+ Liste</button>`}</li>`).join("")}</ol></div>` : "";
-  const groups=CATS.map(c=>[c,[...cat.entries()].filter(([k,v])=>v.kat===c && (flere?treff.has(k)||ukjent.some(o=>foldTxt(k).includes(o)):!pq||k.includes(pq))).sort((a,b)=>(b[1].uses-a[1].uses)||a[1].navn.localeCompare(b[1].navn,"nb"))]).filter(g=>g[1].length)
+  const groups=CATS.map(c=>[c,[...cat.entries()].filter(([k,v])=>v.kat===c && (flere?treff.has(k)||ukjent.some(o=>foldTxt(k).includes(o)):!pq||foldTxt(k).includes(foldTxt(pq)))).sort((a,b)=>(b[1].uses-a[1].uses)||a[1].navn.localeCompare(b[1].navn,"nb"))]).filter(g=>g[1].length)
     .map(([c,items])=>{const kids=items.filter(([k])=>SUBTYPES[k]&&items.some(([p])=>p===SUBTYPES[k]));const rest=items.filter(x=>!kids.includes(x));
       for(const kid of kids){const i=rest.findIndex(([p])=>p===SUBTYPES[kid[0]]);rest.splice(i+1,0,kid)}return [c,rest]});
   const fg=favs?.grupper||[];
@@ -1068,7 +1089,8 @@ $("#shoplist").addEventListener("change",e=>{if(e.target.dataset.settype){const 
 $("#shoplist").addEventListener("click",e=>{
   const mv=e.target.closest("[data-move]"), rm=e.target.closest("[data-rm]");
   if(mv){const it=state.shop.find(i=>i.id===mv.dataset.move);it.sted=it.sted==="taxfree"?"butikk":"taxfree";queueShop();renderShop();toast(`${it.navn} flyttet til ${STORES[it.sted].toLowerCase()}`)}
-  if(rm){state.shop=state.shop.filter(i=>i.id!==rm.dataset.rm);queueShop();renderBadge();renderShop()}
+  if(rm){const it=state.shop.find(i=>i.id===rm.dataset.rm);if(!it)return;const sett=l=>{state.shop=l;queueShop();renderBadge();renderShop()};
+    sett(state.shop.filter(i=>i.id!==it.id));toast(`${it.navn} er fjernet`,()=>{if(!state.shop.some(i=>i.id===it.id))sett([...state.shop,it])})}
 });
 $("#shop-add").onclick=()=>{const n=$("#shop-name").value.trim();if(!n)return;const t=inferType(n);const it=addToShop(n,t,null,true,!!t&&t!==key(n));if(it.sted!==state.store){state.store=it.sted}$("#shop-name").value="";renderShop();toast(`${n} på ${STORES[it.sted].toLowerCase()}-listen`)};
 $("#shop-name").addEventListener("keydown",e=>{if(e.key==="Enter")$("#shop-add").click()});
@@ -1470,13 +1492,13 @@ $("#shelf").addEventListener("click",e=>{const b=e.target.closest(".bottle");if(
 $("#add-cat").innerHTML=CATS.map(c=>`<option>${c}</option>`).join("");
 $("#add-btn").onclick=()=>{const n=$("#add-name").value.trim();if(!n)return;const k=key(n);if(!state.custom.some(c=>key(c.navn)===k))state.custom.push({navn:n,kat:$("#add-cat").value});state.cats[k]=$("#add-cat").value;state.have.add(k);$("#add-name").value="";queuePantry();render();toast(n+" lagt til")};
 $("#add-name").addEventListener("keydown",e=>{if(e.key==="Enter")$("#add-btn").click()});
-$("#scrim").addEventListener("click",e=>{if(e.target.id==="scrim")closeSheet()});
-document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("#scrim").hidden)closeSheet()});
+$("#scrim").addEventListener("click",e=>{if(e.target.id==="scrim")askClose()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("#scrim").hidden)askClose()});
 $("#sheet").addEventListener("click",e=>{
   const b=e.target.closest("[data-act],[data-serv]"); if(!b) return;
   if(b.dataset.serv){serv=Number(b.dataset.serv);showRecipe($("#sheet").dataset.id);return}
   const a=b.dataset.act;
-  if(a==="close") closeSheet();
+  if(a==="close") askClose();
   else if(a==="make") showMake(b.dataset.id);
   else if(a==="unmake"){showRecipe(b.dataset.id);$("#sheet").scrollTop=0}
   else if(a==="edit") showForm(b.dataset.id);
