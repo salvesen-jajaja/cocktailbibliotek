@@ -3483,8 +3483,10 @@
     "enhet": "dash",
     "kat": "Bitter",
     "mengde": 2,
-    "navn": "Angostura bitter",
-    "valgfri": false
+    "navn": "Angostura Orange",
+    "valgfri": false,
+    "type": "Appelsinbitter",
+    "forslag": "Regans' / Fee Brothers"
    },
    {
     "enhet": "drp",
