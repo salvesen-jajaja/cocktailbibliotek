@@ -450,6 +450,9 @@ function toast(t){const el=$("#toast");el.textContent=t;el.hidden=false;clearTim
 function required(r){return (r.ingredienser||[]).filter(i=>!i.valgfri && i.navn)}
 /* Tall med enhet i notiser («eller 90 ml», «ca. 6 stk») regnes om med antall drinker. Forhold som 1:1 og 50/50 står urørt. */
 function scaleNote(t,f){if(f===1)return t;return String(t).replace(/(^|[^\d:\/.,])(\d+(?:[.,]\d+)?)(\s*)(ml|cl|g|drp|dash|stk|skiver|blader)\b/g,(m,pre,n,sp,u)=>pre+fmt(Number(n.replace(",","."))*f)+sp+u)}
+/* Gamle navn i pantry som er slått sammen med et norsk navn. Gjelder også data som kommer fra eldre lagrede endringer. */
+const PANTRY_ALIAS={"elderflower liqueur":"hylleblomstlikør"};
+const PANTRY_NAME={"hylleblomstlikør":"Hylleblomstlikør"};
 /* Alternativer: «Dry Curaçao» med alternativene «Cointreau eller triple sec» teller som tilgjengelig hvis du har en av dem. */
 const altKeys=i=>String(i.forslag||"").split(/,|\/|\beller\b/).map(key).filter(Boolean);
 /* Et testet produkt («JC Silver») har også en type («Tequila»): har du typen hjemme, kan drinken lages. */
@@ -1535,7 +1538,10 @@ render();
   pantryRef.onSnapshot(s=>{
     if(s.metadata.hasPendingWrites||pDirty||pWriting) return;
     const d=s.exists?s.data():{};
-    state.have=new Set(d.have||[]); state.custom=(d.custom||[]).slice(); state.flasker=(d.flasker||[]).map(f=>({...f}));
+    const al=k=>PANTRY_ALIAS[k]||k;
+    state.have=new Set((d.have||[]).map(al));
+    state.custom=[];for(const c of d.custom||[]){const nk=al(key(c.navn)),nm=nk!==key(c.navn)?PANTRY_NAME[nk]||c.navn:c.navn;if(!state.custom.some(x=>key(x.navn)===nk))state.custom.push({...c,navn:nm})}
+    state.flasker=(d.flasker||[]).map(f=>({...f,type:al(f.type)}));
     if(!$("#scrim").hidden && $("#sheet").dataset.flask && !$("#sheet").contains(document.activeElement)) showCabinet($("#sheet").dataset.flask);
     for(const c of state.custom) state.cats[key(c.navn)]=c.kat;
     state.loaded.p=true; render();
