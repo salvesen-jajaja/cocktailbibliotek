@@ -3511,5 +3511,59 @@
   "teknikk": "Shaken",
   "base": "Amaretto",
   "rot": "Sidecar"
+ },
+ "kokosmix": {
+  "familie": "Komponenter",
+  "garnityr": "",
+  "glass": "",
+  "ingredienser": [
+   {
+    "enhet": "ml",
+    "kat": "Mixere",
+    "mengde": 500,
+    "navn": "Kokosmelk",
+    "valgfri": false,
+    "merke": "Aroy-D, på kartong"
+   },
+   {
+    "enhet": "g",
+    "kat": "Annet",
+    "mengde": 469,
+    "navn": "Rørsukker",
+    "valgfri": false
+   },
+   {
+    "enhet": "",
+    "kat": "Annet",
+    "mengde": "2 klyper",
+    "navn": "Salt",
+    "valgfri": false
+   },
+   {
+    "enhet": "g",
+    "kat": "Annet",
+    "mengde": 15,
+    "navn": "Kokospulver",
+    "valgfri": false
+   },
+   {
+    "enhet": "g",
+    "kat": "Annet",
+    "mengde": 4,
+    "navn": "Smaksdråper av kokosnøtt",
+    "valgfri": false
+   }
+  ],
+  "kilde": "Lagt inn 30.12.2026",
+  "metode": "",
+  "navn": "Kokosmix",
+  "notater": "Kokosmix til tropiske drinker, ikke en drink.",
+  "provd": false,
+  "samlinger": [],
+  "servering": "",
+  "tags": [
+   "tropisk",
+   "kokos"
+  ]
  }
 }
