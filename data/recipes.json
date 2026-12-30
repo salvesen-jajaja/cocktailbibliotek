@@ -3437,5 +3437,77 @@
   "variant": "Whisky",
   "variantnr": 1,
   "rot": "Daiquiri"
+ },
+ "orange-you-a-sweetheart": {
+  "bilde": "images/orange-you-a-sweetheart.jpg",
+  "familie": "Sour",
+  "fokus": {
+   "x0": 0.135,
+   "x1": 0.815,
+   "y0": 0.235,
+   "y1": 0.785
+  },
+  "garnityr": "Appelsinskall",
+  "glass": "Rocks, uten is",
+  "ingredienser": [
+   {
+    "enhet": "ml",
+    "kat": "Likør",
+    "mengde": 60,
+    "navn": "Amaretto",
+    "valgfri": false
+   },
+   {
+    "enhet": "ml",
+    "kat": "Likør",
+    "mengde": 40,
+    "navn": "Cointreau",
+    "valgfri": false,
+    "forslag": "Dry Curaçao / Triple Sec"
+   },
+   {
+    "enhet": "ml",
+    "kat": "Frukt & juice",
+    "mengde": 40,
+    "navn": "Appelsinjuice",
+    "valgfri": false
+   },
+   {
+    "enhet": "ml",
+    "kat": "Frukt & juice",
+    "mengde": 30,
+    "navn": "Limejuice",
+    "valgfri": false
+   },
+   {
+    "enhet": "dash",
+    "kat": "Bitter",
+    "mengde": 2,
+    "navn": "Angostura bitter",
+    "valgfri": false
+   },
+   {
+    "enhet": "drp",
+    "kat": "Annet",
+    "mengde": 2,
+    "navn": "Foamee / Eggehvite",
+    "valgfri": false,
+    "type": "Eggehvite"
+   }
+  ],
+  "kilde": "Lagt inn 30.12.2026",
+  "metode": "Dry shake alle ingrediensene.\nFyll shakeren med is og shake til den er godt kald.\nSil i glass uten is.",
+  "navn": "Orange You A Sweetheart?",
+  "notater": "",
+  "porsjoner": 2,
+  "provd": true,
+  "samlinger": [],
+  "servering": "Served up",
+  "tags": [
+   "skummende"
+  ],
+  "teknikk": "Shaken",
+  "base": "Amaretto",
+  "rot": "Sidecar"
  }
 }
