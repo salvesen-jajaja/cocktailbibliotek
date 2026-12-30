@@ -342,13 +342,45 @@ html,body{overflow-x:clip;overscroll-behavior-x:none}
 .syncst{font-family:var(--f-mono);font-size:.78rem;letter-spacing:.04em}
 
 /* ---------- bla mellom drinker + forslag ---------- */
-.inspo{display:grid;gap:12px;margin:0 0 18px}
-.inspo[hidden]{display:none}
-.inspo h2{font-family:var(--f-display);font-style:italic;font-weight:500;font-size:1.6rem;line-height:1.15;margin:0}
-.smaker{display:flex;flex-wrap:wrap;gap:8px}
-.smaker .chip{padding:9px 15px;font-size:.95rem;border-color:var(--brass-soft)}
-.smaker .chip[data-smak=""]{background:var(--marble);color:var(--marble-ink);border-color:var(--marble)}
-@media (max-width:420px){.smaker{gap:6px}.smaker .chip{flex:1 1 auto;padding:9px 10px;font-size:.9rem;white-space:nowrap}}
+/* drinkvelger */
+.velgbtn{display:flex;align-items:center;gap:14px;width:100%;max-width:420px;margin:0 0 18px;padding:12px 20px 13px;border:0;border-radius:16px;color:var(--marble-ink);cursor:pointer;text-align:left;background-color:var(--marble);box-shadow:inset 0 0 0 1px var(--brass-soft)}
+.velgbtn[hidden]{display:none}
+.velgbtn b{flex:1;font-family:var(--f-display);font-style:italic;font-weight:500;font-size:1.5rem;line-height:1.2}
+.velgbtn svg{width:26px;height:26px;fill:none;stroke:#dcc48e;stroke-width:1.3;stroke-linejoin:round;stroke-linecap:round;flex:none}
+.velgbtn i{font-style:normal;color:#dcc48e;font-size:1.4rem;line-height:1}
+.velger{display:grid;gap:16px}
+.velger .label{margin:0 0 8px}
+.velger .valg{display:flex;flex-wrap:wrap;gap:7px}
+.velger .valg .chip{padding:8px 14px;font-size:.95rem}
+.velger .valg .chip:disabled{opacity:.36;cursor:default}
+.velger .check{margin:0}
+.vres{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:18px 10px;padding-top:16px;border-top:1px solid var(--line)}
+.vres button{display:grid;justify-items:center;align-content:start;gap:9px;min-width:0;padding:0;border:0;background:none;color:inherit;cursor:pointer;font-size:.86rem;line-height:1.25;text-align:center;overflow-wrap:break-word;hyphens:manual}
+.vres .thumb,.vres .thumb.fr{width:72px;height:98px;margin:3px 0 0;border-radius:36px 36px 5px 5px;overflow:hidden;background:var(--surface-2);box-shadow:0 0 0 2.5px var(--surface),0 0 0 3.5px var(--brass)}
+.vres .thumb.tegnet{background:var(--flate)}
+.velgfot{position:sticky;bottom:0;z-index:2;display:flex;justify-content:center;padding:10px 20px calc(10px + env(safe-area-inset-bottom,0px));background:var(--surface);border-top:1px solid var(--line)}
+.velgfot .btn{width:100%;max-width:340px;justify-content:center}
+.deck button.mid{display:block}
+/* bestanddelene i rotdrinken */
+.deler{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:4px 0;margin:6px 0 2px;padding:0;list-style:none;font-size:1rem}
+.deler li{display:inline-flex;align-items:center;gap:7px;white-space:nowrap}
+.deler li + li::before{content:"+";color:var(--brass);margin:0 5px 0 12px}
+.deler svg{width:20px;height:20px;fill:none;stroke:var(--brass);stroke-width:1.3;stroke-linejoin:round;stroke-linecap:round}
+@media (max-width:350px){.deler{font-size:.86rem}.deler li{gap:5px}.deler li + li::before{margin:0 2px 0 7px}.deler svg{width:17px;height:17px}}
+/* fra rotdrinken til denne drinken */
+.rotkart{display:grid;grid-template-columns:auto minmax(0,1fr) auto minmax(0,1.25fr);border:1px solid var(--line);border-radius:14px;padding:12px 16px 8px}
+.rotkart.en{grid-template-columns:auto minmax(0,1fr)}
+.rotkart > div{display:grid;grid-template-columns:subgrid;grid-column:1/-1;column-gap:12px;align-items:center;padding:8px 0;border-top:1px solid var(--line)}
+.rotkart > .topp{border-top:0;padding-top:0;align-items:end;font-family:var(--f-display);font-style:italic;font-size:1.22rem;line-height:1.12}
+.rotkart .topp > :first-child{width:20px}
+.rotkart .topp span{min-width:0;hyphens:manual;overflow-wrap:break-word}
+.rotkart svg{width:20px;height:20px;fill:none;stroke:var(--brass);stroke-width:1.3;stroke-linejoin:round;stroke-linecap:round}
+.rotkart .fra,.rotkart .lik{color:var(--muted)}
+.rotkart .til{font-weight:500}
+.rotkart .pil{color:var(--brass)}
+.rotkart .lik,.rotkart .pil.lik{font-weight:400;color:var(--muted)}
+.rotkart .pluss{color:var(--brass);font-size:1.3rem;line-height:1;text-align:center}
+.sheet-head .rotlenke{border:0;background:none;color:inherit;font:inherit;padding:4px 0;margin:-4px 0;cursor:pointer;text-decoration:underline;text-decoration-color:var(--brass-soft);text-decoration-thickness:1px;text-underline-offset:5px}
 .toolbar{grid-template-columns:minmax(0,1fr)}
 .searchrow > .btn{flex:none;padding-left:14px;padding-right:14px}
 .deck{position:sticky;bottom:0;z-index:2;display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:6px;padding:8px max(10px,env(safe-area-inset-left,0px)) calc(8px + env(safe-area-inset-bottom,0px));background:color-mix(in srgb,var(--surface) 92%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-top:1px solid var(--brass-soft)}
@@ -539,15 +571,7 @@ header + .stil{margin-top:0}
 <main>
   <div class="wrap">
     <section id="view-lib">
-      <section class="inspo" id="inspo" aria-labelledby="inspo-h" hidden>
-        <h2 id="inspo-h">Hva frister i kveld?</h2>
-        <div class="smaker">
-          <button type="button" class="chip" data-smak="frisk">Friskt</button>
-          <button type="button" class="chip" data-smak="fyldig">Fyldig</button>
-          <button type="button" class="chip" data-smak="kraftig">Kraftig</button>
-          <button type="button" class="chip" data-smak="">Overrask meg</button>
-        </div>
-      </section>
+      <button type="button" class="velgbtn marble" id="velg" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 4h17L12 13.5ZM12 13.5V20.5M7.5 20.5h9M6.4 7.2h11.2"/></svg><b>Drinkvelger</b><i aria-hidden="true">›</i></button>
       <div class="toolbar">
         <div class="searchrow">
           <button type="button" class="sokbtn" id="sokbtn" aria-label="Søk" aria-expanded="false" aria-controls="q"><svg viewBox="0 0 20 20" aria-hidden="true"><path class="lupe" d="M14 8.6A5.4 5.4 0 1 1 3.2 8.6A5.4 5.4 0 1 1 14 8.6M12.7 12.7L17 17"/><path class="kryss" d="M5 5L15 15M15 5L5 15"/></svg></button>
@@ -721,7 +745,7 @@ const GROUPS={
     beskr:{"Margarita":"Tequila eller mezcal, lime og appelsinlikør, med alle variantene","Sour":"Sprit, sitrus og sødme, ofte med eggehvite","Daiquiri":"Rom, lime og sukker","Gimlet":"Gin og lime, ristet og silt","Smash":"Muddlede urter, sitrus og sprit","Fizz":"En sour toppet med soda","Highball":"Sprit og mixer over is i høyt glass","Mule & Buck":"Sprit, lime og ingefærøl","Old Fashioned":"Sprit, sukker og bitter, rørt over is","Spirit-forward":"Rørte drinker der spriten bærer","Punch & Tiki":"Rom, sitrus, sukker og krydder","Cremet & dessert":"Fløte eller likør i hovedrollen","Komponenter":"Skum, sirup og annet som brukes i andre drinker","Infusjoner":"Hjemmelaget sprit med smak av frukt, urter eller krydder"}},
   /* De seks rotdrinkene fra Cocktail Codex (Death & Co.). Familiene blir undergrupper. */
   rot:{navn:"Root 6",felt:"rot",orden:["Old Fashioned","Martini","Daiquiri","Sidecar","Highball","Flip"],
-    beskr:{"Old Fashioned":"Sprit, litt sødme og bitter","Martini":"Sprit og vermut, også Manhattan og Negroni","Daiquiri":"Sprit, sitrus og sukker, også sour, gimlet, smash og fizz","Sidecar":"Sprit, sitrus og likør som sødme, også margarita","Highball":"Sprit forlenget med brus, tonic eller ingefærøl","Flip":"Fyldig av egg eller fløte","Utenfor Root 6":"Skum, infusjoner og annet som brukes i andre drinker"}},
+    beskr:{"Utenfor Root 6":"Skum, infusjoner og annet som brukes i andre drinker"}},
   servering:{navn:"Servering",felt:"servering",orden:["Served up","On the rocks","Long"],
     beskr:{"Served up":"Silt uten is, i coupe, stettglass eller kjølt lavt glass","On the rocks":"Over is i lavt glass","Long":"Høyt glass, toppet med mixer"}},
   sprit:{navn:"Sprit",felt:null,orden:[],beskr:{"Mocktails":"Alkoholfrie drinker"}},
@@ -885,9 +909,9 @@ const TEK_IKON={
   Built:`<path d="M5 3l1 15h8l1-15M5.4 8.4h9.2M7.6 11h4v4h-4Z"/>`,
   Blended:`<path d="M5.6 2.4l1.2 9.8h6.4l1.2-9.8ZM6.4 12.2L5.4 18h9.2l-1-5.8M10 5v4M8 7h4"/>`,
   Sifon:`<path d="M6 18V10.4C6 8.4 7.4 7.8 7.4 6.2h5.2c0 1.6 1.4 2.2 1.4 4.2V18ZM7.4 6.2V3.6h5.2v2.6M7.4 4.6H3.6v2.6M12.6 4.2l3.6 1.6"/>`};
-function kortLinje(r){
+function kortLinje(r,lenke){ /* lenke: rotnavnet i oppskriften hopper ned til kartet */
   const navn=kortNavn(r)[0], f={Komponenter:"Komponent",Infusjoner:"Infusjon"}[r.familie]||r.rot||"";
-  const d=[f&&!key(navn).includes(key(f))?`<span>${esc(f)}</span>`:"",r.teknikk?`<span class="tek"><svg viewBox="0 0 20 20" aria-hidden="true">${TEK_IKON[r.teknikk]||""}</svg>${esc(r.teknikk)}</span>`:""].filter(Boolean);
+  const d=[f&&!key(navn).includes(key(f))?lenke&&r.rot===f?`<button type="button" class="rotlenke" data-rotkart>${esc(f)}</button>`:`<span>${esc(f)}</span>`:"",r.teknikk?`<span class="tek"><svg viewBox="0 0 20 20" aria-hidden="true">${TEK_IKON[r.teknikk]||""}</svg>${esc(r.teknikk)}</span>`:""].filter(Boolean);
   return d.join(`<span class="skille" aria-hidden="true">·</span>`)}
 const EGENNAVN=/drambuie|disaronno|campari|aperol|angostura|cointreau|luxardo|^jc |montelobos|tanqueray|lillet|chartreuse|peychaud/i;
 function cardHTML(r){
@@ -914,7 +938,7 @@ function medFamilier(rot,rs){ /* familiene som undergrupper av rotdrinken, med r
 function renderMenu(){
   const n=state.recipes.length;
   $("#count").textContent = !state.loaded.r ? "Laster bibliotek …" : `${n} ${n===1?"drink":"drinker"} · ${state.have.size} varer hjemme`;
-  renderFilters(); renderInspo();
+  renderFilters(); renderVelg();
   const el=$("#menu");
   if(!state.loaded.r){el.innerHTML=`<div class="empty" style="grid-column:1/-1"><h2>Henter oppskriftene</h2><p>Biblioteket lastes fra lagringen din.</p></div>`;return}
   if(!n){el.innerHTML=`<div class="empty" style="grid-column:1/-1"><h2>Ingen oppskrifter ennå</h2><p>Oppskriftene fra notatet ditt havner her. Du kan også legge inn en selv med «+ Ny».</p></div>`;return}
@@ -929,7 +953,7 @@ function renderMenu(){
   const nav=$("#secnav"); nav.hidden=keys.length<2&&!state.section;
   nav.innerHTML=`<button class="chip" data-sec="" aria-pressed="${!state.section}">Alle<span class="n">${list.length}</span></button>`+keys.map(k=>`<button class="chip" data-sec="${esc(k)}" aria-pressed="${state.section===k}">${esc(k)}<span class="n">${by.get(k).length}</span></button>`).join("");
   const shown=state.section?[state.section]:keys;
-  el.innerHTML=shown.map(k=>{const rs=by.get(k);const d=GROUPS[g].beskr[k];return `<section class="msec"><header><h2>${esc(k)}</h2><span class="num">${rs.length} ${rs.length===1?"drink":"drinker"}</span>${d?`<p>${esc(d)}</p>`:""}</header>${g==="rot"?medFamilier(k,rs):`<div class="menu">${rs.map(cardHTML).join("")}</div>`}</section>`}).join("");
+  el.innerHTML=shown.map(k=>{const rs=by.get(k);const d=GROUPS[g].beskr[k];return `<section class="msec"><header><h2>${esc(k)}</h2><span class="num">${rs.length} ${rs.length===1?"drink":"drinker"}</span>${g==="rot"&&ROT[k]?rotDeler(k):d?`<p>${esc(d)}</p>`:""}</header>${g==="rot"?medFamilier(k,rs):`<div class="menu">${rs.map(cardHTML).join("")}</div>`}</section>`}).join("");
 }
 
 /* ---------- detail sheet ---------- */
@@ -991,7 +1015,7 @@ function showRecipe(id){
   openSheet(`
     ${galleryHTML(r)}
     <div class="sheet-head marble counter"><div class="meta">${esc(kortNavn(r)[1]||"Cocktail")}${r.eksempel?" · Eksempel":""}${r.provd===false?" · Ikke prøvd":""}</div>
-      <h2>${esc(kortNavn(r)[0])}</h2><p class="linje">${kortLinje(r)}</p>
+      <h2>${esc(kortNavn(r)[0])}</h2><div class="linje">${kortLinje(r,true)}</div>
       <button class="star" data-fav="${esc(r.id)}" aria-pressed="${!!r.favoritt}" aria-label="${r.favoritt?"Fjern fra favoritter":"Legg til i favoritter"}">★</button>
       <button class="x" data-act="close" aria-label="Lukk">✕</button>
       <div class="headbtns"><button class="btn makebtn" data-act="make" data-id="${esc(r.id)}">Lag drinken</button><button class="sharebtn" data-act="share" data-id="${esc(r.id)}" aria-label="Del oppskriften" title="Del oppskriften"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3.5M8 7l4-4 4 4M7 11H5.5v9.5h13V11H17"/></svg></button></div></div>
@@ -1005,6 +1029,7 @@ function showRecipe(id){
         <p class="spec-hint"><i><span class="dot"></span>Har</i><i><span class="dot miss"></span>Mangler</i><i style="color:var(--brass)"><svg style="width:14px;height:14px" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 3h2.2l2 9.2h8.6L17 6H5.2" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><circle cx="7.6" cy="16" r="1.4" fill="currentColor"/><circle cx="13.6" cy="16" r="1.4" fill="currentColor"/></svg><span style="color:var(--muted)">Handleliste</span></i></p>
       </div>
       ${r.metode?`<div><p class="label">Slik gjør du</p>${(t=>t.length>1?`<ol class="numbered">${t.map(x=>`<li>${esc(x)}</li>`).join("")}</ol>`:`<p class="method">${esc(t[0]||r.metode)}</p>`)(stepsOf(r))}</div>`:`<p class="note" style="margin:0">Ingen fremgangsmåte notert.</p>`}
+      ${rotKart(r)}
       ${facts.length?`<dl class="facts">${facts.map(([k,v])=>`<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl>`:""}
       ${r.notater?`<div><p class="label">Notater</p><p class="method">${esc(r.notater)}</p></div>`:""}
       ${loggHTML(r)}
@@ -1954,7 +1979,7 @@ function deckHTML(id){
   const i=deck.ids.indexOf(id), n=deck.ids.length; if(i<0||n<2) return "";
   const prev=deck.ids[(i-1+n)%n], next=deck.ids[(i+1)%n];
   if(deck.kind==="forslag") return `<nav class="deck" aria-label="Forslag"><button class="pv" data-deck="-1" aria-label="Forrige forslag: ${esc(nameOf(prev))}"><span class="ar">‹</span><span class="nm">${esc(nameOf(prev))}</span></button>
-    <div class="mid"><b>Forslag</b>${esc(deck.label)}</div><button class="nx again" data-deck="1"><span class="nm" style="font-style:normal;font-family:inherit">Nytt forslag</span><span class="ar">›</span></button></nav>`;
+    <button type="button" class="mid" data-velgigjen aria-label="Tilbake til drinkvelgeren"><b>Drinkvelger</b>Endre valg</button><button class="nx again" data-deck="1"><span class="nm" style="font-style:normal;font-family:inherit">Nytt forslag</span><span class="ar">›</span></button></nav>`;
   return `<nav class="deck" aria-label="Bla i ${esc(deck.label)}"><button class="pv" data-deck="-1" aria-label="Forrige: ${esc(nameOf(prev))}"><span class="ar">‹</span><span class="nm">${esc(nameOf(prev))}</span></button>
     <div class="mid"><b>${esc(deck.label)}</b>${i+1} av ${n}</div>
     <button class="nx" data-deck="1" aria-label="Neste: ${esc(nameOf(next))}"><span class="nm">${esc(nameOf(next))}</span><span class="ar">›</span></button></nav>`;
@@ -1998,8 +2023,7 @@ document.addEventListener("keydown",e=>{if($("#scrim").hidden||!deck||!$(".deck"
   sh.addEventListener("touchend",end); sh.addEventListener("touchcancel",end);
 })();
 
-/* ---------- foreslå en drink ---------- */
-const SMAK={frisk:"Friskt",fyldig:"Fyldig",kraftig:"Kraftig"};
+/* ---------- drinkvelger ---------- */
 /* Smaken utledes av oppskriften, så nye drinker blir med av seg selv. */
 function smakOf(r){
   if(["Old Fashioned","Spirit-forward"].includes(r.familie)) return "kraftig";
@@ -2009,26 +2033,104 @@ function smakOf(r){
   return "frisk";
 }
 const erDrink=r=>!["Komponenter","Infusjoner"].includes(r.familie);
-function renderInspo(){$("#inspo").hidden=!state.loaded.r||!state.recipes.length}
+function renderVelg(){$("#velg").hidden=!state.loaded.r||!state.recipes.length}
 function weightedShuffle(list){ /* favoritter og uprøvde litt oftere først */
   return list.map(r=>({r,k:Math.pow(Math.random(),1/(1+(r.favoritt?1:0)+(r.provd===false?.6:0)))})).sort((a,b)=>b.k-a.k).map(x=>x.r);
 }
-function suggestDrink(smak){
-  const alle=state.recipes.filter(r=>erDrink(r)&&(!smak||smakOf(r)===smak));
-  let pool=alle.filter(r=>missing(r).length===0), label="Kan lages nå";
-  if(!pool.length){pool=alle.filter(r=>missing(r).length===1);label="Mangler én ting"}
-  if(!pool.length){pool=alle;label="Fra hele biblioteket"}
-  if(!pool.length){toast("Ingen drinker å foreslå ennå");return}
-  if(smak) label=SMAK[smak]+(label==="Kan lages nå"?"":" · "+label.toLowerCase());
-  let ids=weightedShuffle(pool).map(r=>r.id);
-  let last=null;try{last=localStorage.getItem("cb-sist-forslag")}catch{}
-  if(ids.length>1&&ids[0]===last) ids.push(ids.shift());
-  deck={ids,label,kind:"forslag"};
-  const r=state.recipes.find(x=>x.id===ids[0]); serv=1;
-  try{localStorage.setItem("cb-sist-forslag",ids[0])}catch{}
-  showRecipe(ids[0]);
+const harNoe=(r,re)=>(r.ingredienser||[]).some(i=>!i.valgfri&&re.test(key(i.navn)+" "+key(i.type)));
+/* Valgene utledes av oppskriften, så nye drinker blir med av seg selv. Ett valg per rad, trykk igjen for å fjerne det. */
+const VELG=[
+  ["Humør",[["Frisk",r=>smakOf(r)==="frisk"],["Fyldig",r=>smakOf(r)==="fyldig"],["Kraftig",r=>smakOf(r)==="kraftig"]]],
+  ["Gjerne med",[["Frukt",r=>harNoe(r,/bær|mango|cassis|grapefrukt/)],["Urter",r=>harNoe(r,/basilikum|mynte|rosmarin|rosemary/)],["Skum",r=>harNoe(r,/eggehvite|foamee|fløte/)||/skum/i.test((r.tags||[]).join(" ")+" "+(r.garnityr||""))],["Chili og ingefær",r=>harNoe(r,/chili|sterk saus|habanero|ingefær/)],["Røyk",r=>harNoe(r,/mezcal|scotch/)],["Bittert",r=>harNoe(r,/campari|aperol|tonic/)]]],
+  ["Sprit",[["Gin",/^gin$/],["Tequila",/tequila/],["Mezcal",/mezcal/],["Rom",/rom$/],["Whisky",/whisk|bourbon|scotch/]].map(([n,re])=>[n,r=>re.test(key(baseOf(r)))])],
+  ["Servering",["Served up","On the rocks","Long"].map(x=>[x,r=>r.servering===x])]];
+let velg={valg:[null,null,null,null],hjemme:true};
+function velgTreff(valg=velg.valg){
+  return state.recipes.filter(r=>erDrink(r)&&(!velg.hjemme||!missing(r).length)&&valg.every((v,i)=>v==null||VELG[i][1][v][1](r))).sort((a,b)=>a.navn.localeCompare(b.navn,"nb"));
 }
-$("#inspo").addEventListener("click",e=>{const b=e.target.closest("[data-smak]");if(b)suggestDrink(b.dataset.smak)});
+function tegnVelg(){
+  $("#vvalg").innerHTML=VELG.map(([navn,l],i)=>`<div><p class="label" id="vl${i}">${navn}</p><div class="valg" role="group" aria-labelledby="vl${i}">${l.map(([t],n)=>{
+    const pa=velg.valg[i]===n, tom=!pa&&!velgTreff(velg.valg.map((v,k)=>k===i?n:v)).length; /* valg som ikke gir noen drink, er grå */
+    return `<button type="button" class="chip" data-v="${i},${n}" aria-pressed="${pa}"${tom?" disabled":""}>${t}</button>`}).join("")}</div></div>`).join("");
+  const l=velgTreff();
+  $("#vres").innerHTML=l.map(r=>`<button type="button" data-vid="${esc(r.id)}">${r.bilde?`<span class="thumb fr"><img class="fg" src="${esc(r.bilde)}" alt="" data-box="${esc(boxAttr(r))}" data-fill=".9" data-arch="${esc(JSON.stringify(r.ramme||{}))}"></span>`:`<span class="thumb tegnet">${drinkArt(r)}</span>`}<span>${delOrd(r.navn)}</span></button>`).join("")||`<p class="note" style="grid-column:1/-1;margin:0">Ingen drinker å velge mellom ennå.</p>`;
+  const b=$("#vgo"); b.disabled=!l.length; b.textContent=l.length===1?"Vis drinken":`Overrask meg · ${l.length} drinker`;
+}
+function showVelg(behold){
+  if(!behold) velg={valg:[null,null,null,null],hjemme:true};
+  if(velg.hjemme&&!velgTreff([null,null,null,null]).length) velg.hjemme=false;
+  deck=null;
+  openSheet(`<div class="sheet-head marble counter"><h2>Drinkvelger</h2><button class="x" data-act="close" aria-label="Lukk">✕</button></div>
+    <div class="sheet-body velger"><div id="vvalg" class="velger"></div>
+      <label class="check"><input type="checkbox" id="vhjemme" ${velg.hjemme?"checked":""}> Bare drinker jeg har alt til</label>
+      <div class="vres" id="vres"></div></div>
+    <div class="velgfot"><button type="button" class="btn primary" id="vgo"></button></div>`);
+  $("#sheet").dataset.id="";$("#sheet").scrollTop=0;tegnVelg();
+}
+function apneVelg(id){
+  let ids=velgTreff().map(r=>r.id); if(!ids.length) return;
+  if(!id){ids=weightedShuffle(velgTreff()).map(r=>r.id);let sist=null;try{sist=localStorage.getItem("cb-sist-forslag")}catch{}if(ids.length>1&&ids[0]===sist)ids.push(ids.shift());id=ids[0];try{localStorage.setItem("cb-sist-forslag",id)}catch{}}
+  deck={ids,label:"Drinkvelger",kind:"forslag"};serv=1;showRecipe(id);$("#sheet").scrollTop=0;
+}
+$("#velg").addEventListener("click",()=>showVelg());
+$("#sheet").addEventListener("click",e=>{
+  const v=e.target.closest("[data-v]"), d=e.target.closest("[data-vid]");
+  if(v){const [i,n]=v.dataset.v.split(",").map(Number);velg.valg[i]=velg.valg[i]===n?null:n;tegnVelg();$(`#vvalg [data-v="${i},${n}"]`)?.focus({preventScroll:true})}
+  else if(d) apneVelg(d.dataset.vid);
+  else if(e.target.closest("#vgo")) apneVelg();
+  else if(e.target.closest("[data-velgigjen]")) showVelg(true);
+  else if(e.target.closest("[data-rotkart]")) $("#rotkart")?.scrollIntoView({behavior:reduceMotion?"auto":"smooth",block:"center"});
+});
+$("#sheet").addEventListener("change",e=>{if(e.target.id!=="vhjemme")return;velg.hjemme=e.target.checked;
+  if(!velgTreff().length) velg.valg=[null,null,null,null]; /* valgene ga ingen drinker blant det du har hjemme */
+  tegnVelg()});
+
+/* ---------- fra rotdrinken til denne drinken ----------
+   Hver rotdrink har noen få roller (sprit, sitrus, søtt). Vi viser hva som fyller rollene i roten og i drinken, og hva som er lagt til. */
+const ROLLE_IKON={
+  sprit:`<path d="M8.2 2h3.6v4.2c0 1.6 2.4 1.9 2.4 4.2V18H5.8v-7.6c0-2.3 2.4-2.6 2.4-4.2ZM5.8 11.6h8.4"/>`,
+  sitrus:`<circle cx="10" cy="10" r="7.6"/><circle cx="10" cy="10" r="5.6"/><path d="M10 4.4v11.2M4.4 10h11.2M6 6l8 8M14 6l-8 8"/>`,
+  sott:`<path d="M10 3l6.4 3.4v7.2L10 17l-6.4-3.4V6.4ZM3.6 6.4L10 9.8l6.4-3.4M10 9.8V17"/>`,
+  likor:`<path d="M8.4 2.4h3.2v3.4L15 10.2V18H5v-7.8l3.4-4.4ZM7.4 11.4h5.2v3.6H7.4Z"/>`,
+  bitter:`<path d="M10 2.6c3 4 4.8 6.6 4.8 9.4a4.8 4.8 0 0 1-9.6 0c0-2.8 1.8-5.4 4.8-9.4ZM7.6 12.4a2.5 2.5 0 0 0 2 2.4"/>`,
+  vermut:`<path d="M5.4 2.6h9.2c.3 4-1 7.4-4.6 7.4S5.1 6.6 5.4 2.600ZM10 10v7.400M6.8 17.400h6.400M5.5 5.800h9"/>`,
+  mixer:`<circle cx="7" cy="13.4" r="3.2"/><circle cx="13.4" cy="9" r="2.4"/><circle cx="8.4" cy="5" r="1.7"/><circle cx="14" cy="15.6" r="1.2"/>`,
+  egg:`<path d="M10 2.4c3.4 0 6 5 6 8.800a6 6 0 0 1-12 0C4 7.4 6.6 2.4 10 2.400Z"/>`};
+const ROLLE={
+  sprit:i=>i.kat==="Brennevin"||key(i.navn)==="te", sitrus:i=>/^(lime|sitron|grapefrukt)(juice)?$/.test(key(i.type||i.navn)),
+  sott:i=>i.kat==="Sirup"||/^sukker|honning/.test(key(i.navn)), likor:i=>i.kat==="Likør", bitter:i=>i.kat==="Bitter",
+  vermut:i=>/vermut|sherry|lillet/.test(key(i.type||i.navn)), mixer:i=>i.kat==="Mixere", egg:i=>/^egg$|eggeplomme|fløte|melk/.test(key(i.navn))};
+const ROT={
+  "Old Fashioned":[["sprit","Whiskey"],["sott","Sukker"],["bitter","Angostura"]],
+  "Martini":[["sprit","Gin"],["vermut","Tørr vermut"]],
+  "Daiquiri":[["sprit","Rom"],["sitrus","Lime"],["sott","Sukker"]],
+  "Sidecar":[["sprit","Cognac"],["sitrus","Sitron"],["likor","Appelsinlikør"]],
+  "Highball":[["sprit","Whisky"],["mixer","Soda"]],
+  "Flip":[["sprit","Brandy"],["sott","Sukker"],["egg","Egg"]]};
+const rolleIkon=k=>`<svg viewBox="0 0 20 20" aria-hidden="true">${ROLLE_IKON[k]}</svg>`;
+/* bestanddelene i en rotdrink, vist øverst i gruppen */
+const rotDeler=k=>`<ul class="deler" aria-label="Bestanddeler i ${esc(k)}">${ROT[k].map(([rolle,n])=>`<li>${rolleIkon(rolle)}${esc(n)}</li>`).join("")}</ul>`;
+const rotNavn=i=>{const n=i.type||(i.navn.includes("/")?i.navn.split("/").pop().trim():i.navn);
+  return n.replace(/^(Lime|Sitron|Grapefrukt)juice$/,"$1").replace(/^Sukkerlake$/,"Sukker").replace(/^Angostura bitter$/,"Angostura").replace(/^Hylleblomstlikør$/,"Hylleblomst")};
+const LIKT=[/rom$/i,/whisk|bourbon|^rye|scotch/i,/^sukker|demerara/i,/triple sec|cura[cç]ao|cointreau|appelsinlik/i,/^angostura/i];
+const sammeSom=(a,b)=>key(a)===key(b)||LIKT.some(re=>re.test(a)&&re.test(b));
+function rotKart(r){
+  const rot=ROT[r.rot]; if(!rot||!erDrink(r)) return "";
+  const [navn]=kortNavn(r), selv=key(navn).replace(/^dry /,"")===key(r.rot);
+  const smaa=i=>["drp","dash"].includes(i.enhet)||i.mengde==null;
+  let igjen=(r.ingredienser||[]).filter(i=>i.navn&&!i.valgfri&&!/salt|saline|^vann$|^is$/.test(key(i.navn)));
+  const ta=f=>{const t=igjen.filter(f);igjen=igjen.filter(i=>!t.includes(i));return t};
+  const rader=rot.map(([k,fra])=>{
+    let t=ta(i=>ROLLE[k](i)&&(k==="bitter"||!smaa(i)||/^gin$|^tonic$|^cola$|^soda$/i.test(i.type||i.navn)||i.kat==="Mixere"));
+    if(!t.length&&k==="sott") t=ta(ROLLE.likor); /* Rusty Nail: likøren er det søte */
+    return {k,fra,til:[...new Set(t.map(rotNavn))]}});
+  if(selv) return `<div id="rotkart"><p class="label">Rotdrink</p><div class="rotkart en"><div class="topp"><span></span><span>${esc(r.rot)}</span></div>${rader.map(x=>`<div>${rolleIkon(x.k)}<span>${esc(x.fra)}</span></div>`).join("")}</div></div>`;
+  const pluss=[...new Set(igjen.filter(i=>!/^absint$|habanerovodka/.test(key(i.navn))).map(rotNavn))];
+  return `<div id="rotkart"><p class="label">Fra ${esc(r.rot)}</p><div class="rotkart"><div class="topp"><span></span><span class="fra">${esc(r.rot)}</span><span></span><span>${delOrd(navn)}</span></div>
+    ${rader.map(x=>{const lik=x.til.length===1&&sammeSom(x.fra,x.til[0]);
+      return `<div>${rolleIkon(x.k)}<span class="fra">${esc(x.fra)}</span><span class="pil${lik?" lik":""}" aria-label="${lik?"er lik":"blir til"}">${lik?"=":"→"}</span><span class="til${lik?" lik":""}">${esc(x.til.join(" og "))||"–"}</span></div>`}).join("")}
+    ${pluss.length?`<div><span class="pluss" aria-hidden="true">+</span><span></span><span></span><span class="til">${esc(pluss.join(", "))}</span></div>`:""}</div></div>`;
+}
 
 /* ---------- synk og innstillinger ---------- */
 const SYNC_TXT={ok:"Synket",saving:"Lagrer",error:"Feil",offline:"Offline",readonly:"Kun lesing",idle:"Synk"};

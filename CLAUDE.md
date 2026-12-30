@@ -51,6 +51,8 @@ Drinker uten bilde får en illustrasjon som appen tegner fra oppskriften (`drink
 - Appen kan gruppere på begge: **Familie** (den finere inndelingen) og **Root 6**.
 - `familie`: Margarita, Sour, Daiquiri, Gimlet, Smash, Fizz, Highball, Mule & Buck, Old Fashioned, Spirit-forward, Punch & Tiki, Cremet & dessert, Komponenter eller Infusjoner.
 - `rot` er én av de seks rotdrinkene i Cocktail Codex (Death & Co.), og vises på kortet: `Old Fashioned` (sprit, litt sødme, bitter), `Martini` (sprit og vermut, også Manhattan og Negroni), `Daiquiri` (sprit, sitrus, sukker), `Sidecar` (sprit, sitrus, og likør som viktig del av sødmen, også margarita), `Highball` (sprit og brus/tonic), `Flip` (egg eller fløte gir fylden). Mangler `rot`, brukes `FAM_ROT` i index.html. Komponenter og infusjoner har ingen `rot`.
+- Oppskriften viser et lite kart fra rotdrinken til drinken (`rotKart`): hva som er byttet ut, hva som er likt og hva som er lagt til. Det regnes ut fra `rot` og ingrediensenes `kat`/`type`, så riktig `kat` er viktig på nye oppskrifter. Bestanddelene i rotdrinkene står i `ROT`, og vises også øverst i hver gruppe når man grupperer etter Root 6. Minst mulig tekst.
+- Drinkvelgeren (`VELG`) utleder humør, smak, sprit og servering fra oppskriften. Nye drinker blir med av seg selv.
 - `teknikk` skal alltid fylles ut på drinker: `Shaken`, `Stirred`, `Built` eller `Blended`. Skum og infusjoner laget i iSi-sifon har `Sifon`.
 - `base` settes bare når spriten over navnet ellers blir feil (Amaretto Sour har `"base": "Amaretto"`).
 - `tags` vises ikke i appen, bare i søk. Ikke gjenta familie, rot, teknikk eller sprit der.
