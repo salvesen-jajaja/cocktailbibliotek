@@ -100,7 +100,10 @@
   "servering": "Served up",
   "tags": [],
   "teknikk": "Shaken",
-  "stil": "Gimlet"
+  "stil": "Gimlet",
+  "variantgruppe": "Gimlet",
+  "variant": "Amaretto",
+  "variantnr": 3
  },
  "amaretto-sour": {
   "bilde": "images/f3aeff358fb2bd37240563c8b83f4ddb.jpg",
@@ -211,7 +214,10 @@
   ],
   "teknikk": "Shaken",
   "stil": "Sour",
-  "base": "Amaretto"
+  "base": "Amaretto",
+  "variantgruppe": "Sour",
+  "variant": "Amaretto",
+  "variantnr": 3
  },
  "anejo-amontillado-egg-nog": {
   "navn": "Tequila Egg Nog",
@@ -359,7 +365,10 @@
    "skummende"
   ],
   "teknikk": "Shaken",
-  "stil": "Smash"
+  "stil": "Smash",
+  "variantgruppe": "Smash",
+  "variant": "Basil Agave",
+  "variantnr": 2
  },
  "basilberry-flower": {
   "bilde": "images/845d441e9191dcf3a1906a09b9c6d180.jpg",
@@ -583,7 +592,10 @@
   "ramme": {
    "y": 0.05
   },
-  "stil": "Margarita"
+  "stil": "Margarita",
+  "variantgruppe": "Margarita",
+  "variant": "Blåbærspøkels",
+  "variantnr": 4
  },
  "booze-cruise": {
   "bilde": "images/b562bd9e40cd2e37712a06dba8961f91.jpg",
@@ -648,7 +660,10 @@
    "skummende"
   ],
   "teknikk": "Shaken",
-  "stil": "Margarita"
+  "stil": "Margarita",
+  "variantgruppe": "Margarita",
+  "variant": "Booze Cruise",
+  "variantnr": 2
  },
  "bright-margarita": {
   "familie": "Sidecar",
@@ -711,7 +726,10 @@
   "servering": "On the rocks",
   "tags": [],
   "teknikk": "Shaken",
-  "stil": "Margarita"
+  "stil": "Margarita",
+  "variantgruppe": "Margarita",
+  "variant": "Bright",
+  "variantnr": 1
  },
  "bringebaermargarita": {
   "bilde": "images/f24c801008dd72c4263f790b3dcb8b00.jpg",
@@ -786,7 +804,10 @@
   "ramme": {
    "y": 0.05
   },
-  "stil": "Margarita"
+  "stil": "Margarita",
+  "variantgruppe": "Margarita",
+  "variant": "Bringebær",
+  "variantnr": 3
  },
  "campari-gin-fizz": {
   "familie": "Daiquiri",
@@ -921,7 +942,10 @@
    "frukt"
   ],
   "teknikk": "Shaken",
-  "stil": "Margarita"
+  "stil": "Margarita",
+  "variantgruppe": "Margarita",
+  "variant": "Campos de Fresas",
+  "variantnr": 5
  },
  "cranberry-old-fashioned": {
   "bilde": "images/0168d978f162b60e942dc57a50fea2a2.jpg",
@@ -977,7 +1001,10 @@
   "tags": [
    "høst"
   ],
-  "teknikk": "Stirred"
+  "teknikk": "Stirred",
+  "variantgruppe": "Old Fashioned",
+  "variant": "Cranberry",
+  "variantnr": 5
  },
  "cuba-libre": {
   "familie": "Highball",
@@ -1346,7 +1373,10 @@
    "urtete"
   ],
   "teknikk": "Shaken",
-  "stil": "Gimlet"
+  "stil": "Gimlet",
+  "variantgruppe": "Gimlet",
+  "variant": "Gin Basil",
+  "variantnr": 2
  },
  "gin-basil-smash": {
   "familie": "Daiquiri",
@@ -1393,7 +1423,10 @@
    "urtete"
   ],
   "teknikk": "Shaken",
-  "stil": "Smash"
+  "stil": "Smash",
+  "variantgruppe": "Smash",
+  "variant": "Gin Basil",
+  "variantnr": 1
  },
  "gin-gimlet": {
   "familie": "Daiquiri",
@@ -1431,7 +1464,10 @@
   "servering": "Served up",
   "tags": [],
   "teknikk": "Shaken",
-  "stil": "Gimlet"
+  "stil": "Gimlet",
+  "variantgruppe": "Gimlet",
+  "variant": "Gin",
+  "variantnr": 1
  },
  "gin-gin-mule": {
   "familie": "Highball",
@@ -1513,7 +1549,10 @@
   "servering": "Long",
   "tags": [],
   "teknikk": "Built",
-  "stil": "Highball"
+  "stil": "Highball",
+  "variantgruppe": "Gin & Tonic",
+  "variant": "Classic",
+  "variantnr": 1
  },
  "gin-sour": {
   "familie": "Daiquiri",
@@ -1569,7 +1608,10 @@
    "skummende"
   ],
   "teknikk": "Shaken",
-  "stil": "Sour"
+  "stil": "Sour",
+  "variantgruppe": "Sour",
+  "variant": "Gin",
+  "variantnr": 2
  },
  "ginfusion": {
   "bilde": "images/e382636fca9a37de220766c72261c981.jpg",
@@ -1698,7 +1740,10 @@
   "servering": "Long",
   "tags": [],
   "teknikk": "Built",
-  "stil": "Highball"
+  "stil": "Highball",
+  "variantgruppe": "Gin & Tonic",
+  "variant": "Grapefrukt & Hylleblomst",
+  "variantnr": 2
  },
  "hemingway-daiquiri": {
   "bilde": "images/827f5cb3927370e3aef19a93bfd88722.jpg",
@@ -1766,7 +1811,10 @@
   "servering": "Served up",
   "tags": [],
   "teknikk": "Shaken",
-  "stil": "Daiquiri"
+  "stil": "Daiquiri",
+  "variantgruppe": "Daiquiri",
+  "variant": "Hemingway",
+  "variantnr": 4
  },
  "high-five": {
   "bilde": "images/1b6935cd76344cfb77f505264353938c.jpg",
@@ -2035,7 +2083,10 @@
   ],
   "teknikk": "Shaken",
   "porsjoner": 2,
-  "stil": "Margarita"
+  "stil": "Margarita",
+  "variantgruppe": "Margarita",
+  "variant": "Mango Furioso",
+  "variantnr": 7
  },
  "mangorita": {
   "bilde": "images/2ec4fd4717b36af44fb0b68de154f15a.jpg",
@@ -2099,7 +2150,10 @@
    "frukt"
   ],
   "teknikk": "Shaken",
-  "stil": "Margarita"
+  "stil": "Margarita",
+  "variantgruppe": "Margarita",
+  "variant": "Mangorita",
+  "variantnr": 6
  },
  "manhattan": {
   "familie": "Martini",
@@ -2199,7 +2253,10 @@
   "provd": true,
   "servering": "On the rocks",
   "tags": [],
-  "teknikk": "Stirred"
+  "teknikk": "Stirred",
+  "variantgruppe": "Old Fashioned",
+  "variant": "Maple & Soy",
+  "variantnr": 4
  },
  "margaritaskum": {
   "familie": "Komponenter",
@@ -2374,7 +2431,10 @@
   "favoritt": false,
   "tags": [
    "mini"
-  ]
+  ],
+  "variantgruppe": "Old Fashioned",
+  "variant": "Mezcal",
+  "variantnr": 3
  },
  "miss-basil": {
   "bilde": "images/e9c9b1760e8cd8a40384de8f0e4e50c2.jpg",
@@ -2438,7 +2498,10 @@
    "skummende"
   ],
   "teknikk": "Shaken",
-  "stil": "Sour"
+  "stil": "Sour",
+  "variantgruppe": "Sour",
+  "variant": "Miss Basil",
+  "variantnr": 4
  },
  "negroni": {
   "familie": "Martini",
@@ -2539,7 +2602,10 @@
   "tags": [
    "klassiker"
   ],
-  "teknikk": "Stirred"
+  "teknikk": "Stirred",
+  "variantgruppe": "Old Fashioned",
+  "variant": "Rye",
+  "variantnr": 1
  },
  "old-fashioned-bourbon": {
   "familie": "Old Fashioned",
@@ -2589,7 +2655,10 @@
   "tags": [
    "klassiker"
   ],
-  "teknikk": "Stirred"
+  "teknikk": "Stirred",
+  "variantgruppe": "Old Fashioned",
+  "variant": "Bourbon",
+  "variantnr": 2
  },
  "paloma": {
   "familie": "Highball",
@@ -2630,7 +2699,10 @@
   "servering": "Long",
   "tags": [],
   "teknikk": "Built",
-  "stil": "Highball"
+  "stil": "Highball",
+  "variantgruppe": "Paloma",
+  "variant": "Classic",
+  "variantnr": 1
  },
  "paloma-sour": {
   "familie": "Highball",
@@ -2677,7 +2749,10 @@
   "servering": "Long",
   "tags": [],
   "teknikk": "Shaken",
-  "stil": "Highball"
+  "stil": "Highball",
+  "variantgruppe": "Paloma",
+  "variant": "Sour",
+  "variantnr": 2
  },
  "paloma-tonic": {
   "bilde": "images/e30ebd6aa09b4f168135bfade6c37b1c.jpg",
@@ -2739,7 +2814,10 @@
   "servering": "Long",
   "tags": [],
   "teknikk": "Shaken",
-  "stil": "Highball"
+  "stil": "Highball",
+  "variantgruppe": "Paloma",
+  "variant": "Tonic",
+  "variantnr": 3
  },
  "remington-rosemary": {
   "bilde": "images/e9700a45c6772c2bfa96e8765ef8544a.jpg",
@@ -2826,7 +2904,10 @@
    "spicy"
   ],
   "teknikk": "Shaken",
-  "stil": "Margarita"
+  "stil": "Margarita",
+  "variantgruppe": "Mezcalrita",
+  "variant": "Remington Rosemary",
+  "variantnr": 3
  },
  "rosemary-gin-og-tonic": {
   "familie": "Highball",
@@ -2869,7 +2950,10 @@
   "servering": "Long",
   "tags": [],
   "teknikk": "Built",
-  "stil": "Highball"
+  "stil": "Highball",
+  "variantgruppe": "Gin & Tonic",
+  "variant": "Rosemary",
+  "variantnr": 3
  },
  "rusty-nail": {
   "familie": "Old Fashioned",
@@ -3338,6 +3422,9 @@
    "klassiker"
   ],
   "teknikk": "Shaken",
-  "stil": "Sour"
+  "stil": "Sour",
+  "variantgruppe": "Sour",
+  "variant": "Whisky",
+  "variantnr": 1
  }
 }

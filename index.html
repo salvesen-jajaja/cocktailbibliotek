@@ -374,6 +374,7 @@ html,body{overflow-x:clip;overscroll-behavior-x:none}
 
 .vbar{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:10px 16px;background:var(--surface);border-bottom:1px solid var(--brass-soft)}
 .vbar::-webkit-scrollbar{display:none}
+.galwrap:has(+ .vbar) .gcount{display:none} /* navnet står i raden under */
 .vbar .chip{flex:none}
 .tab svg{display:none}
 /* Mobil: hovedmenyen ligger fast nederst, med ikoner */
@@ -1860,7 +1861,7 @@ $("#sheet").addEventListener("change",e=>{ // auto-pick category when choosing a
 
 /* ---------- bildegalleri: hovedbilde + tidligere bilder (sveip i bildet) ---------- */
 const gallery=r=>r.bilde?[{bilde:r.bilde,fokus:r.fokus},...(r.bilder||[]).filter(b=>b&&b.bilde)]:[];
-/* Varianter: oppskrifter med samme «variantgruppe» (f.eks. Daiquiri med ulike rom) vises som ett kort.
+/* Varianter: oppskrifter med samme «variantgruppe» (f.eks. Daiquiri med ulike rom) har hvert sitt kort, men er koblet sammen inne i oppskriften.
    Bildene til alle variantene ligger i samme galleri; sveiper du til en annen variant, bytter oppskriften under. */
 const variantsOf=r=>r.variantgruppe?state.recipes.filter(x=>x.variantgruppe===r.variantgruppe).sort((a,b)=>(a.variantnr||99)-(b.variantnr||99)||a.navn.localeCompare(b.navn,"nb")):[];
 const vLabel=v=>v.variant||v.navn;
@@ -1893,6 +1894,8 @@ document.addEventListener("scroll",e=>{const g=e.target; if(!(g instanceof Eleme
   if(sl?.dataset.rid){clearTimeout(g._vt);g._vt=setTimeout(()=>{const j=Math.round(g.scrollLeft/g.clientWidth),s2=g.children[j];
     if(s2?.dataset.rid&&s2.dataset.rid!==$("#sheet").dataset.id) switchVariant(s2.dataset.rid,j)},140)}},true);
 function positionGallery(id,idx){
+  const bar=$("#sheet .vbar"), pa=bar?.querySelector("[aria-pressed=true]"); /* den valgte varianten skal være synlig i raden */
+  if(pa) bar.scrollLeft+=pa.getBoundingClientRect().left+pa.offsetWidth/2-bar.getBoundingClientRect().left-bar.clientWidth/2;
   const g=$("#sheet .gal"); if(!g) return;
   const kids=[...g.children], i=idx??Math.max(0,kids.findIndex(k=>k.dataset.rid===id));
   if(i>0){g.style.scrollSnapType="none";g.scrollLeft=i*g.clientWidth;requestAnimationFrame(()=>{g.style.scrollSnapType=""})}
@@ -1910,7 +1913,8 @@ function deckFromCard(card){
   const ids=[...card.closest(".menu").querySelectorAll(".drink")].map(x=>x.dataset.id);
   const sec=card.closest(".msec")?.querySelector("header h2")?.textContent;
   const f=$("#filters [aria-pressed='true']"); const fl=f&&f.dataset.f!=="alle"?f.firstChild.textContent.replace("★ ",""):"";
-  const label=sec||fl||(state.q?"Søk":"Alle drinker");
+  const under=card.closest(".menu").previousElementSibling, stil=under?.classList.contains("stil")?under.textContent:"";
+  const label=stil||sec||fl||(state.q?"Søk":"Alle drinker");
   return ids.length>1?{ids,label,kind:state.group==="ingen"?"":GROUPS[state.group]?.navn||""}:null;
 }
 const nameOf=id=>state.recipes.find(x=>x.id===id)?.navn||"";
