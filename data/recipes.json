@@ -3232,9 +3232,9 @@
     "enhet": "ml",
     "kat": "Sirup",
     "mengde": 22,
-    "navn": "Ingefærsirup",
+    "navn": "Ingefærsirup (sterk)",
     "valgfri": false,
-    "merke": "1:1"
+    "type": "Ingefærsirup"
    },
    {
     "enhet": "ml",
@@ -3255,7 +3255,7 @@
   "kilde": "Drinkbibliotek (Apple Notater)",
   "metode": "Muddle cucumbers in a shaking tin. Add ingredients and ice and shake. Double strain into a double rocks glass over a clear block of ice.",
   "navn": "Sunday Service",
-  "notater": "Tasting notes: Med 22 ml Ingefærsirup (Ingefærjuice) ble den ginger forward. Oleo Saccharum-varianten er mildere.",
+  "notater": "Tasting notes: Ginger forward med 22 ml ingefærsirup (sterk). Bruk ingefærsirup (svak) for en mildere drink.",
   "provd": true,
   "servering": "On the rocks",
   "tags": [],
@@ -3566,7 +3566,7 @@
    "kokos"
   ]
  },
- "ingefaersirup-oleo-saccharum": {
+ "ingefaersirup-svak": {
   "bilde": "images/ingefaersirup.jpg",
   "fokus": {
    "x0": 0.225,
@@ -3582,8 +3582,8 @@
   "samlinger": [],
   "servering": "",
   "variantgruppe": "Ingefærsirup",
-  "navn": "Ingefærsirup (Oleo Saccharum)",
-  "variant": "Oleo Saccharum",
+  "navn": "Ingefærsirup (Svak)",
+  "variant": "Svak",
   "variantnr": 1,
   "tags": [
    "ingefær",
@@ -3607,9 +3607,9 @@
    }
   ],
   "metode": "Bland ingefær og sukker i en boks eller pose, og trykk litt på ingefæren.\nLa det stå til sukkeret har trukket ut saften og blitt til sirup, gjerne over natten. Rør om innimellom.\nSil og press ut det siste.",
-  "notater": "Mild: god ingefærsmak, ikke spicy.\nSukkeret trekker saften ut av ingefæren, uten vann og varme.\nFlasken til venstre på bildet."
+  "notater": "Laget med Oleo Saccharum-metoden: sukkeret trekker saften ut av ingefæren, uten vann og varme.\nGod ingefærsmak, ikke spicy.\nFlasken til venstre på bildet."
  },
- "ingefaersirup-ingefaerjuice": {
+ "ingefaersirup-sterk": {
   "bilde": "images/ingefaersirup.jpg",
   "fokus": {
    "x0": 0.459,
@@ -3625,8 +3625,8 @@
   "samlinger": [],
   "servering": "",
   "variantgruppe": "Ingefærsirup",
-  "navn": "Ingefærsirup (Ingefærjuice)",
-  "variant": "Ingefærjuice",
+  "navn": "Ingefærsirup (Sterk)",
+  "variant": "Sterk",
   "variantnr": 2,
   "tags": [
    "ingefær",
@@ -3652,7 +3652,7 @@
    }
   ],
   "metode": "Riv ingefæren og press ut saften.\nRør saften inn i sukkerlaken.",
-  "notater": "Spicy: mye sterkere enn Oleo Saccharum-varianten.\n22 ml i Sunday Service ble ginger forward.\nFlasken til høyre på bildet."
+  "notater": "Laget med ingefærjuice. Mye mer spicy enn den svake.\n22 ml i Sunday Service ble ginger forward.\nFlasken til høyre på bildet."
  },
  "ginger-southside": {
   "bilde": "images/ginger-southside.jpg",
@@ -3685,9 +3685,9 @@
     "enhet": "ml",
     "kat": "Sirup",
     "mengde": 10,
-    "navn": "Ingefærsirup",
+    "navn": "Ingefærsirup (sterk)",
     "valgfri": false,
-    "merke": "trolig den sterke, med ingefærjuice"
+    "type": "Ingefærsirup"
    },
    {
     "enhet": "ml",
