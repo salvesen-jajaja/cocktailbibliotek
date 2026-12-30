@@ -58,7 +58,7 @@ Drinker uten bilde får en illustrasjon som appen tegner fra oppskriften (`drink
 - `tags` vises ikke i appen, bare i søk. Ikke gjenta familie, rot, teknikk eller sprit der.
 
 ## Kortene i oversikten (valgt av brukeren des. 2026)
-Bilde til venstre. Over navnet: spriten (eller varianten). Under: «rot · teknikk» med ikon, og én linje om drinken kan lages. Samme system øverst i oppskriften. Ingenting skal stå to ganger: sier navnet familien, står bare teknikken under (`kortNavn`, `kortLinje`). Ingen ingrediensliste, og ingenting under bildet. Navnet får høyst to linjer, med linjeskift på et naturlig sted (`kortTittel`). Hold kortene like høye uansett drink.
+Bilde til venstre. Over navnet: spriten (eller varianten). Under: «rot · teknikk» med ikon, og én linje om drinken kan lages. Samme system øverst i oppskriften. Ingenting skal stå to ganger: sier navnet familien, står bare teknikken under (`kortNavn`, `kortLinje`). Komponenter merkes ikke som «Komponent», verken i oversikten eller inne på kortet. Ingen ingrediensliste, og ingenting under bildet. Navnet får høyst to linjer, med linjeskift på et naturlig sted (`kortTittel`). Hold kortene like høye uansett drink.
 
 ## Endre appen
 - Logoen (`icons/`, kilde `icons/logo.svg`) er tegningen av Gin Basil Gimlet i buerammen: kremfarget bue og messingramme på appens grønne. Små størrelser er uten skravering. Øk `?v=` på ikonlenkene i `index.html` og `manifest.webmanifest` når ikonene endres.
