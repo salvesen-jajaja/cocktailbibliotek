@@ -398,6 +398,10 @@ html,body{overflow-x:clip;overscroll-behavior-x:none}
   main .wrap{padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))}
   .toast{bottom:calc(80px + env(safe-area-inset-bottom,0px))}
 }
+.headbtns{display:flex;align-items:center;gap:10px;margin-top:14px}
+.headbtns .makebtn{margin-top:0}
+.sharebtn{display:grid;place-items:center;width:44px;height:44px;flex:none;padding:0;background:none;border:1px solid currentColor;border-radius:50%;color:var(--marble-ink);opacity:.85;cursor:pointer}
+.sharebtn svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
 </style>
 
 <header class="counter">
@@ -678,6 +682,25 @@ $("#sheet").addEventListener("click",e=>{if(e.target.closest("[data-act=rmrow],[
 function openSheet(html){dirty=false;markSheet();wake(false);$("#sheet").dataset.make="";$("#sheet").innerHTML=html;$("#scrim").hidden=false;document.body.style.overflow="hidden";const f=$("#sheet").querySelector("[autofocus]");if(f)f.focus()}
 function closeSheet(){const apent=sheetOpen();hideSheet();wantPush=false;if(apent&&history.state?.ark&&!skipPop){skipPop=true;history.back()}}
 function hideSheet(){dirty=false;deck=null;wake(false);made={id:null,done:new Set()};$("#sheet").dataset.make="";$("#sheet").style.transform="";$("#sheet").style.opacity="";$("#scrim").hidden=true;$("#sheet").innerHTML="";$("#sheet").dataset.flask="";document.body.style.overflow=""}
+/* Lenke til én oppskrift: …/#drink=<id> */
+async function shareDrink(id){
+  const r=state.recipes.find(x=>x.id===id); if(!r) return;
+  const url=location.origin+location.pathname.replace(/index\.html$/,"")+"#drink="+encodeURIComponent(id);
+  if(navigator.share){try{await navigator.share({title:r.navn,text:r.navn,url});return}catch(e){if(e.name==="AbortError")return}}
+  try{await navigator.clipboard.writeText(url);toast("Lenken er kopiert")}catch{prompt("Kopier lenken",url)}
+}
+let linkId=null;
+function readLink(){
+  const m=location.hash.match(/^#drink=(.+)$/); if(!m) return;
+  try{linkId=decodeURIComponent(m[1])}catch{linkId=m[1]}
+  history.replaceState(history.state,"",location.pathname+location.search);
+  clearTimeout(readLink.t);readLink.t=setTimeout(()=>{if(linkId){linkId=null;toast("Fant ikke oppskriften i lenken")}},10000);
+}
+function openLink(){
+  if(!linkId||!state.recipes.some(r=>r.id===linkId)||(sheetOpen()&&dirty)) return;
+  const id=linkId; linkId=null; deck=null; serv=1; if(state.tab!=="lib")setTab("lib"); showRecipe(id); $("#sheet").scrollTop=0;
+}
+window.addEventListener("hashchange",()=>{readLink();openLink()});
 function showRecipe(id){
   const r=state.recipes.find(x=>x.id===id); if(!r) return;
   confirmDel=false;
@@ -695,7 +718,7 @@ function showRecipe(id){
       <h2>${esc(r.navn)}</h2>${(r.tags||[]).length?`<div class="meta">${esc(r.tags.join(" · "))}</div>`:""}
       <button class="star" data-fav="${esc(r.id)}" aria-pressed="${!!r.favoritt}" aria-label="${r.favoritt?"Fjern fra favoritter":"Legg til i favoritter"}">★</button>
       <button class="x" data-act="close" aria-label="Lukk">✕</button>
-      <button class="btn makebtn" data-act="make" data-id="${esc(r.id)}">Lag drinken</button></div>
+      <div class="headbtns"><button class="btn makebtn" data-act="make" data-id="${esc(r.id)}">Lag drinken</button><button class="sharebtn" data-act="share" data-id="${esc(r.id)}" aria-label="Del oppskriften" title="Del oppskriften"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3.5M8 7l4-4 4 4M7 11H5.5v9.5h13V11H17"/></svg></button></div></div>
     <div class="sheet-body">
       <div>
         <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:6px">
@@ -1524,6 +1547,7 @@ $("#sheet").addEventListener("click",e=>{
   const a=b.dataset.act;
   if(a==="close") askClose();
   else if(a==="make") showMake(b.dataset.id);
+  else if(a==="share") shareDrink(b.dataset.id);
   else if(a==="unmake"){showRecipe(b.dataset.id);$("#sheet").scrollTop=0}
   else if(a==="edit") showForm(b.dataset.id);
   else if(a==="del") deleteRecipe(b.dataset.id,b);
@@ -1717,6 +1741,7 @@ window.addEventListener("beforeunload",e=>{if(window.cbStore&&cbStore.pending()&
 if("serviceWorker" in navigator) addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
 
 /* ---------- boot ---------- */
+readLink();
 try{const t=localStorage.getItem("cb-tab");if(t==="pan"||t==="shop")setTab(t)}catch{}
 render();
 (async()=>{
@@ -1727,6 +1752,7 @@ render();
     for(const r of state.recipes) for(const i of r.ingredienser||[]) if(i.kat&&!state.cats[key(i.navn)]) state.cats[key(i.navn)]=i.kat;
     state.loaded.r=true; render();
     if(!$("#scrim").hidden && $("#sheet").dataset.id && !$("#rform")) showRecipe($("#sheet").dataset.id);
+    openLink();
   },()=>{state.loaded.r=true;render()});
   db.doc("notes/favoritter").onSnapshot(s=>{favs=s.exists?s.data():null;if(state.tab==="pan")renderPantry()},()=>{});
   claude.use("assets").then(a=>{assets=a}).catch(()=>{});
@@ -1743,6 +1769,7 @@ render();
     if(!$("#scrim").hidden && $("#sheet").dataset.flask && !$("#sheet").contains(document.activeElement)) showCabinet($("#sheet").dataset.flask);
     for(const c of state.custom) state.cats[key(c.navn)]=c.kat;
     state.loaded.p=true; render();
+    if(sheetOpen() && $("#sheet").dataset.id && !$("#rform")){const sc=$("#sheet").scrollTop;showRecipe($("#sheet").dataset.id);$("#sheet").scrollTop=sc}
   },()=>{});
 })();
 </script>
