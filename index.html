@@ -804,7 +804,7 @@ function cardHTML(r){
     const tags=[r.eksempel?"Eksempel":"",r.provd===false?"Ikke prøvd":""].filter(Boolean);
     const eyebrow=[base, state.group!=="familie"&&r.familie?r.familie:"", state.group!=="servering"&&r.servering?r.servering:""].filter(Boolean).join(" · ");
     return `<div class="drink has-img" data-id="${esc(r.id)}" role="button" tabindex="0" aria-label="${esc(r.navn)}">
-      ${r.bilde?`<div class="thumb fr"><img class="fg" src="${esc(r.bilde)}" alt="" loading="lazy" data-box="${esc(boxAttr(r))}" data-fill=".9" data-arch="1"></div>`:`<div class="thumb tegnet">${drinkArt(r)}</div>`}
+      ${r.bilde?`<div class="thumb fr"><img class="fg" src="${esc(r.bilde)}" alt="" loading="lazy" data-box="${esc(boxAttr(r))}" data-fill=".9" data-arch="${esc(JSON.stringify(r.ramme||{}))}"></div>`:`<div class="thumb tegnet">${drinkArt(r)}</div>`}
       <div class="head">${eyebrow?`<div class="base">${esc(eyebrow)}</div>`:""}<h3>${delNavn(r.navn)}</h3></div>
       <button class="star" data-fav="${esc(r.id)}" aria-pressed="${!!r.favoritt}" aria-label="${r.favoritt?"Fjern fra favoritter":"Legg til i favoritter"}">★</button>
       <p class="ing">${esc(required(r).map(i=>i.navn).join(" · "))}</p>
@@ -839,7 +839,7 @@ function renderMenu(){
     const pill = miss.length===0 ? `<span class="pill ok">Kan lages</span>` : miss.length===1 ? `<span class="pill warn">Mangler ${esc(miss[0].navn)}</span>` : `<span class="pill no">Mangler ${miss.length}</span>`;
     const tags=[r.eksempel?"Eksempel":"",r.provd===false?"Ikke prøvd":""].filter(Boolean);
     return `<div class="drink${r.bilde?" has-img":""}" data-id="${esc(r.id)}" role="button" tabindex="0" aria-label="${esc(r.navn)}">
-      ${r.bilde?`<div class="thumb fr"><img class="fg" src="${esc(r.bilde)}" alt="" loading="lazy" data-box="${esc(boxAttr(r))}" data-fill=".9" data-arch="1"></div>`:""}
+      ${r.bilde?`<div class="thumb fr"><img class="fg" src="${esc(r.bilde)}" alt="" loading="lazy" data-box="${esc(boxAttr(r))}" data-fill=".9" data-arch="${esc(JSON.stringify(r.ramme||{}))}"></div>`:""}
       <div class="top"><div>${base?`<div class="base">${esc(base)}</div>`:""}<h3>${esc(r.navn)}</h3></div><div class="right">${pill}<button class="star" data-fav="${esc(r.id)}" aria-pressed="${!!r.favoritt}" aria-label="${r.favoritt?"Fjern fra favoritter":"Legg til i favoritter"}">★</button></div></div>
       <p class="ing">${esc(required(r).map(i=>i.navn).join(" · "))}</p>
       ${tags.length?`<div style="display:flex;gap:6px">${tags.map(t=>`<span class="tagx">${t}</span>`).join("")}</div>`:""}
@@ -1049,6 +1049,7 @@ async function saveRecipe(e){
   if(old && old.eksempel) data.eksempel=false;
   if(old){ /* behold felt skjemaet ikke viser (familie, type, porsjonsvalg, bilder …) */
     const base={...old}; delete base.id; delete base.bilde; delete base.fokus;
+    if(data.bilde!==old.bilde) delete base.ramme; /* finjusteringen gjaldt det gamle bildet */
     let bilder=(old.bilder||[]).slice();
     if(old.bilde&&data.bilde&&data.bilde!==old.bilde) bilder.unshift({bilde:old.bilde,...(old.fokus?{fokus:old.fokus}:{})}); /* nytt bilde blir hovedbilde, det gamle beholdes */
     if(!data.bilde&&old.bilde&&bilder.length){const b=bilder.shift();data.bilde=b.bilde;if(b.fokus)data.fokus=b.fokus} /* fjernet hovedbilde: neste rykker opp */
@@ -1541,9 +1542,13 @@ function placeArch(img,Wf,Hf,r){
   let w=Math.min(.74*Wf/(x1-x0), .7*Hf*r/(y1-y0));
   while(w>minst&&topp(w*(x1-x0))+w/r*(y1-y0)>Hf-bunn) w*=.98;
   w=Math.max(w,minst);
-  const h=w/r, bh=h*(y1-y0), t=topp(w*(x1-x0)), ledig=Hf-bunn-t-bh;
-  const y=ledig>0?t+ledig*.5:Math.max(Math.min(t,Hf*.95-bh),(Hf-bh)/2);
-  const left=Math.min(0,Math.max(Wf-w,rad-w*(x0+x1)/2)), top=Math.min(0,Math.max(Hf-h,y-h*y0));
+  let h=w/r, bh=h*(y1-y0); const t=topp(w*(x1-x0)), ledig=Hf-bunn-t-bh;
+  let y=ledig>0?t+ledig*.5:Math.max(Math.min(t,Hf*.95-bh),(Hf-bh)/2);
+  let j={}; try{j=JSON.parse(img.dataset.arch)||{}}catch{} /* «ramme» på oppskriften: finjustering for hånd */
+  const midt=y+bh/2+(j.y||0)*Hf; w=Math.max(minst,w*(j.zoom||1)); h=w/r; y=midt-h*(y1-y0)/2;
+  const left=Math.min(0,Math.max(Wf-w,rad+(j.x||0)*Wf-w*(x0+x1)/2)), under=j.y<0?Math.min(Hf*.08,-j.y*Hf):0, top=Math.min(0,Math.max(Hf-h-under,y-h*y0));
+  let sp=img.parentElement.querySelector(".speil"); /* flyttes drinken opp forbi bildekanten, speiles kanten så rammen fortsatt er full */
+  if(top+h<Hf-.01){if(!sp){sp=img.cloneNode();sp.className="speil";img.after(sp)}sp.style.cssText=`position:absolute;max-width:none;height:auto;transform:scaleY(-1);width:${w/Wf*100}%;left:${left/Wf*100}%;top:${(top+h)/Hf*100-.3}%`}else sp?.remove();
   img.style.width=w/Wf*100+"%"; img.style.left=left/Wf*100+"%"; img.style.top=top/Hf*100+"%";
   return true;
 }

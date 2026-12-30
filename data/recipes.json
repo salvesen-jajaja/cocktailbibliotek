@@ -503,7 +503,10 @@
    "long",
    "built"
   ],
-  "teknikk": "Built"
+  "teknikk": "Built",
+  "ramme": {
+   "y": -0.05
+  }
  },
  "blabaerspokels": {
   "bilde": "images/0fffa1d59b5d55472a4ac64258b37a49.jpg",
@@ -578,7 +581,10 @@
    "frukt",
    "spicy"
   ],
-  "teknikk": "Shaken"
+  "teknikk": "Shaken",
+  "ramme": {
+   "y": 0.05
+  }
  },
  "booze-cruise": {
   "bilde": "images/b562bd9e40cd2e37712a06dba8961f91.jpg",
@@ -780,7 +786,10 @@
    "margarita",
    "frukt"
   ],
-  "teknikk": "Shaken"
+  "teknikk": "Shaken",
+  "ramme": {
+   "y": 0.05
+  }
  },
  "campari-gin-fizz": {
   "familie": "Fizz",
@@ -1110,7 +1119,10 @@
    "x1": 0.68,
    "y1": 0.84
   },
-  "favoritt": true
+  "favoritt": true,
+  "ramme": {
+   "y": 0.025
+  }
  },
  "daiquiri-light-rum": {
   "familie": "Daiquiri",
@@ -1165,6 +1177,9 @@
    "y0": 0.34,
    "x1": 0.745,
    "y1": 0.82
+  },
+  "ramme": {
+   "x": 0.07
   }
  },
  "dark-og-stormy": {
@@ -1834,7 +1849,10 @@
   "tags": [
    "shaken"
   ],
-  "teknikk": "Shaken"
+  "teknikk": "Shaken",
+  "ramme": {
+   "zoom": 1.12
+  }
  },
  "i-spilled-mango-on-my-linens": {
   "bilde": "images/d161151cc1ff23117099c2d94084ee70.jpg",
