@@ -311,6 +311,7 @@ html,body{overflow-x:clip;overscroll-behavior-x:none}
 .pmhar{color:var(--muted);border:1px dashed var(--line)}
 .pmuk{display:flex;flex-wrap:wrap;gap:6px;align-items:center;color:var(--muted);font-size:.92rem}
 .pmuk .chip{color:var(--ink)}
+.toast{width:max-content;max-width:calc(100vw - 32px);text-align:center;border-radius:22px}
 /* Nummererte steg i oppskriften */
 .numbered{list-style:none;counter-reset:n;margin:0;padding:0;display:grid;gap:10px;max-width:65ch}
 .numbered li{counter-increment:n;display:grid;grid-template-columns:1.5em minmax(0,1fr);align-items:baseline;overflow-wrap:anywhere}
@@ -483,7 +484,7 @@ const $ = s => document.querySelector(s);
 const key = s => String(s||"").trim().toLowerCase();
 const esc = s => String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const fmt = n => { if(n===""||n==null||isNaN(n)) return ""; const r=Math.round(n*4)/4; return String(r).replace(".",","); };
-function toast(t){const el=$("#toast");el.textContent=t;el.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>el.hidden=true,2200)}
+function toast(t){const el=$("#toast");el.textContent=t;el.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>el.hidden=true,t.length>40?4500:2200)}
 
 /* ---------- derived data ---------- */
 function required(r){return (r.ingredienser||[]).filter(i=>!i.valgfri && i.navn)}
@@ -842,12 +843,12 @@ function pantrySwap(ord,ny){
 function addMany(){
   const cat=catalog(), list=pantryList(cat); if(!list) return;
   const nye=[...new Set(list.filter(x=>x.k&&!state.have.has(x.k)).map(x=>x.k))]; if(!nye.length) return;
-  const klare=()=>state.recipes.filter(r=>!missing(r).length).length, for_=klare();
-  nye.forEach(k=>state.have.add(k)); const flere=klare()-for_;
+  const for_=readyIds();
+  nye.forEach(k=>state.have.add(k));
   const rest=list.filter(x=>!x.k).map(x=>x.ord);
   state.pq=rest.length?rest.join(", ")+(rest.length===1?",":""):""; $("#pq").value=state.pq;
   queuePantry(); render();
-  toast(`${nye.length===1?cat.get(nye[0]).navn:nye.length+" varer"} lagt til${flere>0?` · ${flere} ${flere===1?"ny drink":"nye drinker"} kan lages`:""}`);
+  toast(`${nye.length===1?cat.get(nye[0]).navn:nye.length+" varer"} lagt til${(t=>t?". "+t:"")(unlocked(for_))}`);
 }
 function renderPantry(){
   const cat=catalog(); const pq=key(state.pq); const flere=pantryList(cat), treff=flere&&new Set(flere.map(x=>x.k).filter(Boolean)), ukjent=flere?flere.filter(x=>!x.k).map(x=>foldTxt(x.ord)):[];
@@ -866,6 +867,14 @@ function renderPantry(){
   $("#shelf").innerHTML=groups.map(([c,items])=>`<div><h3>${c}</h3><div class="bottles">${items.map(([k,v])=>(()=>{const n=flasksWithSub(k).length;return `<button class="bottle${n?" has-fl":""}" data-k="${esc(k)}" aria-pressed="${state.have.has(k)}" ${n?`aria-haspopup="dialog" title="Vis flaskene"`:""}>${esc(v.navn)}${n?`<span class="fl">${n} fl.</span>`:(v.uses?`<span class="use">${v.uses}</span>`:"")}</button>`})()).join("")}</div></div>`).join("") || `<p class="muted">Ingen ingredienser matcher søket.</p>`;
 }
 let pTimer=null, pWriting=false, pDirty=false;
+/* Hvilke drinker ble mulige? Kall readyIds() før endringen og unlocked() etter. */
+const readyIds=()=>new Set(state.recipes.filter(r=>!missing(r).length).map(r=>r.id));
+function unlocked(before){
+  const n=state.recipes.filter(r=>!before.has(r.id)&&!missing(r).length).map(r=>r.navn).sort((a,b)=>a.localeCompare(b,"nb"));
+  if(!n.length) return "";
+  const vis=n.length>3?[...n.slice(0,2),`${n.length-2} til`]:n;
+  return "Nå kan du lage "+(vis.length>1?vis.slice(0,-1).join(", ")+" og "+vis.at(-1):vis[0]);
+}
 function queuePantry(){pDirty=true;clearTimeout(pTimer);pTimer=setTimeout(flushPantry,600)}
 async function flushPantry(){
   if(!pantryRef||pWriting||!pDirty) return; pWriting=true; pDirty=false;
@@ -1091,7 +1100,7 @@ $("#sheet").addEventListener("click",e=>{
     const raw=rawFor(k);
     if(state.have.has(k)){state.have.delete(k);toast(raw?`Fjernet, men du har fortsatt ${raw}`:"Fjernet fra pantry")}
     else if(raw){toast(`Du har ${raw}. Er det tomt, fjern det i pantry.`);return}
-    else{state.have.add(k);toast("Registrert i pantry")}
+    else{const for_=readyIds();state.have.add(k);toast(unlocked(for_)||"Registrert i pantry")}
     queuePantry();renderMenu();showRecipe(rid);$("#sheet").scrollTop=sc;return}
   const dot=e.target.closest("[data-dot]");
   if(dot){const k=dot.dataset.dot, navn=dot.dataset.navn, rid=$("#sheet").dataset.id, r=state.recipes.find(x=>x.id===rid);
@@ -1455,7 +1464,7 @@ $("#filters").addEventListener("click",e=>{const b=e.target.closest("[data-f]");
 $("#menu").addEventListener("keydown",e=>{if((e.key==="Enter"||e.key===" ")&&e.target.classList.contains("drink")){e.preventDefault();e.target.click()}});
 $("#menu").addEventListener("click",e=>{const st=e.target.closest(".star");if(st){toggleFav(st.dataset.fav);return}const b=e.target.closest(".drink");if(b){deck=deckFromCard(b);const r=state.recipes.find(x=>x.id===b.dataset.id);serv=1;showRecipe(b.dataset.id)}});
 $("#new").onclick=()=>showForm(null);
-$("#shelf").addEventListener("click",e=>{const b=e.target.closest(".bottle");if(!b)return;const k=b.dataset.k;if(flasksWithSub(k).length){showCabinet(k);return}state.have.has(k)?state.have.delete(k):state.have.add(k);b.setAttribute("aria-pressed",state.have.has(k));queuePantry();renderMenu();
+$("#shelf").addEventListener("click",e=>{const b=e.target.closest(".bottle");if(!b)return;const k=b.dataset.k;if(flasksWithSub(k).length){showCabinet(k);return}const for_=readyIds();if(state.have.has(k))state.have.delete(k);else{state.have.add(k);const t=unlocked(for_);if(t)toast(t)}b.setAttribute("aria-pressed",state.have.has(k));queuePantry();renderMenu();
   $("#pan-sum").textContent=`${state.have.size} ingredienser · ${state.recipes.filter(r=>missing(r).length===0).length} drinker klare`;
   clearTimeout(renderPantry.t);renderPantry.t=setTimeout(()=>{const y=window.scrollY;renderPantry();window.scrollTo(0,y)},900)});
 $("#add-cat").innerHTML=CATS.map(c=>`<option>${c}</option>`).join("");
