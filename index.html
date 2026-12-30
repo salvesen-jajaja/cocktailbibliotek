@@ -402,6 +402,15 @@ html,body{overflow-x:clip;overscroll-behavior-x:none}
 .headbtns .makebtn{margin-top:0}
 .sharebtn{display:grid;place-items:center;width:44px;height:44px;flex:none;padding:0;background:none;border:1px solid currentColor;border-radius:50%;color:var(--marble-ink);opacity:.85;cursor:pointer}
 .sharebtn svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.sheet-body > div:has(> .logg){min-width:0}
+.logg{display:flex;align-items:flex-start;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}
+.logg::-webkit-scrollbar{display:none}
+.logg article{flex:0 0 min(78%,300px);scroll-snap-align:start;background:var(--surface);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.logg.en article{flex-basis:min(100%,340px)}
+.logg .t{display:grid;gap:4px;padding:11px 13px 13px;overflow-wrap:anywhere}
+.logg time{font-family:var(--f-mono);font-size:.74rem;color:var(--muted)}
+.logg b{font-weight:500}
+.logg p{margin:0;font-size:.94rem;color:var(--muted)}
 </style>
 
 <header class="counter">
@@ -731,6 +740,7 @@ function showRecipe(id){
       ${r.metode?`<div><p class="label">Slik gjør du</p>${(t=>t.length>1?`<ol class="numbered">${t.map(x=>`<li>${esc(x)}</li>`).join("")}</ol>`:`<p class="method">${esc(t[0]||r.metode)}</p>`)(stepsOf(r))}</div>`:`<p class="note" style="margin:0">Ingen fremgangsmåte notert.</p>`}
       ${facts.length?`<div class="facts">${facts.map(([k,v])=>`<div class="fact"><b>${k}</b>${esc(v)}</div>`).join("")}</div>`:""}
       ${r.notater?`<div><p class="label">Notater</p><p class="method">${esc(r.notater)}</p></div>`:""}
+      ${loggHTML(r)}
       <div class="actions">
         <button class="btn ghost danger" data-act="del" data-id="${esc(r.id)}">Slett</button>
         <button class="btn" data-act="edit" data-id="${esc(r.id)}">Rediger</button>
@@ -1586,6 +1596,12 @@ const gallery=r=>r.bilde?[{bilde:r.bilde,fokus:r.fokus},...(r.bilder||[]).filter
    Bildene til alle variantene ligger i samme galleri; sveiper du til en annen variant, bytter oppskriften under. */
 const variantsOf=r=>r.variantgruppe?state.recipes.filter(x=>x.variantgruppe===r.variantgruppe).sort((a,b)=>(a.variantnr||99)-(b.variantnr||99)||a.navn.localeCompare(b.navn,"nb")):[];
 const vLabel=v=>v.variant||v.navn;
+/* Logg: hver gang drinken er laget. Legges inn av Claude i feltet «logg» (se CLAUDE.md); appen bare viser den. */
+const loggDato=d=>{const m=/^(\d{4})-(\d\d)-(\d\d)$/.exec(d||"");return m?new Date(+m[1],m[2]-1,+m[3]).toLocaleDateString("nb-NO",{day:"numeric",month:"long",year:"numeric"}):(d||"")};
+function loggHTML(r){
+  const l=(r.logg||[]).filter(Boolean).slice().sort((a,b)=>String(b.dato||"").localeCompare(String(a.dato||""))); if(!l.length) return "";
+  return `<div><p class="label">${l.length===1?"Laget 1 gang":`Laget ${l.length} ganger`}</p><div class="logg${l.length===1?" en":""}" tabindex="0" role="group" aria-label="Gangene du har laget ${esc(r.navn)}">${l.map(x=>`<article>${x.bilde?`<div class="hero fr"><img class="bgblur" src="${esc(x.bilde)}" alt="" aria-hidden="true" loading="lazy"><img class="fg" src="${esc(x.bilde)}" alt="${esc(r.navn)}, ${esc(loggDato(x.dato))}" data-box="${esc(boxAttr(x))}" data-fill=".8"></div>`:""}<div class="t"><time>${esc(loggDato(x.dato))}</time>${x.endring?`<b>${esc(x.endring)}</b>`:""}${x.notat?`<p>${esc(x.notat)}</p>`:""}</div></article>`).join("")}</div></div>`;
+}
 function galleryHTML(r){
   const vs=variantsOf(r);
   if(vs.length>1){
@@ -1661,7 +1677,7 @@ document.addEventListener("keydown",e=>{if($("#scrim").hidden||!deck||!$(".deck"
 (()=>{ /* sveip */
   const sh=$("#sheet"); let t=null;
   sh.addEventListener("touchstart",e=>{
-    if(!deck||!$(".deck")||e.touches.length!==1||e.target.closest("input,textarea,select,svg[data-btl],.gal,.vbar")) {t=null;return}
+    if(!deck||!$(".deck")||e.touches.length!==1||e.target.closest("input,textarea,select,svg[data-btl],.gal,.vbar,.logg")) {t=null;return}
     const p=e.touches[0]; t={x:p.clientX,y:p.clientY,dx:0,lock:null,t0:Date.now()};
   },{passive:true});
   sh.addEventListener("touchmove",e=>{

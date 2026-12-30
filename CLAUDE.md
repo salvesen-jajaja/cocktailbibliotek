@@ -27,6 +27,14 @@ Appen er en statisk PWA på GitHub Pages (`index.html` + `store.js` + `sw.js`). 
 - Flere bilder av samme oppskrift: `bilde` + `fokus` er hovedbildet, eldre bilder i `bilder: [{bilde, fokus}]`.
 - Pantry: gamle navn slås sammen via `PANTRY_ALIAS` i index.html. Flasker i barskapet har `profil` målt fra produktbilde; to flasker av samme produkt = to oppføringer (åpnet/uåpnet).
 
+## Logg over gangene en drink er laget
+Når brukeren forteller Claude at en drink er laget (ofte med et bilde), legges det i feltet `logg` på oppskriften. Appen viser loggen nederst i oppskriften, nyeste først, men har ingen knapp for å legge til.
+- `logg`: `[{dato, bilde?, fokus?, endring?, notat?}]`. `dato` er `ÅÅÅÅ-MM-DD` (dagen drinken ble laget; i dag hvis brukeren ikke sier noe annet).
+- `endring`: hva som var annerledes enn oppskriften, kort («20 ml limejuice i stedet for 30»). `notat`: hva brukeren syntes. Bare det brukeren har sagt; utelat felt som mangler.
+- Bildet lagres som `images/logg-<id>-<dato>.jpg` (maks ~900 px, kvalitet ~80, uten EXIF/GPS), med `fokus` som for andre bilder. Hovedbildet i `bilde` endres ikke, med mindre oppskriften mangler bilde eller brukeren ber om det.
+- Selve oppskriften endres ikke av en logg. Sett `provd: true`.
+- Repoet er offentlig: ikke skriv navn på gjester eller andre private ting i loggen uten at brukeren ber om det.
+
 ## Bilder («rydd i bildene»)
 Bilder brukeren legger til i appen havner som `images/app-*.jpg` uten `fokus`. Når brukeren ber om opprydding:
 1. Se på hvert bilde som mangler `fokus` (eller har dårlig utsnitt).
