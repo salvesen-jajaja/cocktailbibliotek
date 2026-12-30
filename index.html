@@ -725,8 +725,8 @@ const GROUPS={
   servering:{navn:"Servering",felt:"servering",orden:["Served up","On the rocks","Long"],
     beskr:{"Served up":"Silt uten is, i coupe, stettglass eller kjølt lavt glass","On the rocks":"Over is i lavt glass","Long":"Høyt glass, toppet med mixer"}},
   sprit:{navn:"Sprit",felt:null,orden:[],beskr:{"Mocktails":"Alkoholfrie drinker"}},
-  teknikk:{navn:"Teknikk",felt:"teknikk",orden:["Shaken","Stirred","Built","Blended"],
-    beskr:{"Shaken":"Ristes med is","Stirred":"Røres med is i blandeglass eller i glasset","Built":"Bygges rett i glasset","Blended":"Piskes eller kjøres i blender"}},
+  teknikk:{navn:"Teknikk",felt:"teknikk",orden:["Shaken","Stirred","Built","Blended","Sifon"],
+    beskr:{"Shaken":"Ristes med is","Stirred":"Røres med is i blandeglass eller i glasset","Built":"Bygges rett i glasset","Blended":"Piskes eller kjøres i blender","Sifon":"Lages med trykk i iSi-sifon"}},
   samling:{navn:"Samling",felt:"samlinger",orden:["3-ingredient drinks"],beskr:{"3-ingredient drinks":"Klassikere med tre hovedingredienser"}},
   ingen:{navn:"Ingen",felt:null,orden:[],beskr:{}}
 };
@@ -883,7 +883,8 @@ const TEK_IKON={
   Shaken:`<path d="M6.2 7.6L7.6 18h4.8l1.4-10.4M5.8 7.6h8.4L12.6 4.4H7.4ZM8.6 4.4V2h2.8v2.4"/>`,
   Stirred:`<path d="M4.4 6.4L5.2 18h9.6l.8-11.6ZM5 11h10M9.4 15.2L13.6 1.6"/>`,
   Built:`<path d="M5 3l1 15h8l1-15M5.4 8.4h9.2M7.6 11h4v4h-4Z"/>`,
-  Blended:`<path d="M5.6 2.4l1.2 9.8h6.4l1.2-9.8ZM6.4 12.2L5.4 18h9.2l-1-5.8M10 5v4M8 7h4"/>`};
+  Blended:`<path d="M5.6 2.4l1.2 9.8h6.4l1.2-9.8ZM6.4 12.2L5.4 18h9.2l-1-5.8M10 5v4M8 7h4"/>`,
+  Sifon:`<path d="M6 18V10.4C6 8.4 7.4 7.8 7.4 6.2h5.2c0 1.6 1.4 2.2 1.4 4.2V18ZM7.4 6.2V3.6h5.2v2.6M7.4 4.6H3.6v2.6M12.6 4.2l3.6 1.6"/>`};
 function kortLinje(r){
   const navn=kortNavn(r)[0], f={Komponenter:"Komponent",Infusjoner:"Infusjon"}[r.familie]||r.rot||"";
   const d=[f&&!key(navn).includes(key(f))?`<span>${esc(f)}</span>`:"",r.teknikk?`<span class="tek"><svg viewBox="0 0 20 20" aria-hidden="true">${TEK_IKON[r.teknikk]||""}</svg>${esc(r.teknikk)}</span>`:""].filter(Boolean);
