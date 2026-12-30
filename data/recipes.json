@@ -2011,74 +2011,67 @@
   "rot": "Flip"
  },
  "mango-furioso": {
-  "bilde": "images/81b503c6109586589c955acf699d9871.jpg",
   "familie": "Margarita",
-  "fokus": {
-   "x0": 0.16,
-   "x1": 0.93,
-   "y0": 0.38,
-   "y1": 0.85
-  },
   "garnityr": "Chili",
   "glass": "",
   "ingredienser": [
    {
+    "navn": "Tequila",
+    "mengde": 90,
     "enhet": "ml",
     "kat": "Brennevin",
-    "mengde": 90,
-    "navn": "Tequila",
     "valgfri": false
    },
    {
+    "navn": "Mango",
+    "mengde": 160,
     "enhet": "ml",
     "kat": "Frukt & juice",
-    "mengde": 160,
-    "merke": "blendet",
-    "navn": "Mango",
-    "valgfri": false
+    "valgfri": false,
+    "merke": "blendet"
    },
    {
+    "navn": "Dry Curaçao",
+    "mengde": 30,
     "enhet": "ml",
     "kat": "Likør",
-    "mengde": 30,
-    "navn": "Dry Curaçao",
     "valgfri": false,
     "forslag": "Cointreau / Triple Sec"
    },
    {
+    "navn": "Agavesirup",
+    "mengde": 30,
     "enhet": "ml",
     "kat": "Sirup",
-    "mengde": 30,
-    "navn": "Agavesirup",
     "valgfri": false,
     "merke": "1:1"
    },
    {
+    "navn": "Limejuice",
+    "mengde": 30,
     "enhet": "ml",
     "kat": "Frukt & juice",
-    "mengde": 30,
-    "navn": "Limejuice",
     "valgfri": false
    },
    {
+    "navn": "Chili",
+    "mengde": "litt",
     "enhet": "",
     "kat": "Frukt & juice",
-    "mengde": "litt",
-    "navn": "Chili",
     "valgfri": false
    },
    {
+    "navn": "80/20 Saline Solution",
+    "mengde": 6,
     "enhet": "drp",
     "kat": "Annet",
-    "mengde": 6,
-    "navn": "80/20 Saline Solution",
     "valgfri": false
    }
   ],
   "kilde": "Margarita Nights (Apple Notater)",
   "metode": "Blend mangoen glatt.\nMuddle chilien lett i shakeren.\nHa i resten og is, og shake.\nDouble strain i glasset og pynt med chili.",
   "navn": "Mango Furioso",
-  "notater": "Mengdene er for to drinker.",
+  "notater": "Christer og jeg lagde to.",
   "provd": true,
   "servering": "Served up",
   "tags": [
@@ -2090,7 +2083,16 @@
   "variantgruppe": "Margarita",
   "variant": "Mango Furioso",
   "variantnr": 7,
-  "rot": "Sidecar"
+  "rot": "Sidecar",
+  "samlinger": [],
+  "bilde": "images/81b503c6109586589c955acf699d9871.jpg",
+  "fokus": {
+   "x0": 0.16,
+   "x1": 0.93,
+   "y0": 0.38,
+   "y1": 0.85
+  },
+  "oppdatert": "2026-12-30T22:02:10.035Z"
  },
  "mangorita": {
   "bilde": "images/2ec4fd4717b36af44fb0b68de154f15a.jpg",
