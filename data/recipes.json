@@ -3565,5 +3565,93 @@
    "tropisk",
    "kokos"
   ]
+ },
+ "ingefaersirup-oleo-saccharum": {
+  "bilde": "images/ingefaersirup.jpg",
+  "fokus": {
+   "x0": 0.225,
+   "x1": 0.426,
+   "y0": 0.291,
+   "y1": 0.842
+  },
+  "familie": "Komponenter",
+  "garnityr": "",
+  "glass": "",
+  "kilde": "Lagt inn 30.12.2026",
+  "provd": true,
+  "samlinger": [],
+  "servering": "",
+  "variantgruppe": "Ingefærsirup",
+  "navn": "Ingefærsirup (Oleo Saccharum)",
+  "variant": "Oleo Saccharum",
+  "variantnr": 1,
+  "tags": [
+   "ingefær",
+   "mild"
+  ],
+  "ingredienser": [
+   {
+    "enhet": "g",
+    "kat": "Frukt & juice",
+    "mengde": 50,
+    "navn": "Ingefær",
+    "valgfri": false,
+    "merke": "grovt hakket"
+   },
+   {
+    "enhet": "g",
+    "kat": "Annet",
+    "mengde": 50,
+    "navn": "Sukker",
+    "valgfri": false
+   }
+  ],
+  "metode": "Bland ingefær og sukker i en boks eller pose, og trykk litt på ingefæren.\nLa det stå til sukkeret har trukket ut saften og blitt til sirup, gjerne over natten. Rør om innimellom.\nSil og press ut det siste.",
+  "notater": "Mild: god ingefærsmak, ikke spicy.\nSukkeret trekker saften ut av ingefæren, uten vann og varme.\nFlasken til venstre på bildet."
+ },
+ "ingefaersirup-ingefaerjuice": {
+  "bilde": "images/ingefaersirup.jpg",
+  "fokus": {
+   "x0": 0.459,
+   "x1": 0.794,
+   "y0": 0.158,
+   "y1": 0.856
+  },
+  "familie": "Komponenter",
+  "garnityr": "",
+  "glass": "",
+  "kilde": "Lagt inn 30.12.2026",
+  "provd": true,
+  "samlinger": [],
+  "servering": "",
+  "variantgruppe": "Ingefærsirup",
+  "navn": "Ingefærsirup (Ingefærjuice)",
+  "variant": "Ingefærjuice",
+  "variantnr": 2,
+  "tags": [
+   "ingefær",
+   "spicy",
+   "sterk"
+  ],
+  "ingredienser": [
+   {
+    "enhet": "ml",
+    "kat": "Frukt & juice",
+    "mengde": 30,
+    "navn": "Ingefærjuice",
+    "valgfri": false,
+    "merke": "revet og presset"
+   },
+   {
+    "enhet": "g",
+    "kat": "Sirup",
+    "mengde": 100,
+    "navn": "Sukkerlake",
+    "valgfri": false,
+    "merke": "2:1"
+   }
+  ],
+  "metode": "Riv ingefæren og press ut saften.\nRør saften inn i sukkerlaken.",
+  "notater": "Spicy: mye sterkere enn Oleo Saccharum-varianten.\n22 ml i en drink ble ginger forward.\nFlasken til høyre på bildet."
  }
 }
