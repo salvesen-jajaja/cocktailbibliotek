@@ -45,7 +45,7 @@ Bilder brukeren legger til i appen havner som `images/app-*.jpg` uten `fokus`. N
 
 Barskap-flasker kan få `profil` (`{kork, pts:[[y,w]…]}`) laget fra et bilde av flasken – samme metode som i den gamle Claude-versjonen.
 
-Drinker uten bilde får en illustrasjon som appen tegner fra oppskriften (`drinkArt` i index.html): vintage menytegning i én farge, med glass fra `glass`/`servering` og pynt fra `garnityr` (det første forslaget) og ingrediensene. Pynt skal sitte riktig: skiver og chili på kanten, twist liggende over kanten, urter og spyd nedi drinken. Isen flyter ikke: én stor isbit står på bunnen i Rocks, og isbitene er stablet fra bunnen i Highball. Blir en tegning feil, rett helst `glass` eller `garnityr` på oppskriften. Den forsvinner når drinken får `bilde`.
+Drinker uten bilde får en illustrasjon som appen tegner fra oppskriften (`drinkArt` i index.html): vintage menytegning i én farge, med glass fra `glass`/`servering` og pynt fra `garnityr` (det første forslaget) og ingrediensene. Pynt skal sitte riktig: skiver og chili på kanten, twist som slank spiral liggende over kanten, urter og spyd nedi drinken. Isen flyter ikke: én stor isbit står på bunnen i Rocks, og isbitene er stablet fra bunnen i Highball. Blir en tegning feil, rett helst `glass` eller `garnityr` på oppskriften. Den forsvinner når drinken får `bilde`.
 
 ## Endre appen
 - `index.html` inneholder all CSS og app-logikk. `store.js` etterligner db-APIet fra Claude-artefakten (`db.collection/doc`, `onSnapshot`, `set`, `update`, `delete`, `assets.upload`).
