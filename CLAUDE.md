@@ -65,3 +65,4 @@ Bilde til venstre. Over navnet: spriten (eller varianten). Under: «rot · tekni
 - `index.html` inneholder all CSS og app-logikk. `store.js` etterligner db-APIet fra Claude-artefakten (`db.collection/doc`, `onSnapshot`, `set`, `update`, `delete`, `assets.upload`).
 - Øk `CACHE`-navnet i `sw.js` når skallet endres, så telefoner får ny versjon.
 - Test mobilvisning (375 og 320 px bredde): ingen sidelengs scrolling.
+- iPhone: linjer nederst i arket (`.deck`, `.velgfot`) har selv luft til hjemstreken; arket skal da ikke ha `padding-bottom`. Bunnmenyen skjules mens man skriver, og et felt med fokus skal ikke skjules før tastaturet er på vei ned (iOS 26-feil med faste elementer).

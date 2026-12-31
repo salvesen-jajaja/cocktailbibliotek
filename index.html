@@ -84,7 +84,9 @@ main .wrap{padding-block:20px 64px}
 /* ---------- sheet ---------- */
 .scrim{position:fixed;inset:0;background:rgba(5,15,18,.55);z-index:20;display:flex;justify-content:center;align-items:flex-end;padding-top:env(safe-area-inset-top,0px)}
 @media (min-width:700px){.scrim{align-items:center;padding:24px}}
-.sheet{background:var(--bg);width:100%;max-width:640px;max-height:92vh;overflow:auto;border-radius:20px 20px 0 0;padding-bottom:env(safe-area-inset-bottom,0px)}
+.sheet{background:var(--bg);width:100%;max-width:640px;max-height:92vh;overflow:auto;border-radius:20px 20px 0 0}
+/* Luft over hjemstreken. Ikke på ark med en linje nederst: da ville linjen svevd like høyt over kanten. */
+.sheet:not(:has(> .deck,> .velgfot)){padding-bottom:env(safe-area-inset-bottom,0px)}
 @media (min-width:700px){.sheet{border-radius:20px}}
 .sheet-head{position:relative;padding:22px max(20px,env(safe-area-inset-left,0px)) 18px max(20px,env(safe-area-inset-right,0px))}
 .sheet-head.marble{background-color:var(--marble);color:var(--marble-ink);border-bottom:3px solid var(--brass)}
@@ -413,6 +415,7 @@ html,body{overflow-x:clip;overscroll-behavior-x:none}
 @media (max-width:640px){
   .counter .wrap{padding-bottom:16px}
   .tabs{position:fixed;left:0;right:0;bottom:0;z-index:10;gap:0;background:var(--surface);border-top:1px solid var(--brass-soft);padding:0 env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px)}
+  .skriver .tabs{display:none}
   .tab{position:relative;flex:1 1 0;min-width:0;display:grid;justify-items:center;gap:3px;padding:9px 4px 8px;border-radius:0;color:var(--muted);opacity:1;letter-spacing:.02em;text-transform:none;font-size:.78rem}
   .tab svg{display:block;width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linejoin:round;stroke-linecap:round}
   .tab[aria-selected="true"]{background:none;color:var(--ink)}
@@ -1056,7 +1059,7 @@ $("#sheet").addEventListener("input",e=>{if(e.target.closest("#rform,#fl-edit-fo
 $("#sheet").addEventListener("click",e=>{if(e.target.closest("[data-act=rmrow],[data-act=rmimg]"))dirty=true});
 function openSheet(html){dirty=false;markSheet();wake(false);$("#sheet").dataset.make="";$("#sheet").innerHTML=html;$("#scrim").hidden=false;document.body.style.overflow="hidden";const f=$("#sheet").querySelector("[autofocus]");if(f)f.focus()}
 function closeSheet(){const apent=sheetOpen();hideSheet();wantPush=false;if(apent&&history.state?.ark&&!skipPop){skipPop=true;history.back()}}
-function hideSheet(){dirty=false;deck=null;wake(false);made={id:null,done:new Set()};$("#sheet").dataset.make="";$("#sheet").style.transform="";$("#sheet").style.opacity="";$("#scrim").hidden=true;$("#sheet").innerHTML="";$("#sheet").dataset.flask="";document.body.style.overflow=""}
+function hideSheet(){if($("#sheet").contains(document.activeElement))document.activeElement.blur();dirty=false;deck=null;wake(false);made={id:null,done:new Set()};$("#sheet").dataset.make="";$("#sheet").style.transform="";$("#sheet").style.opacity="";$("#scrim").hidden=true;$("#sheet").innerHTML="";$("#sheet").dataset.flask="";document.body.style.overflow=""}
 /* Lenke til én oppskrift: …/#drink=<id> */
 async function shareDrink(id){
   const r=state.recipes.find(x=>x.id===id); if(!r) return;
@@ -1925,10 +1928,38 @@ $("#tab-shop").onclick=()=>goTab("shop");
 /* På mobil er søket en liten knapp som åpner feltet. Tomt felt lukkes når du går ut av det. */
 function visSok(pa){$(".toolbar").classList.toggle("sok",pa);$("#sokbtn").setAttribute("aria-expanded",pa);$("#sokbtn").setAttribute("aria-label",pa?"Lukk søket":"Søk")}
 $("#sokbtn").addEventListener("mousedown",e=>e.preventDefault());
-$("#sokbtn").addEventListener("click",()=>{const apen=$(".toolbar").classList.contains("sok");visSok(!apen);
-  if(!apen){$("#q").focus();return}
-  $("#q").blur();if(state.q){$("#q").value="";state.q="";renderMenu()}});
-$("#q").addEventListener("blur",()=>{if(!$("#q").value)visSok(false)});
+$("#sokbtn").addEventListener("click",()=>{const apen=$(".toolbar").classList.contains("sok");
+  if(!apen){visSok(true);$("#q").focus();return}
+  if(state.q){$("#q").value="";state.q="";renderMenu()}$("#q").blur();lukkSok()});
+/* Feltet skjules først når tastaturet er på vei ned. Forsvinner det mens det har fokus, kan iPhone la bunnmenyen bli stående midt på skjermen. */
+const lukkSok=()=>setTimeout(()=>{if(!$("#q").value&&document.activeElement!==$("#q"))visSok(false)},250);
+$("#q").addEventListener("blur",lukkSok);
+
+/* ---------- bunnmenyen og tastaturet på iPhone ----------
+   iOS 26 kan plassere faste elementer som om tastaturet fortsatt er oppe (WebKit 297779). Menyen tas derfor bort mens
+   man skriver og settes inn på nytt etterpå. Står den likevel for høyt, flyttes den ned til kanten. */
+(()=>{
+  if(!matchMedia("(pointer:coarse)").matches) return;
+  const rot=document.documentElement, bar=$(".tabs"), vv=window.visualViewport;
+  const felt=e=>e&&e.matches?.("textarea,input:not([type=checkbox],[type=radio],[type=file],[type=hidden],[type=button],[type=submit])");
+  let full=innerHeight, bredde=innerWidth, t;
+  function rett(){
+    if(innerWidth!==bredde){bredde=innerWidth;full=innerHeight} /* skjermen er snudd */
+    full=Math.max(full,innerHeight);
+    bar.style.transform="";
+    if(rot.classList.contains("skriver")||getComputedStyle(bar).position!=="fixed"||(vv&&vv.scale>1.01)) return;
+    const mangler=full-(bar.getBoundingClientRect().bottom-(vv?vv.offsetTop:0));
+    if(mangler>120) bar.style.transform=`translateY(${Math.round(mangler)}px)`; /* mindre avvik er adresselinjen i Safari */
+  }
+  const snart=ms=>{clearTimeout(t);t=setTimeout(rett,ms)};
+  document.addEventListener("focusin",e=>{if(felt(e.target))rot.classList.add("skriver")});
+  function ferdig(){setTimeout(()=>{if(felt(document.activeElement))return;rot.classList.remove("skriver");rett();snart(500)},300)}
+  document.addEventListener("focusout",ferdig);
+  new MutationObserver(()=>{if(rot.classList.contains("skriver")&&!felt(document.activeElement))ferdig()}).observe($("#sheet"),{childList:true}); /* arket ble lukket mens man skrev */
+  vv?.addEventListener("resize",()=>snart(150)); vv?.addEventListener("scroll",()=>snart(150));
+  addEventListener("scroll",()=>snart(150),{passive:true}); addEventListener("pageshow",()=>snart(50));
+  document.addEventListener("visibilitychange",()=>{if(!document.hidden)snart(100)});
+})();
 $("#q").addEventListener("input",e=>{state.q=e.target.value;renderMenu()});
 $("#pq").addEventListener("input",e=>{state.pq=e.target.value;renderPantry()});
 $("#pq").addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();addMany()}});
