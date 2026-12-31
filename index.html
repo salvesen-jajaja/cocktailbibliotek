@@ -826,20 +826,25 @@ function komponentArt(navn,ing){
     return s+dot(0,0,R*.05)};
   const svg=s=>`<svg class="art" viewBox="0 0 132 180" preserveAspectRatio="xMidYMax slice" aria-hidden="true">${s}</svg>`;
 
-  if(/kokos/.test(navn+" "+ing)&&!/skum/.test(navn)){ /* to halvdeler oppå hverandre: den øverste ligger på skrå over den nederste */
-    /* halv kokosnøtt med snittflaten i origo og skallet nedover. K = hvor mye av snittet som synes */
-    const halv=(R,K,lokk)=>{const d=R*sqrt(1-K*K);let s=l(P(lin(-.02,PI+.02,48).map(a=>[R*cos(a),R*sin(a)]),1),"f");
-      const q=(a,v)=>[R*cos(a)*cos(v),R*K*sin(a)*cos(v)+d*sin(v)];
-      for(let i=0;i<(lokk?210:130);i++){const a=lokk?rr(-.2,PI+.2):rr(.03,PI-.03),v=rr(.03,lokk?1.2:.8),z=q(a,v);if(lokk&&hypot(z[0]+3,z[1]-R*.68)<12.5)continue;s+=tap(lin(v,v+rr(.1,.2),4).map(t=>q(a,t)),(lokk?-1:1)*cos(a)>.3?rr(1.2,2):rr(.8,1.5))}
-      for(let i=0;i<34;i++){const a=PI*rr(.03,.97),L=rr(1.4,3.2);s+=l(`M${f(R*cos(a))} ${f(R*sin(a))}l${f(L*cos(a+.6))} ${f(L*sin(a+.6))}`,"h")}
-      if(lokk) s+=el(-8.5,R*.74,2.7,3,"p")+el(2,R*.76,2.7,3,"p")+el(-3,R*.55,2.5,2.9,"p");
-      s+=el(0,0,R,R*K,"p")+el(0,0,R*.91,R*K*(lokk?.72:.88),"fu");
-      if(lokk) return s+el(0,0,R*.66,R*K*.42,"under h");
-      for(let i=0;i<44;i++){const a=2*PI*i/44+rr(-.04,.04),u=rr(.8,.85);s+=tap([.9,.87,u].map(z=>[R*z*cos(a),R*K*z*sin(a)]),.9)}
-      const x=R*.67,y=R*K*.66,c=R*.03;s+=el(0,c,x,y,"f n");
-      for(let i=0;i<8;i++){const z=.93-i*.085;s+=tap(lin(PI*(.98+i*.02),PI*(1.72-i*.045),16).map(a=>[x*z*cos(a),c+y*z*sin(a)]),1.6-i*.11)}
-      return s+tap(lin(PI*.2,PI*.55,10).map(a=>[x*.8*cos(a),c+y*.8*sin(a)]),1.1)};
-    return svg(bord([[86,122,146],[34,104,149.5],[52,86,152.6]])+G(57,108,-8,1.02,halv(41,.62))+G(79,83,207,1.02,halv(38,.17,1)))}
+  if(/kokos/.test(navn+" "+ing)&&!/skum/.test(navn)){ /* hel kokosnøtt bak til venstre, halv foran til høyre, med blader. Plasseringen er etter Andreas sin referanse */
+    const haar=(q,n,a0,a1)=>{let s="";for(let i=0;i<n;i++){const a=rr(a0,a1),[x,y]=q(a),L=rr(2.2,5.5),b=a+rr(-.7,.7);s+=l(`M${f(x)} ${f(y)}q${f(L*.6*cos(a))} ${f(L*.6*sin(a))} ${f(L*cos(b))} ${f(L*sin(b))}`,"h")}return s};
+    /* hel nøtt: lange fibre fra ende til ende, tettest på skyggesiden */
+    const A=37,B=31.5;let nott=haar(a=>[A*cos(a),B*sin(a)],20,PI*.95,PI*1.75)+el(0,0,A,B,"f");
+    for(let k=0;k<17;k++){const v=-1.25+k*.157,y=x=>B*sin(v)*sqrt(max(0,1-(x/A)**2))+.7*sin(x*.35+k*2);let x=-A*rr(.8,.93);
+      while(x<A*.8){const L=rr(9,24)*(v>.3?1.15:.85),e=min(A*.92,x+L);nott+=tap(lin(x,e,8).map(z=>[z,y(z)]),v>.3?rr(1.3,2.1):rr(.8,1.4));x=e+(v>.3?rr(1.5,4):rr(3,10))}}
+    for(let i=0;i<60;i++){const v=rr(.15,1.3),x=rr(-.85,.8)*A,y=B*sin(v)*sqrt(1-(x/A)**2);nott+=tap([[x,y],[x+2,y+.2],[x+rr(3,5),y]],rr(.8,1.4))}
+    /* halv nøtt: snittflaten i origo, skallet nedover */
+    const R=35,K=.6,D=38,q=(a,v)=>[R*cos(a)*cos(v),R*K*sin(a)*cos(v)+(D*.86)*sin(v)], kant=a=>[R*cos(a),D*sin(a)];
+    let halv=haar(kant,22,-.02,PI*.3)+haar(kant,8,PI*.72,PI)+l(P(lin(-.02,PI+.02,48).map(kant),1),"f");
+    for(let i=0;i<150;i++){const a=rr(.04,PI-.04),v=rr(.03,.95);halv+=tap(lin(v,v+rr(.1,.26),5).map(t=>q(a+.03*sin(t*9+i),t)),a>PI*.62||v>.7?rr(1.2,2):rr(.8,1.4))}
+    halv+=el(0,0,R,R*K,"p")+el(0,-.4,R*.89,R*K*.86,"fu");
+    for(let i=0;i<46;i++){const a=2*PI*i/46+rr(-.05,.05),u=rr(.74,.83);halv+=tap([.88,.85,u].map(z=>[R*z*cos(a),R*K*z*.97*sin(a)-.4]),1)}
+    const hul=(z,a)=>{const w=1+.05*sin(3*a+.6)+.03*sin(5*a);return [R*.6*z*w*cos(a),R*K*.59*z*w*sin(a)-.6]};
+    halv+=l(P(lin(0,2*PI,40).map(a=>hul(1,a)),1),"f n");
+    for(let i=0;i<9;i++)halv+=tap(lin(PI*(.86+i*.03),PI*(1.6-i*.05),16).map(a=>hul(.93-i*.085,a)),1.7-i*.11);
+    halv+=tap(lin(PI*.12,PI*.5,10).map(a=>hul(.82,a)),1.1);
+    return svg(bord([[6,40,130],[14,52,134],[84,126,142],[70,122,146],[58,108,150]])+blad(61,68,70,50,9.5,-5)+G(46,97,-38,1,nott)
+      +blad(66,137,-120,31,6.5,4)+blad(62,127,-107,53,8.5,6)+G(85,105,14,1,halv))}
 
   if(/lemon|sitron/.test(navn)) /* hel sitron på skrå, med blader fra stilken */
     return svg(G(4,7,0,1,blad(83,59,-66,43,13.5,6)+blad(86,57,16,40,13,-5)+l("M80.5 64Q82 59 86.5 54","n")+G(62,101,118,1.22,frukt({L:41,R:26.5,b:.84,tut:.25,e:2.3,q:.6}))+beger(84.4,58.6,118)));
