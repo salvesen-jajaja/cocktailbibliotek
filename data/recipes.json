@@ -4026,5 +4026,56 @@
   "variantgruppe": "Pseudo Juice",
   "variant": "Lime Support",
   "variantnr": 2
+ },
+ "french-75": {
+  "navn": "French 75",
+  "familie": "Fizz",
+  "rot": "Daiquiri",
+  "teknikk": "Shaken",
+  "servering": "Served up",
+  "glass": "Champagne flute",
+  "garnityr": "Lemon twist",
+  "porsjoner": 1,
+  "ingredienser": [
+   {
+    "enhet": "ml",
+    "kat": "Brennevin",
+    "mengde": 45,
+    "navn": "Gin",
+    "valgfri": false
+   },
+   {
+    "enhet": "ml",
+    "kat": "Frukt & juice",
+    "mengde": 25,
+    "navn": "Sitronjuice",
+    "valgfri": false
+   },
+   {
+    "enhet": "ml",
+    "kat": "Sirup",
+    "mengde": 15,
+    "navn": "Sukkerlake",
+    "valgfri": false,
+    "merke": "1:1"
+   },
+   {
+    "enhet": "ml",
+    "kat": "Mixere",
+    "mengde": 120,
+    "navn": "Champagne",
+    "valgfri": false,
+    "merke": "brut",
+    "type": "Musserende vin",
+    "forslag": "Crémant / Cava"
+   }
+  ],
+  "metode": "Shake gin, sitronjuice og sukkerlake med is. Dobbeltsil over i en champagne flute. Topp med champagne og pynt med lemon twist.",
+  "notater": "Originalen er med Plymouth gin. Start gjerne med 10 ml sukkerlake og smak deg frem.",
+  "kilde": "Death & Co: Modern Classic Cocktails (via bartendersmanual.com)",
+  "tags": [
+   "klassiker"
+  ],
+  "provd": false
  }
 }
