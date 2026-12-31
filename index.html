@@ -414,7 +414,7 @@ html,body{overflow-x:clip;overscroll-behavior-x:none}
 /* Mobil: hovedmenyen ligger fast nederst, med ikoner */
 @media (max-width:640px){
   .counter .wrap{padding-bottom:16px}
-  .tabs{position:fixed;left:0;right:0;bottom:0;z-index:10;gap:0;background:var(--surface);border-top:1px solid var(--brass-soft);padding:0 env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px)}
+  .tabs{position:fixed;left:0;right:0;bottom:0;z-index:10;gap:0;background:var(--surface);border-top:1px solid var(--brass-soft);padding:0 env(safe-area-inset-right,0px) max(0px,env(safe-area-inset-bottom,0px) - 18px) env(safe-area-inset-left,0px)} /* 18 px lavere enn iPhones egen luft; teksten går fortsatt klar av hjemstreken */
   .skriver .tabs{display:none}
   .tab{position:relative;flex:1 1 0;min-width:0;display:grid;justify-items:center;gap:3px;padding:9px 4px 8px;border-radius:0;color:var(--muted);opacity:1;letter-spacing:.02em;text-transform:none;font-size:.78rem}
   .tab svg{display:block;width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linejoin:round;stroke-linecap:round}
