@@ -2,6 +2,7 @@
  "have": [
   "80/20 saline solution",
   "agavesirup",
+  "alkoholfri tequila",
   "amaretto",
   "amontillado sherry",
   "angostura bitter",
@@ -79,6 +80,10 @@
   {
    "kat": "Likør",
    "navn": "Hylleblomstlikør"
+  },
+  {
+   "kat": "Brennevin",
+   "navn": "Alkoholfri tequila"
   }
  ],
  "flasker": [
@@ -1035,6 +1040,22 @@
    "niva": 1,
    "notat": "Super juice",
    "type": "sitronjuice"
+  },
+  {
+   "abv": 0.5,
+   "cl": 70,
+   "id": "f-almave-ambar",
+   "navn": "Almave Ámbar",
+   "niva": 1,
+   "notat": "Alkoholfritt alternativ til lagret tequila, av blå agave",
+   "type": "alkoholfri tequila",
+   "vmp": {
+    "cl": 70,
+    "navn": "Almave Ambar",
+    "pris": 333,
+    "sjekket": "31.12.2026",
+    "url": "https://www.vinmonopolet.no/Land/Mexico/Almave-Ambar/p/20358601"
+   }
   }
  ]
 }

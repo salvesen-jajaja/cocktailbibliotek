@@ -683,6 +683,7 @@ function catOf(name){
 }
 /* Kjenner igjen merkenavn, så «Disaronno Amaretto» teller som amaretto og «Tanqueray No. 10» som gin. */
 const BRANDS=[
+ [/almave|alkoholfri tequila/,"alkoholfri tequila"],
  [/lime support|super ?juice.*lime|lime.*super ?juice/,"limejuice"],
  [/lemon aide|super ?juice.*sitron|sitron.*super ?juice/,"sitronjuice"],
  [/rittenhouse|sazerac rye|bulleit rye|\brye\b/,"rye whiskey"],
@@ -1843,7 +1844,7 @@ function geo(f){
 }
 function liqColor(type){
   const t=type||"";
-  if(/bourbon|scotch|whisk|rye|mørk rom|cognac|amaretto|kaffe|drambuie|lønne|demerara|søt vermut/.test(t)) return "var(--liq-amber)";
+  if(/bourbon|scotch|whisk|rye|mørk rom|cognac|amaretto|kaffe|drambuie|lønne|demerara|søt vermut| lagret/.test(t)) return "var(--liq-amber)";
   if(/limejuice/.test(t)) return "#cdd48c"; if(/juice$/.test(t)) return "#ead27a";
   if(/campari|aperol|grenadine|cassis|tranebær/.test(t)) return "var(--liq-red)";
   return "var(--liq-clear)";
@@ -1863,7 +1864,7 @@ function bottleSVG(f,small){
   const svg=`<svg viewBox="0 0 ${g.W} ${g.H}" ${small?`aria-hidden="true" style="height:56px;cursor:inherit"`:`role="slider" tabindex="0" data-btl="${esc(f.id)}" aria-label="Nivå i ${esc(f.navn)}" aria-valuemin="0" aria-valuemax="${f.cl||100}" aria-valuenow="${f.cl?Math.round(lv*f.cl):pct}" aria-valuetext="${esc(lvAria(f,lv))}"`}>
     <defs><clipPath id="${esc(id)}"><path d="${g.d}"/></clipPath></defs>
     <path class="shape" d="${g.d}"/>
-    <g clip-path="url(#${esc(id)})">${small?"":`<rect class="liq" x="0" y="${y}" width="${g.W}" height="${g.H-y}" fill="${liqColor(f.type)}" opacity=".9"/>
+    <g clip-path="url(#${esc(id)})">${small?"":`<rect class="liq" x="0" y="${y}" width="${g.W}" height="${g.H-y}" fill="${liqColor(f.type+(/[áa]mbar/i.test(f.navn)?" lagret":""))}" opacity=".9"/>
       <line class="line" x1="0" x2="${g.W}" y1="${y}" y2="${y}"/>`}<rect class="cap" x="0" y="0" width="${g.W}" height="${g.yKork}"/></g>
     <path d="${g.d}" fill="none" stroke="var(--brass)" stroke-width="1.6"/>
     ${small?"":`<path class="shine" d="M${g.shine[0].toFixed(1)} ${g.shine[1].toFixed(1)} L${g.shine[0].toFixed(1)} ${g.shine[2].toFixed(1)}"/>`}
