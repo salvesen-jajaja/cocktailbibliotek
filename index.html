@@ -684,6 +684,7 @@ function catOf(name){
 /* Kjenner igjen merkenavn, så «Disaronno Amaretto» teller som amaretto og «Tanqueray No. 10» som gin. */
 const BRANDS=[
  [/almave|alkoholfri tequila/,"alkoholfri tequila"],
+ [/\bish\b.*(london|gin)|alkoholfri gin/,"alkoholfri gin"],
  [/lime support|super ?juice.*lime|lime.*super ?juice/,"limejuice"],
  [/lemon aide|super ?juice.*sitron|sitron.*super ?juice/,"sitronjuice"],
  [/rittenhouse|sazerac rye|bulleit rye|\brye\b/,"rye whiskey"],

@@ -25,7 +25,7 @@ Appen er en statisk PWA på GitHub Pages (`index.html` + `store.js` + `sw.js`). 
 - Kort åpner på 1 drink; valg 0,5 · 1 · 2 · 4 · 6 (eller `porsjonsvalg` per oppskrift). `porsjoner` = hvor mange drinker mengdene gjelder.
 - Varianter av samme drink (f.eks. Daiquiri med ulik rom): egne kort med felles `variantgruppe`, `variant` (kort etikett, f.eks. «Aged Rum») og `variantnr`. Navn som Cocktail Codex: «Daiquiri (Aged Rum)».
 - Flere bilder av samme oppskrift: `bilde` + `fokus` er hovedbildet, eldre bilder i `bilder: [{bilde, fokus}]`.
-- Alkoholfrie alternativer har egen type (Almave Ámbar = «Alkoholfri tequila»), så de aldri teller som den vanlige spriten.
+- Alkoholfrie alternativer har egen type (Almave Ámbar = «Alkoholfri tequila», ISH London Botanical Spirit = «Alkoholfri gin»), så de aldri teller som den vanlige spriten.
 - Pantry: gamle navn slås sammen via `PANTRY_ALIAS` i index.html. Flasker i barskapet har `profil` målt fra produktbilde; to flasker av samme produkt = to oppføringer (åpnet/uåpnet).
 
 ## Logg over gangene en drink er laget
