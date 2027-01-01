@@ -4156,7 +4156,7 @@
    {
     "enhet": "ml",
     "kat": "Brennevin",
-    "mengde": 60,
+    "mengde": 50,
     "navn": "Almave Ámbar",
     "valgfri": false,
     "type": "Alkoholfri tequila"
@@ -4209,6 +4209,20 @@
    "y0": 0.315,
    "x1": 0.72,
    "y1": 0.795
-  }
+  },
+  "logg": [
+   {
+    "dato": "2027-01-01",
+    "bilde": "images/e18-margarita.jpg",
+    "fokus": {
+     "x0": 0.235,
+     "y0": 0.315,
+     "x1": 0.72,
+     "y1": 0.795
+    },
+    "endring": "60 ml Almave Ámbar i stedet for 50",
+    "notat": "Smakte godt, men 60 ml ble litt ubalansert."
+   }
+  ]
  }
 }
