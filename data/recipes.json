@@ -4148,8 +4148,8 @@
   "familie": "Margarita",
   "rot": "Sidecar",
   "teknikk": "Shaken",
-  "servering": "On the rocks",
-  "glass": "Rocks",
+  "servering": "",
+  "glass": "",
   "garnityr": "Havsalt på kanten",
   "porsjoner": 1,
   "ingredienser": [
@@ -4192,7 +4192,7 @@
     "merke": "til rimming"
    }
   ],
-  "metode": "Rim glasset med havsalt.\nShake alt kort og hardt med is.\nSil over en stor isbit.",
+  "metode": "Rim glasset med havsalt.\nShake alt kort og hardt med is.\nSil i glasset.",
   "notater": "Appelsinsirupen ligger under Komponenter og erstatter appelsinlikøren.\nSmak først. Tilsett opptil 5 ml agavesirup hvis den er for syrlig.",
   "kilde": "Satt sammen av Claude med utgangspunkt i Bright Margarita",
   "tags": [
