@@ -4077,5 +4077,62 @@
    "klassiker"
   ],
   "provd": false
+ },
+ "appelsinsirup": {
+  "navn": "Appelsinsirup",
+  "familie": "Komponenter",
+  "rot": "",
+  "teknikk": "",
+  "servering": "",
+  "glass": "",
+  "garnityr": "",
+  "porsjoner": 1,
+  "bilde": "images/appelsinsirup.jpg",
+  "fokus": {
+   "x0": 0.34,
+   "y0": 0.455,
+   "x1": 0.77,
+   "y1": 0.77
+  },
+  "ingredienser": [
+   {
+    "enhet": "g",
+    "kat": "Frukt & juice",
+    "mengde": 20,
+    "navn": "Appelsin",
+    "valgfri": false,
+    "merke": "skall, bare det ytterste uten det hvite"
+   },
+   {
+    "enhet": "g",
+    "kat": "Frukt & juice",
+    "mengde": 80,
+    "navn": "Appelsin",
+    "valgfri": false,
+    "merke": "fruktkjøtt"
+   },
+   {
+    "enhet": "g",
+    "kat": "Annet",
+    "mengde": 100,
+    "navn": "Sukker",
+    "valgfri": false
+   },
+   {
+    "enhet": "g",
+    "kat": "Annet",
+    "mengde": 100,
+    "navn": "Vann",
+    "valgfri": false
+   }
+  ],
+  "metode": "Ha alt i en gryte og varm på 4/10 uten å koke, mens du rører til sukkeret er løst.\nSkru ned til 2/10 og la det trekke under lokk.\nLa det kjøle seg ned på benken.\nSil til sirupen er helt flytende.",
+  "notater": "Gir ca. 150 ml.\nIkke notert: hvor lenge den trakk på 2/10.",
+  "kilde": "Lagt inn 01.01.2027",
+  "provd": true,
+  "samlinger": [],
+  "tags": [
+   "appelsin"
+  ]
  }
 }
