@@ -99,9 +99,9 @@ main .wrap{padding-block:20px 64px}
 .spec td{padding:8px 0;border-bottom:1px solid var(--line);vertical-align:top}
 .spec td.amt{font-family:var(--f-mono);font-variant-numeric:tabular-nums;white-space:nowrap;width:1%;padding-right:18px;text-align:right}
 /* Mengder som kan skrives over. 16 px, ellers zoomer iPhone inn på feltet. */
-.skal{width:3.6em;box-sizing:border-box;padding:3px 2px;margin:-4px 0;border:0;border-bottom:1.5px dashed var(--brass);border-radius:0;background:none;color:inherit;font:16px/1.3 var(--f-mono);font-variant-numeric:tabular-nums;text-align:right}
+.skal{width:3.6em;box-sizing:border-box;padding:3px 2px;margin:-4px 0;border:0;border-bottom:1.5px solid transparent;border-radius:0;background:none;color:inherit;font:16px/1.3 var(--f-mono);font-variant-numeric:tabular-nums;text-align:right}
 .enh{display:inline-block;min-width:var(--enh,2ch);text-align:left}
-.skal:focus{outline:none;border-bottom-style:solid;background:color-mix(in srgb,var(--brass) 14%,transparent)}
+.skal:focus{outline:none;border-bottom-color:var(--brass);background:color-mix(in srgb,var(--brass) 14%,transparent)}
 @media (max-width:360px){.skal{width:3.3em}.spec td.amt{padding-right:10px}.enh{margin-left:-4px;font-family:var(--f-body);min-width:calc(var(--enh,2ch)*.8)}}
 .spec .gir td{border-bottom:0;color:var(--muted)}
 .spec .gir .amt{color:var(--ink)}
