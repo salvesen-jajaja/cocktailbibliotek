@@ -4199,9 +4199,16 @@
    "alkoholfri",
    "mocktail"
   ],
-  "provd": false,
+  "provd": true,
   "variantgruppe": "Margarita",
   "variant": "E18",
-  "variantnr": 8
+  "variantnr": 8,
+  "bilde": "images/e18-margarita.jpg",
+  "fokus": {
+   "x0": 0.235,
+   "y0": 0.315,
+   "x1": 0.72,
+   "y1": 0.795
+  }
  }
 }
