@@ -3949,7 +3949,7 @@
    }
   ],
   "metode": "Skrell sitronen med minst mulig av det hvite, og vei skallet.\nHa de tørre ingrediensene over skallet.\nLa det stå i 2–6 timer for best resultat.\nTilsett vann og kjør i blender i 15–30 sekunder.\nSil gjennom osteklede, filterduk eller silduk.\nHell på flaske og sett i kjøleskapet.",
-  "notater": "Brukes i stedet for sitronjuice. Gir mer ut av frukten og holder lenger.\nHolder i kjøleskap i opptil 3 uker.\nHar du en annen mengde skall, øk eller senk alt i samme forhold.",
+  "notater": "Brukes i stedet for sitronjuice. Gir mer ut av frukten og holder lenger.\nHolder i kjøleskap i opptil 3 uker.",
   "kilde": "Steve the Bartender (Pseudo Juice)",
   "provd": true,
   "samlinger": [],
@@ -3960,7 +3960,10 @@
   ],
   "variantgruppe": "Pseudo Juice",
   "variant": "Lemon Aide",
-  "variantnr": 1
+  "variantnr": 1,
+  "frukt": true,
+  "porsjoner": 1,
+  "gir": 250
  },
  "lime-support": {
   "navn": "Lime Support",
@@ -4014,7 +4017,7 @@
    }
   ],
   "metode": "Skrell limen med minst mulig av det hvite, og vei skallet.\nHa de tørre ingrediensene over skallet.\nLa det stå i 2–6 timer for best resultat.\nTilsett vann og kjør i blender i 15–30 sekunder.\nSil gjennom osteklede, filterduk eller silduk.\nHell på flaske og sett i kjøleskapet.",
-  "notater": "Brukes i stedet for limejuice. Gir mer ut av frukten og holder lenger.\nHolder i kjøleskap i opptil 3 uker.\nHar du en annen mengde skall, øk eller senk alt i samme forhold.",
+  "notater": "Brukes i stedet for limejuice. Gir mer ut av frukten og holder lenger.\nHolder i kjøleskap i opptil 3 uker.",
   "kilde": "Steve the Bartender (Pseudo Juice)",
   "provd": true,
   "samlinger": [],
@@ -4025,7 +4028,10 @@
   ],
   "variantgruppe": "Pseudo Juice",
   "variant": "Lime Support",
-  "variantnr": 2
+  "variantnr": 2,
+  "frukt": true,
+  "porsjoner": 2,
+  "gir": 250
  },
  "french-75": {
   "navn": "French 75",
@@ -4127,13 +4133,15 @@
    }
   ],
   "metode": "Ha alt i en gryte og varm på 4/10 uten å koke, mens du rører til sukkeret er løst.\nSkru ned til 2/10 og la det trekke under lokk.\nLa det kjøle seg ned på benken.\nSil til sirupen er helt flytende.",
-  "notater": "Gir ca. 150 ml.\nIkke notert: hvor lenge den trakk på 2/10.",
+  "notater": "Ikke notert: hvor lenge den trakk på 2/10.",
   "kilde": "Lagt inn 01.01.2027",
   "provd": true,
   "samlinger": [],
   "tags": [
    "appelsin"
-  ]
+  ],
+  "frukt": true,
+  "gir": 150
  },
  "e18-margarita": {
   "navn": "E18 Margarita",

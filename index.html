@@ -98,6 +98,12 @@ main .wrap{padding-block:20px 64px}
 .spec{width:100%;border-collapse:collapse}
 .spec td{padding:8px 0;border-bottom:1px solid var(--line);vertical-align:top}
 .spec td.amt{font-family:var(--f-mono);font-variant-numeric:tabular-nums;white-space:nowrap;width:1%;padding-right:18px;text-align:right}
+/* Mengder som kan skrives over. 16 px, ellers zoomer iPhone inn på feltet. */
+.skal{width:3.6em;box-sizing:border-box;padding:3px 2px;margin:-4px 0;border:0;border-bottom:1.5px dashed var(--brass);border-radius:0;background:none;color:inherit;font:16px/1.3 var(--f-mono);font-variant-numeric:tabular-nums;text-align:right}
+.enh{display:inline-block;min-width:2ch;text-align:left}
+.skal:focus{outline:none;border-bottom-style:solid;background:color-mix(in srgb,var(--brass) 14%,transparent)}
+.spec .gir td{border-bottom:0;color:var(--muted)}
+.spec .gir .amt{color:var(--ink)}
 .spec td.have{width:1%;padding-left:10px;white-space:nowrap}
 .dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--ok)}
 .dot.miss{background:none;border:1.5px solid var(--warn)}
@@ -1079,16 +1085,37 @@ function readLink(){
 }
 function openLink(){
   if(!linkId||!state.recipes.some(r=>r.id===linkId)||(sheetOpen()&&dirty)) return;
-  const id=linkId; linkId=null; deck=null; serv=1; if(state.tab!=="lib")setTab("lib"); showRecipe(id); $("#sheet").scrollTop=0;
+  const id=linkId; linkId=null; deck=null; serv=startServ(id); if(state.tab!=="lib")setTab("lib"); showRecipe(id); $("#sheet").scrollTop=0;
 }
 window.addEventListener("hashchange",()=>{readLink();openLink()});
+/* Komponenter som lages av hel frukt (`frukt: true`): mengdene velges i antall frukter, og hver mengde kan skrives over. Da følger resten etter.
+   `porsjoner` er hvor mange frukter mengdene gjelder for, og `gir` er hvor mange ml det blir. */
+const startServ=id=>{const r=state.recipes.find(x=>x.id===id);return r?.frukt?r.porsjoner||1:1};
+const antFrukt=n=>`${fmt(n)} ${n===1?"frukt":"frukter"}`;
+const fruktValg=r=>[...new Set([1,2,r.porsjoner||1])].sort((x,y)=>x-y);
+const fmtFin=n=>{const d=n>=100?1:n>=1?10:100;return String(Math.round(n*d)/d).replace(".",",")};
+const mengdeTxt=(r,n)=>(r.frukt?fmtFin:fmt)(n*serv/(r.porsjoner||1));
+const lestTall=t=>{const n=Number(String(t).trim().replace(",","."));return n>0&&isFinite(n)?n:0};
+const skalFelt=(r,k,n,navn)=>`<input class="skal" data-skal="${k}" inputmode="decimal" enterkeyhint="done" autocomplete="off" maxlength="6" value="${mengdeTxt(r,n)}" aria-label="${esc(navn)}. Endre mengden, så følger resten etter.">`;
+const skalGrunn=(r,k)=>k==="gir"?r.gir:r.ingredienser[k].mengde;
+function visSkal(r,unntatt){
+  $("#sheet").querySelectorAll("[data-skal]").forEach(f=>{if(f!==unntatt)f.value=mengdeTxt(r,skalGrunn(r,f.dataset.skal))});
+  $("#sheet").querySelectorAll("[data-serv]").forEach(b=>b.setAttribute("aria-pressed",Math.abs(Number(b.dataset.serv)-serv)<1e-9));
+}
+const skalOppskrift=f=>f.matches?.("[data-skal]")&&state.recipes.find(x=>x.id===$("#sheet").dataset.id);
+$("#sheet").addEventListener("input",e=>{const r=skalOppskrift(e.target);if(!r)return;
+  const n=lestTall(e.target.value); if(!n) return;
+  serv=(r.porsjoner||1)*n/skalGrunn(r,e.target.dataset.skal); visSkal(r,e.target)});
+$("#sheet").addEventListener("focusin",e=>{if(skalOppskrift(e.target)){const f=e.target;setTimeout(()=>{if(document.activeElement===f)f.setSelectionRange(0,99)},0)}});
+$("#sheet").addEventListener("focusout",e=>{const r=skalOppskrift(e.target);if(r)visSkal(r)});
+$("#sheet").addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.matches("[data-skal]")){e.preventDefault();e.target.blur()}});
 function showRecipe(id){
   const r=state.recipes.find(x=>x.id===id); if(!r) return;
   confirmDel=false;
-  const rows=(r.ingredienser||[]).map(i=>{
+  const rows=(r.ingredienser||[]).map((i,nr)=>{
     const has=hasIng(i);
-    const a=(typeof i.mengde==="number")?fmt(i.mengde*serv/(r.porsjoner||1)):(i.mengde||"");
-    return `<tr><td class="amt">${esc(a)} ${esc(i.enhet||"")}</td><td>${esc(i.navn)}${i.merke?` <span class="merke">· ${esc(scaleNote(i.merke,serv/(r.porsjoner||1)))}</span>`:""}${i.valgfri?` <span class="opt">· valgfri</span>`:""}${i.forslag?`<span class="forslag">eller ${esc(i.forslag)}</span>`:""}${(()=>{
+    const tall=typeof i.mengde==="number", a=tall?mengdeTxt(r,i.mengde):(i.mengde||"");
+    return `<tr><td class="amt">${r.frukt&&tall?`${skalFelt(r,nr,i.mengde,i.navn)} <span class="enh">${esc(i.enhet||"")}</span>`:`${esc(a)} ${esc(i.enhet||"")}`}</td><td>${esc(i.navn)}${i.merke?` <span class="merke">· ${esc(scaleNote(i.merke,serv/(r.porsjoner||1)))}</span>`:""}${i.valgfri?` <span class="opt">· valgfri</span>`:""}${i.forslag?`<span class="forslag">eller ${esc(i.forslag)}</span>`:""}${(()=>{
       const fl=flasksOf(key(i.navn)).concat(i.type?flasksOf(key(i.type)):[]), alt=fl.length?[]:altKeys(i).flatMap(flasksOf);
       const vare=has&&state.shop.find(x=>!x.kjopt&&(x.key===key(i.navn)||key(x.navn)===key(i.navn)));
       const t=[fl.length?"I barskapet: "+fl.map(f=>f.navn).join(", "):alt.length?"I barskapet (alternativ): "+alt.map(f=>f.navn).join(", "):"",vare?`${fl.length||alt.length?"på":"På"} ${STORES[vare.sted||"butikk"].toLowerCase()}-listen`:""].filter(Boolean).join(" · ");
@@ -1108,9 +1135,9 @@ function showRecipe(id){
       <div>
         <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:6px">
           <p class="label" style="margin:0">Ingredienser</p>
-          <div class="serv"><span class="note">Antall</span>${(r.porsjonsvalg||[...new Set([0.5,1,2,4,6,r.porsjoner||1])]).slice().sort((x,y)=>x-y).map(n=>`<button class="chip" data-serv="${n}" aria-pressed="${serv===n}">${fmt(n)}</button>`).join("")}</div>
+          <div class="serv">${r.frukt?fruktValg(r).map(n=>`<button class="chip" data-serv="${n}" aria-pressed="${serv===n}">${antFrukt(n)}</button>`).join(""):`<span class="note">Antall</span>`+(r.porsjonsvalg||[...new Set([0.5,1,2,4,6,r.porsjoner||1])]).slice().sort((x,y)=>x-y).map(n=>`<button class="chip" data-serv="${n}" aria-pressed="${serv===n}">${fmt(n)}</button>`).join("")}</div>
         </div>
-        <table class="spec">${rows}</table>
+        <table class="spec">${rows}${r.gir?`<tr class="gir"><td class="amt">${r.frukt?skalFelt(r,"gir",r.gir,"Ferdig mengde"):mengdeTxt(r,r.gir)} <span class="enh">ml</span></td><td colspan="2">Ferdig, omtrent</td></tr>`:""}</table>
         <p class="spec-hint"><i><span class="dot"></span>Har</i><i><span class="dot miss"></span>Mangler</i><i style="color:var(--brass)"><svg style="width:14px;height:14px" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 3h2.2l2 9.2h8.6L17 6H5.2" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><circle cx="7.6" cy="16" r="1.4" fill="currentColor"/><circle cx="13.6" cy="16" r="1.4" fill="currentColor"/></svg><span style="color:var(--muted)">Handleliste</span></i></p>
       </div>
       ${r.metode?`<div><p class="label">Slik gjør du</p>${(t=>t.length>1?`<ol class="numbered">${t.map(x=>`<li>${esc(x)}</li>`).join("")}</ol>`:`<p class="method">${esc(t[0]||r.metode)}</p>`)(stepsOf(r))}</div>`:`<p class="note" style="margin:0">Ingen fremgangsmåte notert.</p>`}
@@ -1138,11 +1165,11 @@ function showMake(id){
   const f=serv/(r.porsjoner||1), steps=stepsOf(r);
   const line=(k,html)=>`<li><button type="button" data-made="${k}" aria-pressed="${made.done.has(k)}">${html}${TICK}</button></li>`;
   const ings=(r.ingredienser||[]).map((i,n)=>{
-    const a=typeof i.mengde==="number"?fmt(i.mengde*f):(i.mengde||"");
+    const a=typeof i.mengde==="number"?mengdeTxt(r,i.mengde):(i.mengde||"");
     const small=[i.merke&&scaleNote(i.merke,f),i.valgfri&&"valgfri"].filter(Boolean).join(" · ");
     return line("i"+n,`<span class="amt">${esc(a)} ${esc(i.enhet||"")}</span><span>${esc(i.navn)}${small?` <small>${esc(small)}</small>`:""}</span>`)}).join("");
   openSheet(`<div class="sheet-head marble counter"><button class="backbtn" data-act="unmake" data-id="${esc(id)}">‹ Oppskriften</button>
-      <h2>${esc(r.navn)}</h2><div class="meta">${esc([`${fmt(serv)} ${serv<=1?"drink":"drinker"}`,r.glass].filter(Boolean).join(" · "))}</div>
+      <h2>${esc(r.navn)}</h2><div class="meta">${esc([r.frukt?(fruktValg(r).includes(serv)?antFrukt(serv):""):`${fmt(serv)} ${serv<=1?"drink":"drinker"}`,r.gir?`Gir ca. ${mengdeTxt(r,r.gir)} ml`:"",r.glass].filter(Boolean).join(" · "))}</div>
       <button class="x" data-act="close" aria-label="Lukk">✕</button></div>
     <div class="sheet-body make">
       <div><p class="label">Ingredienser</p><ul>${ings}</ul></div>
@@ -1188,7 +1215,8 @@ function showForm(id){
     <form class="sheet-body form" id="rform">
       <datalist id="ing-list">${names.map(n=>`<option value="${esc(n)}">`).join("")}</datalist>
       <label class="field"><span>Navn</span><input class="input" id="f-navn" required value="${esc(r?.navn||"")}" autofocus></label>
-      <label class="field" style="max-width:220px"><span>Mengdene gjelder for</span><select class="input" id="f-pors">${[...new Set([0.5,1,2,3,4,6,8,r?.porsjoner||1])].sort((x,y)=>x-y).map(n=>`<option value="${n}" ${(r?.porsjoner||1)===n?"selected":""}>${fmt(n)} ${n<=1?"drink":"drinker"}</option>`).join("")}</select></label>
+      <label class="field" style="max-width:220px"><span>Mengdene gjelder for</span><select class="input" id="f-pors">${[...new Set([0.5,1,2,3,4,6,8,r?.porsjoner||1])].sort((x,y)=>x-y).map(n=>`<option value="${n}" ${(r?.porsjoner||1)===n?"selected":""}>${r?.frukt?antFrukt(n):`${fmt(n)} ${n<=1?"drink":"drinker"}`}</option>`).join("")}</select></label>
+      ${r?.gir?`<label class="field" style="max-width:220px"><span>Gir omtrent (ml)</span><input class="input" id="f-gir" inputmode="decimal" value="${String(r.gir).replace(".",",")}"></label>`:""}
       <div class="row2">
         <label class="field"><span>Familie</span><select class="input" id="f-fam"><option value="">Ingen</option>${GROUPS.familie.orden.map(x=>`<option ${r?.familie===x?"selected":""}>${x}</option>`).join("")}</select></label>
         <label class="field"><span>Root 6</span><select class="input" id="f-rot"><option value="">Ut fra familien</option>${GROUPS.rot.orden.map(x=>`<option ${r?.rot===x?"selected":""}>${x}</option>`).join("")}</select></label>
@@ -1233,6 +1261,7 @@ function readForm(){
   const tags=$("#f-tags").value.split(",").map(s=>s.trim()).filter(Boolean);
   const d={navn:$("#f-navn").value.trim(),glass:$("#f-glass").value.trim(),garnityr:$("#f-garn").value.trim(),metode:$("#f-met").value.trim(),tags,kilde:$("#f-kilde").value.trim(),notater:$("#f-not").value.trim(),provd:$("#f-provd").checked,ingredienser:ings,samlinger:$("#f-sam").value.split(",").map(x=>x.trim()).filter(Boolean),familie:$("#f-fam").value,rot:$("#f-rot").value,servering:$("#f-serv").value,teknikk:$("#f-tek").value};
   const pors=Number(String($("#f-pors").value).replace(",",".")); if(pors>0) d.porsjoner=pors;
+  const gir=lestTall($("#f-gir")?.value||""); if(gir) d.gir=gir;
   const img=$("#f-bilde-url").value; if(img){d.bilde=img;try{const fk=JSON.parse($("#f-fokus").value||"null");if(fk)d.fokus=fk}catch{}}
   return d;
 }
@@ -1978,7 +2007,7 @@ $("#groupby").addEventListener("click",e=>{const b=e.target.closest("[data-g]");
 $("#groupby").addEventListener("change",e=>{setGroup(e.target.value);if(matchMedia("(pointer:coarse)").matches)e.target.blur()});
 $("#filters").addEventListener("click",e=>{const b=e.target.closest("[data-f]");if(!b)return;state.filter=(state.filter===b.dataset.f&&b.dataset.f!=="alle")?"alle":b.dataset.f;renderMenu()});
 $("#menu").addEventListener("keydown",e=>{if((e.key==="Enter"||e.key===" ")&&e.target.classList.contains("drink")){e.preventDefault();e.target.click()}});
-$("#menu").addEventListener("click",e=>{const st=e.target.closest(".star");if(st){toggleFav(st.dataset.fav);return}const b=e.target.closest(".drink");if(b){deck=deckFromCard(b);const r=state.recipes.find(x=>x.id===b.dataset.id);serv=1;showRecipe(b.dataset.id)}});
+$("#menu").addEventListener("click",e=>{const st=e.target.closest(".star");if(st){toggleFav(st.dataset.fav);return}const b=e.target.closest(".drink");if(b){deck=deckFromCard(b);const r=state.recipes.find(x=>x.id===b.dataset.id);serv=startServ(b.dataset.id);showRecipe(b.dataset.id)}});
 $("#new").onclick=()=>showForm(null);
 $("#shelf").addEventListener("click",e=>{const b=e.target.closest(".bottle");if(!b)return;const k=b.dataset.k;if(flasksWithSub(k).length){showCabinet(k);return}const for_=readyIds();if(state.have.has(k))state.have.delete(k);else{state.have.add(k);const t=unlocked(for_);if(t)toast(t)}b.setAttribute("aria-pressed",state.have.has(k));queuePantry();renderMenu();
   $("#pan-sum").textContent=`${state.have.size} ingredienser · ${state.recipes.filter(r=>missing(r).length===0).length} drinker klare`;
@@ -2102,7 +2131,7 @@ function stepDeck(dir){
   const sh=$("#sheet"), cur=sh.dataset.id; if(!deck||!cur) return;
   const i=deck.ids.indexOf(cur), n=deck.ids.length; if(i<0) return;
   const id=deck.ids[(i+dir+n)%n];
-  const swap=()=>{const r=state.recipes.find(x=>x.id===id);serv=1;showRecipe(id);sh.scrollTop=0;if(deck.kind==="forslag")try{localStorage.setItem("cb-sist-forslag",id)}catch{}};
+  const swap=()=>{const r=state.recipes.find(x=>x.id===id);serv=startServ(id);showRecipe(id);sh.scrollTop=0;if(deck.kind==="forslag")try{localStorage.setItem("cb-sist-forslag",id)}catch{}};
   if(reduceMotion){swap();return}
   const w=sh.offsetWidth;
   sh.classList.remove("swiping");sh.classList.add("glide");
@@ -2183,7 +2212,7 @@ function showVelg(behold){
 function apneVelg(id){
   let ids=velgTreff().map(r=>r.id); if(!ids.length) return;
   if(!id){ids=weightedShuffle(velgTreff()).map(r=>r.id);let sist=null;try{sist=localStorage.getItem("cb-sist-forslag")}catch{}if(ids.length>1&&ids[0]===sist)ids.push(ids.shift());id=ids[0];try{localStorage.setItem("cb-sist-forslag",id)}catch{}}
-  deck={ids,label:"Drinkvelger",kind:"forslag"};serv=1;showRecipe(id);$("#sheet").scrollTop=0;
+  deck={ids,label:"Drinkvelger",kind:"forslag"};serv=startServ(id);showRecipe(id);$("#sheet").scrollTop=0;
 }
 $("#velg").addEventListener("click",()=>showVelg());
 $("#sheet").addEventListener("click",e=>{
@@ -2282,7 +2311,7 @@ render();
     state.recipes=s.docs.map(d=>medRot({id:d.id,...d.data()})).filter(r=>r.navn);
     for(const r of state.recipes) for(const i of r.ingredienser||[]) if(i.kat&&!state.cats[key(i.navn)]) state.cats[key(i.navn)]=i.kat;
     state.loaded.r=true; render();
-    if(!$("#scrim").hidden && $("#sheet").dataset.id && !$("#rform")) showRecipe($("#sheet").dataset.id);
+    if(!$("#scrim").hidden && $("#sheet").dataset.id && !$("#rform") && !document.activeElement?.matches("[data-skal]")) showRecipe($("#sheet").dataset.id);
     openLink();
   },()=>{state.loaded.r=true;render()});
   db.doc("notes/favoritter").onSnapshot(s=>{favs=s.exists?s.data():null;if(state.tab==="pan")renderPantry()},()=>{});
@@ -2300,7 +2329,7 @@ render();
     if(!$("#scrim").hidden && $("#sheet").dataset.flask && !$("#sheet").contains(document.activeElement)) showCabinet($("#sheet").dataset.flask);
     for(const c of state.custom) state.cats[key(c.navn)]=c.kat;
     state.loaded.p=true; render();
-    if(sheetOpen() && $("#sheet").dataset.id && !$("#rform")){const sc=$("#sheet").scrollTop;showRecipe($("#sheet").dataset.id);$("#sheet").scrollTop=sc}
+    if(sheetOpen() && $("#sheet").dataset.id && !$("#rform") && !document.activeElement?.matches("[data-skal]")){const sc=$("#sheet").scrollTop;showRecipe($("#sheet").dataset.id);$("#sheet").scrollTop=sc}
   },()=>{});
 })();
 </script>

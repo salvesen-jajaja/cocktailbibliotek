@@ -23,6 +23,7 @@ Appen er en statisk PWA på GitHub Pages (`index.html` + `store.js` + `sw.js`). 
 - Eggehvite skrives «Foamee / Eggehvite», 3 drp (ikke i Margaritaskum – sifon).
 - Dråper = `drp`. Alle mengder i ml.
 - Kort åpner på 1 drink; valg 0,5 · 1 · 2 · 4 · 6 (eller `porsjonsvalg` per oppskrift). `porsjoner` = hvor mange drinker mengdene gjelder.
+- Komponenter av hel sitrus har `frukt: true` (ønsket av Andreas 01.01.2027): valget er «1 frukt» / «2 frukter», hver mengde kan skrives over så resten skaleres, og `porsjoner` = hvor mange frukter mengdene gjelder. `gir` = ferdig mengde i ml. Ikke skriv mengden ferdig i `notater` også. Kortet åpner på mengdene slik de er lagt inn.
 - Varianter av samme drink (f.eks. Daiquiri med ulik rom): egne kort med felles `variantgruppe`, `variant` (kort etikett, f.eks. «Aged Rum») og `variantnr`. Navn som Cocktail Codex: «Daiquiri (Aged Rum)».
 - Flere bilder av samme oppskrift: `bilde` + `fokus` er hovedbildet, eldre bilder i `bilder: [{bilde, fokus}]`.
 - Alkoholfrie alternativer har egen type (Almave Ámbar = «Alkoholfri tequila», ISH London Botanical Spirit = «Alkoholfri gin»), så de aldri teller som den vanlige spriten.
