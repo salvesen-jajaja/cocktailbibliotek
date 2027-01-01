@@ -65,6 +65,6 @@ Bilde til venstre. Over navnet: spriten (eller varianten). Under: «rot · tekni
 ## Endre appen
 - Logoen (`icons/`, kilde `icons/logo.svg`) er tegningen av Gin Basil Gimlet i buerammen: kremfarget bue og messingramme på appens grønne. Små størrelser er uten skravering. Øk `?v=` på ikonlenkene i `index.html` og `manifest.webmanifest` når ikonene endres.
 - `index.html` inneholder all CSS og app-logikk. `store.js` etterligner db-APIet fra Claude-artefakten (`db.collection/doc`, `onSnapshot`, `set`, `update`, `delete`, `assets.upload`).
-- Øk `CACHE`-navnet i `sw.js` når skallet endres, så telefoner får ny versjon.
+- Øk `CACHE`-navnet i `sw.js` når skallet endres, så telefoner får ny versjon. Appen laster seg da selv på nytt neste gang den åpnes eller hentes frem (nederst i `index.html`). Skallet hentes alltid utenom nettleserens ti minutters mellomlager.
 - Test mobilvisning (375 og 320 px bredde): ingen sidelengs scrolling.
 - iPhone: linjer nederst i arket (`.deck`, `.velgfot`) har selv luft til hjemstreken; arket skal da ikke ha `padding-bottom`. Bunnmenyen skjules mens man skriver, og et felt med fokus skal ikke skjules før tastaturet er på vei ned (iOS 26-feil med faste elementer).

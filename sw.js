@@ -1,8 +1,10 @@
 /* Appen virker uten nett: skallet og bildene caches. Data hentes alltid ferskt fra GitHub når det går. */
-const CACHE = "cb-v66";
+const CACHE = "cb-v67";
 const SHELL = ["./", "index.html", "store.js", "manifest.webmanifest", "icons/icon-192.png", "icons/apple-touch-icon.png"];
-self.addEventListener("install", e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL))); self.skipWaiting() });
+self.addEventListener("install", e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL.map(u => new Request(u, { cache: "reload" }))))); self.skipWaiting() });
 self.addEventListener("activate", e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE).map(k => caches.delete(k))))); self.clients.claim() });
+// GitHub Pages lar nettleseren gjenbruke filer i ti minutter. Appens egne filer sjekkes derfor alltid mot serveren, så en ny versjon kommer med en gang.
+const hent = (req, url) => url.origin !== location.origin ? fetch(req) : req.mode === "navigate" ? fetch(url.href, { cache: "no-cache" }) : fetch(req, { cache: "no-cache" });
 self.addEventListener("fetch", e => {
   const req = e.request, url = new URL(req.url);
   if (req.method !== "GET" || url.hostname === "api.github.com") return;          // GitHub-API: aldri cache
@@ -12,7 +14,7 @@ self.addEventListener("fetch", e => {
     return;
   }
   e.respondWith(                                                                 // resten: nett først, cache som reserve
-    fetch(req).then(r => { if (r.ok && url.origin === location.origin && !url.pathname.includes("/data/")) { const c = r.clone(); caches.open(CACHE).then(k => k.put(req, c)) } return r })
+    hent(req, url).then(r => { if (r.ok && url.origin === location.origin && !url.pathname.includes("/data/")) { const c = r.clone(); caches.open(CACHE).then(k => k.put(req, c)) } return r })
       .catch(() => caches.match(req, { ignoreSearch: true }).then(hit => hit || caches.match("index.html")))
   );
 });

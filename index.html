@@ -2303,7 +2303,17 @@ function showSettings(){
 $("#sync").onclick=showSettings;
 window.cbStore&&cbStore.onStatus(paintSync);
 window.addEventListener("beforeunload",e=>{if(window.cbStore&&cbStore.pending()&&cbStore.status().token){e.preventDefault();e.returnValue=""}});
-if("serviceWorker" in navigator) addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
+/* Ny versjon: appen ser etter den hver gang den åpnes eller hentes frem, og laster seg selv på nytt når den er klar.
+   Bare rett etter åpning, og aldri mens en oppskrift er åpen, man skriver eller noe ikke er lagret. Ellers tas det neste gang. */
+if("serviceWorker" in navigator){
+  const sw=navigator.serviceWorker; let reg=null, ny=false, apnet=Date.now(), rort=false, kald=true;
+  const hadde=!!sw.controller;
+  const last=()=>{if(!ny||document.hidden||rort||Date.now()-apnet>15000||sheetOpen()||$("#rform")||pDirty||sDirty||window.cbStore?.pending()||document.activeElement?.matches("input,textarea,select"))return;ny=false;location.reload()};
+  sw.addEventListener("controllerchange",()=>{if(!hadde||(kald&&Date.now()-apnet<15000))return;ny=true;last() /* nettopp startet: siden er allerede hentet fersk */});
+  ["pointerdown","keydown"].forEach(t=>document.addEventListener(t,()=>{rort=true},true));
+  addEventListener("load",()=>sw.register("sw.js",{updateViaCache:"none"}).then(r=>{reg=r}).catch(()=>{}));
+  document.addEventListener("visibilitychange",()=>{if(document.hidden)return;apnet=Date.now();rort=kald=false;last();reg?.update().catch(()=>{})});
+}
 
 /* ---------- boot ---------- */
 readLink();
