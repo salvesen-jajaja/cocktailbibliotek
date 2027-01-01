@@ -4135,8 +4135,8 @@
    "appelsin"
   ]
  },
- "alkoholfri-margarita": {
-  "navn": "Alkoholfri Margarita",
+ "e18-margarita": {
+  "navn": "E18 Margarita",
   "familie": "Margarita",
   "rot": "Sidecar",
   "teknikk": "Shaken",
@@ -4193,7 +4193,7 @@
   ],
   "provd": false,
   "variantgruppe": "Margarita",
-  "variant": "Alkoholfri",
+  "variant": "E18",
   "variantnr": 8
  }
 }

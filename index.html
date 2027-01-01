@@ -2235,7 +2235,7 @@ function rotKart(r){
   const rader=rot.map(([k,fra,valgfri])=>{
     let t=ta(i=>ROLLE[k](i)&&(k==="bitter"||!smaa(i)||/^gin$|^tonic$|^cola$|^soda$/i.test(i.type||i.navn)||i.kat==="Mixere"));
     if(!t.length&&k==="sott") t=ta(ROLLE.likor); /* Rusty Nail: likøren er det søte */
-    if(!t.length&&k==="likor") t=ta(ROLLE.sott); /* Alkoholfri Margarita: sirupen erstatter likøren */
+    if(!t.length&&k==="likor") t=ta(ROLLE.sott); /* E18 Margarita: sirupen erstatter likøren */
     return {k,fra,valgfri,til:[...new Set(t.map(rotNavn))]}}).filter(x=>x.til.length||!x.valgfri);
   const pluss=[...new Set(igjen.filter(i=>!/^absint$|habanerovodka/.test(key(i.navn))).map(rotNavn))];
   return `<div id="rotkart"><p class="label">Root 6${selv?" · "+esc(r.rot):""}</p><div class="rotkart">${selv?"":`<div class="topp"><span></span><span class="fra">${esc(r.rot)}</span><span></span><span>${delOrd(navn)}</span></div>`}
