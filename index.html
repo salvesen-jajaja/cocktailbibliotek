@@ -100,8 +100,9 @@ main .wrap{padding-block:20px 64px}
 .spec td.amt{font-family:var(--f-mono);font-variant-numeric:tabular-nums;white-space:nowrap;width:1%;padding-right:18px;text-align:right}
 /* Mengder som kan skrives over. 16 px, ellers zoomer iPhone inn på feltet. */
 .skal{width:3.6em;box-sizing:border-box;padding:3px 2px;margin:-4px 0;border:0;border-bottom:1.5px dashed var(--brass);border-radius:0;background:none;color:inherit;font:16px/1.3 var(--f-mono);font-variant-numeric:tabular-nums;text-align:right}
-.enh{display:inline-block;min-width:2ch;text-align:left}
+.enh{display:inline-block;min-width:var(--enh,2ch);text-align:left}
 .skal:focus{outline:none;border-bottom-style:solid;background:color-mix(in srgb,var(--brass) 14%,transparent)}
+@media (max-width:360px){.skal{width:3.3em}.spec td.amt{padding-right:10px}.enh{margin-left:-4px;font-family:var(--f-body);min-width:calc(var(--enh,2ch)*.8)}}
 .spec .gir td{border-bottom:0;color:var(--muted)}
 .spec .gir .amt{color:var(--ink)}
 .spec td.have{width:1%;padding-left:10px;white-space:nowrap}
@@ -1088,19 +1089,23 @@ function openLink(){
   const id=linkId; linkId=null; deck=null; serv=startServ(id); if(state.tab!=="lib")setTab("lib"); showRecipe(id); $("#sheet").scrollTop=0;
 }
 window.addEventListener("hashchange",()=>{readLink();openLink()});
-/* Komponenter som lages av hel frukt (`frukt: true`): mengdene velges i antall frukter, og hver mengde kan skrives over. Da følger resten etter.
+/* Hver mengde i oppskriften kan skrives over. Da følger resten etter.
+   Komponenter som lages av hel frukt (`frukt: true`) velges i antall frukter i stedet for antall drinker.
    `porsjoner` er hvor mange frukter mengdene gjelder for, og `gir` er hvor mange ml det blir. */
 const startServ=id=>{const r=state.recipes.find(x=>x.id===id);return r?.frukt?r.porsjoner||1:1};
 const antFrukt=n=>`${fmt(n)} ${n===1?"frukt":"frukter"}`;
-const fruktValg=r=>[...new Set([1,2,r.porsjoner||1])].sort((x,y)=>x-y);
+const antDrink=n=>`${n%1?fmtFin(n):n} ${n<=1?"drink":"drinker"}`;
+const servValg=r=>(r.frukt?[...new Set([1,2,r.porsjoner||1])]:r.porsjonsvalg||[...new Set([0.5,1,2,4,6,r.porsjoner||1])]).slice().sort((x,y)=>x-y);
+const erServ=n=>Math.abs(n-serv)<1e-9;
 const fmtFin=n=>{const d=n>=100?1:n>=1?10:100;return String(Math.round(n*d)/d).replace(".",",")};
-const mengdeTxt=(r,n)=>(r.frukt?fmtFin:fmt)(n*serv/(r.porsjoner||1));
+const mengdeTxt=(r,n)=>{const m=n*serv/(r.porsjoner||1);return r.frukt||m<.125?fmtFin(m):fmt(m)};
 const lestTall=t=>{const n=Number(String(t).trim().replace(",","."));return n>0&&isFinite(n)?n:0};
 const skalFelt=(r,k,n,navn)=>`<input class="skal" data-skal="${k}" inputmode="decimal" enterkeyhint="done" autocomplete="off" maxlength="6" value="${mengdeTxt(r,n)}" aria-label="${esc(navn)}. Endre mengden, så følger resten etter.">`;
 const skalGrunn=(r,k)=>k==="gir"?r.gir:r.ingredienser[k].mengde;
 function visSkal(r,unntatt){
   $("#sheet").querySelectorAll("[data-skal]").forEach(f=>{if(f!==unntatt)f.value=mengdeTxt(r,skalGrunn(r,f.dataset.skal))});
-  $("#sheet").querySelectorAll("[data-serv]").forEach(b=>b.setAttribute("aria-pressed",Math.abs(Number(b.dataset.serv)-serv)<1e-9));
+  $("#sheet").querySelectorAll("[data-serv]").forEach(b=>b.setAttribute("aria-pressed",erServ(Number(b.dataset.serv))));
+  $("#sheet").querySelectorAll("[data-merke]").forEach(m=>{m.textContent="· "+scaleNote(r.ingredienser[m.dataset.merke].merke,serv/(r.porsjoner||1))});
 }
 const skalOppskrift=f=>f.matches?.("[data-skal]")&&state.recipes.find(x=>x.id===$("#sheet").dataset.id);
 $("#sheet").addEventListener("input",e=>{const r=skalOppskrift(e.target);if(!r)return;
@@ -1115,7 +1120,7 @@ function showRecipe(id){
   const rows=(r.ingredienser||[]).map((i,nr)=>{
     const has=hasIng(i);
     const tall=typeof i.mengde==="number", a=tall?mengdeTxt(r,i.mengde):(i.mengde||"");
-    return `<tr><td class="amt">${r.frukt&&tall?`${skalFelt(r,nr,i.mengde,i.navn)} <span class="enh">${esc(i.enhet||"")}</span>`:`${esc(a)} ${esc(i.enhet||"")}`}</td><td>${esc(i.navn)}${i.merke?` <span class="merke">· ${esc(scaleNote(i.merke,serv/(r.porsjoner||1)))}</span>`:""}${i.valgfri?` <span class="opt">· valgfri</span>`:""}${i.forslag?`<span class="forslag">eller ${esc(i.forslag)}</span>`:""}${(()=>{
+    return `<tr><td class="amt">${tall?skalFelt(r,nr,i.mengde,i.navn):esc(a)}${tall||i.enhet?` <span class="enh">${esc(i.enhet||"")}</span>`:""}</td><td>${esc(i.navn)}${i.merke?` <span class="merke" data-merke="${nr}">· ${esc(scaleNote(i.merke,serv/(r.porsjoner||1)))}</span>`:""}${i.valgfri?` <span class="opt">· valgfri</span>`:""}${i.forslag?`<span class="forslag">eller ${esc(i.forslag)}</span>`:""}${(()=>{
       const fl=flasksOf(key(i.navn)).concat(i.type?flasksOf(key(i.type)):[]), alt=fl.length?[]:altKeys(i).flatMap(flasksOf);
       const vare=has&&state.shop.find(x=>!x.kjopt&&(x.key===key(i.navn)||key(x.navn)===key(i.navn)));
       const t=[fl.length?"I barskapet: "+fl.map(f=>f.navn).join(", "):alt.length?"I barskapet (alternativ): "+alt.map(f=>f.navn).join(", "):"",vare?`${fl.length||alt.length?"på":"På"} ${STORES[vare.sted||"butikk"].toLowerCase()}-listen`:""].filter(Boolean).join(" · ");
@@ -1135,9 +1140,9 @@ function showRecipe(id){
       <div>
         <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:6px">
           <p class="label" style="margin:0">Ingredienser</p>
-          <div class="serv">${r.frukt?fruktValg(r).map(n=>`<button class="chip" data-serv="${n}" aria-pressed="${serv===n}">${antFrukt(n)}</button>`).join(""):`<span class="note">Antall</span>`+(r.porsjonsvalg||[...new Set([0.5,1,2,4,6,r.porsjoner||1])]).slice().sort((x,y)=>x-y).map(n=>`<button class="chip" data-serv="${n}" aria-pressed="${serv===n}">${fmt(n)}</button>`).join("")}</div>
+          <div class="serv">${r.frukt?"":`<span class="note">Antall</span>`}${servValg(r).map(n=>`<button class="chip" data-serv="${n}" aria-pressed="${erServ(n)}">${r.frukt?antFrukt(n):fmt(n)}</button>`).join("")}</div>
         </div>
-        <table class="spec">${rows}${r.gir?`<tr class="gir"><td class="amt">${r.frukt?skalFelt(r,"gir",r.gir,"Ferdig mengde"):mengdeTxt(r,r.gir)} <span class="enh">ml</span></td><td colspan="2">Ferdig, omtrent</td></tr>`:""}</table>
+        <table class="spec" style="--enh:${Math.max(r.gir?2:0,...(r.ingredienser||[]).map(i=>(i.enhet||"").length))}ch">${rows}${r.gir?`<tr class="gir"><td class="amt">${skalFelt(r,"gir",r.gir,"Ferdig mengde")} <span class="enh">ml</span></td><td colspan="2">Ferdig, omtrent</td></tr>`:""}</table>
         <p class="spec-hint"><i><span class="dot"></span>Har</i><i><span class="dot miss"></span>Mangler</i><i style="color:var(--brass)"><svg style="width:14px;height:14px" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 3h2.2l2 9.2h8.6L17 6H5.2" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><circle cx="7.6" cy="16" r="1.4" fill="currentColor"/><circle cx="13.6" cy="16" r="1.4" fill="currentColor"/></svg><span style="color:var(--muted)">Handleliste</span></i></p>
       </div>
       ${r.metode?`<div><p class="label">Slik gjør du</p>${(t=>t.length>1?`<ol class="numbered">${t.map(x=>`<li>${esc(x)}</li>`).join("")}</ol>`:`<p class="method">${esc(t[0]||r.metode)}</p>`)(stepsOf(r))}</div>`:`<p class="note" style="margin:0">Ingen fremgangsmåte notert.</p>`}
@@ -1169,7 +1174,7 @@ function showMake(id){
     const small=[i.merke&&scaleNote(i.merke,f),i.valgfri&&"valgfri"].filter(Boolean).join(" · ");
     return line("i"+n,`<span class="amt">${esc(a)} ${esc(i.enhet||"")}</span><span>${esc(i.navn)}${small?` <small>${esc(small)}</small>`:""}</span>`)}).join("");
   openSheet(`<div class="sheet-head marble counter"><button class="backbtn" data-act="unmake" data-id="${esc(id)}">‹ Oppskriften</button>
-      <h2>${esc(r.navn)}</h2><div class="meta">${esc([r.frukt?(fruktValg(r).includes(serv)?antFrukt(serv):""):`${fmt(serv)} ${serv<=1?"drink":"drinker"}`,r.gir?`Gir ca. ${mengdeTxt(r,r.gir)} ml`:"",r.glass].filter(Boolean).join(" · "))}</div>
+      <h2>${esc(r.navn)}</h2><div class="meta">${esc([r.frukt?(servValg(r).some(erServ)?antFrukt(serv):""):antDrink(serv),r.gir?`Gir ca. ${mengdeTxt(r,r.gir)} ml`:"",r.glass].filter(Boolean).join(" · "))}</div>
       <button class="x" data-act="close" aria-label="Lukk">✕</button></div>
     <div class="sheet-body make">
       <div><p class="label">Ingredienser</p><ul>${ings}</ul></div>
@@ -2146,7 +2151,7 @@ document.addEventListener("keydown",e=>{if($("#scrim").hidden||!deck||!$(".deck"
 (()=>{ /* sveip */
   const sh=$("#sheet"); let t=null;
   sh.addEventListener("touchstart",e=>{
-    if(!deck||!$(".deck")||e.touches.length!==1||e.target.closest("input,textarea,select,svg[data-btl],.gal,.vbar,.logg")) {t=null;return}
+    if(!deck||!$(".deck")||e.touches.length!==1||e.target.closest("input:not(.skal),.skal:focus,textarea,select,svg[data-btl],.gal,.vbar,.logg")) {t=null;return}
     const p=e.touches[0]; t={x:p.clientX,y:p.clientY,dx:0,lock:null,t0:Date.now()};
   },{passive:true});
   sh.addEventListener("touchmove",e=>{
