@@ -4134,5 +4134,66 @@
   "tags": [
    "appelsin"
   ]
+ },
+ "alkoholfri-margarita": {
+  "navn": "Alkoholfri Margarita",
+  "familie": "Margarita",
+  "rot": "Sidecar",
+  "teknikk": "Shaken",
+  "servering": "On the rocks",
+  "glass": "Rocks",
+  "garnityr": "Havsalt på kanten",
+  "porsjoner": 1,
+  "ingredienser": [
+   {
+    "enhet": "ml",
+    "kat": "Brennevin",
+    "mengde": 60,
+    "navn": "Almave Ámbar",
+    "valgfri": false,
+    "type": "Alkoholfri tequila"
+   },
+   {
+    "enhet": "ml",
+    "kat": "Frukt & juice",
+    "mengde": 25,
+    "navn": "Limejuice",
+    "valgfri": false
+   },
+   {
+    "enhet": "ml",
+    "kat": "Sirup",
+    "mengde": 20,
+    "navn": "Appelsinsirup",
+    "valgfri": false,
+    "merke": "1:1"
+   },
+   {
+    "enhet": "drp",
+    "kat": "Annet",
+    "mengde": 3,
+    "navn": "80/20 Saline Solution",
+    "valgfri": false
+   },
+   {
+    "enhet": "",
+    "kat": "Annet",
+    "mengde": null,
+    "navn": "Havsalt",
+    "valgfri": true,
+    "merke": "til rimming"
+   }
+  ],
+  "metode": "Rim glasset med havsalt.\nShake alt kort og hardt med is.\nSil over en stor isbit.",
+  "notater": "Appelsinsirupen ligger under Komponenter og erstatter appelsinlikøren.\nSmak først. Tilsett opptil 5 ml agavesirup hvis den er for syrlig.",
+  "kilde": "Satt sammen av Claude med utgangspunkt i Bright Margarita",
+  "tags": [
+   "alkoholfri",
+   "mocktail"
+  ],
+  "provd": false,
+  "variantgruppe": "Margarita",
+  "variant": "Alkoholfri",
+  "variantnr": 8
  }
 }

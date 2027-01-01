@@ -230,6 +230,7 @@ textarea.input{min-height:96px;resize:vertical}
 .sheet-head .star{position:absolute;top:14px;right:60px;width:38px;height:38px;border:1px solid currentColor;border-radius:50%;color:var(--marble-ink);opacity:.8}
 .sheet-head .star[aria-pressed="true"]{color:var(--brass-soft);border-color:var(--brass-soft);opacity:1}
 .sheet-head h2{margin-right:92px}
+.sheet-head:has(.star) .meta{margin-right:88px}
 .tab .badge{font-family:var(--f-mono);font-size:.68rem;background:var(--brass);color:var(--marble-ink);border-radius:999px;padding:0 6px;margin-left:6px;letter-spacing:0}
 .stores{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:14px 0 18px}
 .store{border:1px solid var(--line);background:var(--surface);border-radius:var(--r);padding:12px 14px;cursor:pointer;text-align:left;display:grid;gap:2px}
@@ -2154,7 +2155,7 @@ const harNoe=(r,re)=>(r.ingredienser||[]).some(i=>!i.valgfri&&re.test(key(i.navn
 const VELG=[
   ["Humør",[["Frisk",r=>smakOf(r)==="frisk"],["Fyldig",r=>smakOf(r)==="fyldig"],["Kraftig",r=>smakOf(r)==="kraftig"]]],
   ["Gjerne med",[["Frukt",r=>harNoe(r,/bær|mango|cassis|grapefrukt/)],["Urter",r=>harNoe(r,/basilikum|mynte|rosmarin|rosemary/)],["Skum",r=>harNoe(r,/eggehvite|foamee|fløte/)||/skum/i.test((r.tags||[]).join(" ")+" "+(r.garnityr||""))],["Chili og ingefær",r=>harNoe(r,/chili|sterk saus|habanero|ingefær/)],["Røyk",r=>harNoe(r,/mezcal|scotch/)],["Bittert",r=>harNoe(r,/campari|aperol|tonic/)]]],
-  ["Sprit",[["Gin",/^gin$/],["Tequila",/tequila/],["Mezcal",/mezcal/],["Rom",/rom$/],["Whisky",/whisk|bourbon|scotch/]].map(([n,re])=>[n,r=>re.test(key(baseOf(r)))])],
+  ["Sprit",[["Gin",/^gin$/],["Tequila",/^tequila$/],["Mezcal",/mezcal/],["Rom",/rom$/],["Whisky",/whisk|bourbon|scotch/]].map(([n,re])=>[n,r=>re.test(key(baseOf(r)))])],
   ["Servering",["Served up","On the rocks","Long"].map(x=>[x,r=>r.servering===x])]];
 let velg={valg:[null,null,null,null],hjemme:true};
 function velgTreff(valg=velg.valg){
@@ -2234,6 +2235,7 @@ function rotKart(r){
   const rader=rot.map(([k,fra,valgfri])=>{
     let t=ta(i=>ROLLE[k](i)&&(k==="bitter"||!smaa(i)||/^gin$|^tonic$|^cola$|^soda$/i.test(i.type||i.navn)||i.kat==="Mixere"));
     if(!t.length&&k==="sott") t=ta(ROLLE.likor); /* Rusty Nail: likøren er det søte */
+    if(!t.length&&k==="likor") t=ta(ROLLE.sott); /* Alkoholfri Margarita: sirupen erstatter likøren */
     return {k,fra,valgfri,til:[...new Set(t.map(rotNavn))]}}).filter(x=>x.til.length||!x.valgfri);
   const pluss=[...new Set(igjen.filter(i=>!/^absint$|habanerovodka/.test(key(i.navn))).map(rotNavn))];
   return `<div id="rotkart"><p class="label">Root 6${selv?" · "+esc(r.rot):""}</p><div class="rotkart">${selv?"":`<div class="topp"><span></span><span class="fra">${esc(r.rot)}</span><span></span><span>${delOrd(navn)}</span></div>`}
