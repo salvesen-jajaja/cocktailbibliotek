@@ -62,6 +62,9 @@ Drinker uten bilde får en illustrasjon som appen tegner fra oppskriften (`drink
 ## Kortene i oversikten (valgt av brukeren des. 2026)
 Bilde til venstre. Over navnet: spriten (eller varianten). Under: «rot · teknikk» med ikon, og én linje om drinken kan lages. Samme system øverst i oppskriften. Ingenting skal stå to ganger: sier navnet familien, står bare teknikken under (`kortNavn`, `kortLinje`). Komponenter merkes ikke som «Komponent», verken i oversikten eller inne på kortet. Ingen ingrediensliste, og ingenting under bildet. Navnet får høyst to linjer, med linjeskift på et naturlig sted (`kortTittel`). Hold kortene like høye uansett drink.
 
+## Del som bilde (ønsket av Andreas 02.01.2027)
+Deleknappen i oppskriften deler et bilde (JPEG), ikke en lenke. `lagKort` i index.html tegner kortet på et lerret, alltid i lyse farger: bildet i buerammen (`placeArch`, ellers `drinkArt`), navn, teknikk/glass/garnityr, mengdene slik de er skalert, og fremgangsmåten. Det skal være enkelt: ikke legg til pantry, notater, kilde, rotkart eller logo. Støttes ikke deling av filer, lastes bildet ned.
+
 ## Endre appen
 - Logoen (`icons/`, kilde `icons/logo.svg`) er tegningen av Gin Basil Gimlet i buerammen: kremfarget bue og messingramme på appens grønne. Små størrelser er uten skravering. Øk `?v=` på ikonlenkene i `index.html` og `manifest.webmanifest` når ikonene endres.
 - `index.html` inneholder all CSS og app-logikk. `store.js` etterligner db-APIet fra Claude-artefakten (`db.collection/doc`, `onSnapshot`, `set`, `update`, `delete`, `assets.upload`).

@@ -661,8 +661,8 @@ const $ = s => document.querySelector(s);
 const key = s => String(s||"").trim().toLowerCase();
 const esc = s => String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const fmt = n => { if(n===""||n==null||isNaN(n)) return ""; const r=Math.round(n*4)/4; return String(r).replace(".",","); };
-function toast(t,angre){const el=$("#toast");el.textContent=t;
-  if(angre){const b=document.createElement("button");b.type="button";b.textContent="Angre";b.onclick=()=>{el.hidden=true;angre()};el.append(b)}
+function toast(t,angre,knapp="Angre"){const el=$("#toast");el.textContent=t;
+  if(angre){const b=document.createElement("button");b.type="button";b.textContent=knapp;b.onclick=()=>{el.hidden=true;angre()};el.append(b)}
   el.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>el.hidden=true,angre?6000:t.length>40?4500:2200)}
 
 /* ---------- derived data ---------- */
@@ -1070,13 +1070,94 @@ $("#sheet").addEventListener("click",e=>{if(e.target.closest("[data-act=rmrow],[
 function openSheet(html){dirty=false;markSheet();wake(false);$("#sheet").dataset.make="";$("#sheet").innerHTML=html;$("#scrim").hidden=false;document.body.style.overflow="hidden";const f=$("#sheet").querySelector("[autofocus]");if(f)f.focus()}
 function closeSheet(){const apent=sheetOpen();hideSheet();wantPush=false;if(apent&&history.state?.ark&&!skipPop){skipPop=true;history.back()}}
 function hideSheet(){if($("#sheet").contains(document.activeElement))document.activeElement.blur();dirty=false;deck=null;wake(false);made={id:null,done:new Set()};$("#sheet").dataset.make="";$("#sheet").style.transform="";$("#sheet").style.opacity="";$("#scrim").hidden=true;$("#sheet").innerHTML="";$("#sheet").dataset.flask="";document.body.style.overflow=""}
-/* Lenke til én oppskrift: …/#drink=<id> */
+/* ---------- del oppskriften som bilde ----------
+   Et rolig kort, alltid i lyse farger: bildet i buerammen, navnet, mengdene slik de er valgt, og fremgangsmåten.
+   Pantry, notater, kilde og rotkart er ikke med. Fonter, mål og farger står samlet her. */
+const KORT={b:1080,kant:96,bg:"#f3eee5",flate:"#fcfaf5",ink:"#13262d",svak:"#5d625b",linje:"#d8cfc0",messing:"#9a7634",tegn:"#23443a",tegnflate:"#fbf6ea"};
+const lastBilde=src=>new Promise((ok,feil)=>{const i=new Image();i.crossOrigin="anonymous";i.onload=()=>ok(i);i.onerror=feil;i.src=src});
+async function kortMotiv(r){ /* bildet av drinken, ellers tegningen */
+  if(r.bilde){
+    const g=window.cbStore?.GH;
+    for(const src of [r.bilde,g&&/^images\//.test(r.bilde)?`https://raw.githubusercontent.com/${g.owner}/${g.repo}/${g.branch}/${r.bilde}`:""]) if(src) try{return {foto:await lastBilde(src)}}catch{}
+  }
+  let css=`svg{--ln:${KORT.tegn};--flate:${KORT.tegnflate}}`;
+  for(const ark of document.styleSheets){try{for(const q of ark.cssRules)if(q.selectorText?.startsWith(".art"))css+=q.cssText}catch{}}
+  const el=document.createElement("div"); el.innerHTML=drinkArt(r); const svg=el.querySelector("svg");
+  svg.setAttribute("width","792"); svg.setAttribute("height","1080"); svg.insertAdjacentHTML("afterbegin",`<style>${css}</style>`);
+  return {tegning:await lastBilde("data:image/svg+xml;charset=utf-8,"+encodeURIComponent(new XMLSerializer().serializeToString(svg)))};
+}
+async function lagKort(r){
+  const K=KORT, disp='"Bodoni Moda", Didot, Georgia, serif', br='Jost, Futura, system-ui, sans-serif', mono='"IBM Plex Mono", Menlo, monospace';
+  const [navn,over]=kortNavn(r), faktor=serv/(r.porsjoner||1);
+  const [motiv]=await Promise.all([kortMotiv(r),...[`italic 500 100px ${disp}`,`400 36px ${br}`,`500 28px ${br}`,`400 34px ${mono}`].map(f=>document.fonts.load(f,"Aæøåé").catch(()=>{}))]);
+  const c=document.createElement("canvas"), x=c.getContext("2d"), midt=K.b/2, bredde=K.b-2*K.kant;
+  const mal=(t,f)=>{x.font=f;return x.measureText(t).width};
+  const brekk=(t,f,w)=>{const ut=[];let l="";for(const o of String(t).split(/\s+/)){const n=l?l+" "+o:o;if(l&&mal(n,f)>w){ut.push(l);l=o}else l=n}if(l)ut.push(l);return ut};
+  const sperret=(t,f,cx,y,farge,rom)=>{x.font=f;x.fillStyle=farge;x.textAlign="left";const b=[...t].map(q=>x.measureText(q).width+rom);let px=cx===null?K.kant:cx-(b.reduce((a,q)=>a+q,0)-rom)/2;[...t].forEach((q,n)=>{x.fillText(q,px,y);px+=b[n]})};
+  const skrift=(t,px,py,tykk)=>{x.fillText(t,px,py);x.strokeStyle=x.fillStyle;x.lineWidth=tykk;x.lineJoin="round";x.strokeText(t,px,py)}; /* hårstrekene i Bodoni forsvinner ellers når bildet vises lite */
+  /* alt måles først, så høyden følger innholdet */
+  let ts=112, tl; do{ts-=4;tl=brekk(navn,`italic 500 ${ts}px ${disp}`,bredde)}while(ts>60&&(tl.length>2||tl.some(l=>mal(l,`italic 500 ${ts}px ${disp}`)>bredde)));
+  const fakta=[r.teknikk,r.glass,r.garnityr].filter(Boolean).join("  ·  "), fl=fakta?brekk(fakta,`400 34px ${br}`,bredde):[];
+  const antall=r.frukt?(servValg(r).some(erServ)?antFrukt(serv):""):Math.abs(serv-1)>1e-9?antDrink(serv):"";
+  const meta=[antall,r.gir?`Gir ca. ${mengdeTxt(r,r.gir)} ml`:""].filter(Boolean).join("  ·  ");
+  const rad=(r.ingredienser||[]).map(i=>({m:[typeof i.mengde==="number"?mengdeTxt(r,i.mengde):i.mengde||"",i.enhet||""].filter(Boolean).join(" "),n:i.navn,
+    s:[i.type&&!key(i.navn).includes(key(i.type))?i.type:"",i.merke?scaleNote(i.merke,faktor):"",i.valgfri?"valgfri":""].filter(Boolean).join(", ")}));
+  const fM=`400 34px ${mono}`, fN=`400 38px ${br}`, fS=`400 30px ${br}`, mb=Math.max(0,...rad.map(q=>mal(q.m,fM))), nx=K.kant+(mb?mb+44:0), nb=K.b-K.kant-nx;
+  rad.forEach(q=>{q.l=brekk(q.n,fN,nb);const siste=mal(q.l[q.l.length-1],fN);q.ved=q.s&&siste+18+mal(q.s,fS)<=nb?siste+18:0;q.u=q.s&&!q.ved?brekk(q.s,fS,nb):[];q.h=q.l.length*48+q.u.length*40+32});
+  const steg=stepsOf(r).map(t=>t.replace(/\s*\(bilde \d+\)/g,"")), sx=steg.length>1?58:0, sl=steg.map(t=>brekk(t,`400 34px ${br}`,bredde-sx));
+  const aw=420, ah=Math.round(aw*1.3636), ay=92;
+  const H=ay+ah+96+(over?50:0)+tl.length*ts*1.04+(fl.length?fl.length*46+14:0)+(meta?52:0)+56+rad.reduce((a,q)=>a+q.h,0)+(sl.length?64+sl.reduce((a,l)=>a+l.length*46+16,0):0)+76;
+  c.width=K.b; c.height=Math.round(H); x.textBaseline="alphabetic"; x.fillStyle=K.bg; x.fillRect(0,0,c.width,c.height);
+  /* buerammen fra oversikten */
+  const ax=midt-aw/2, bue=u=>{const R=aw/2+u,l=ax-u,t=ay-u,b=ay+ah+u,q=18+u;x.beginPath();x.moveTo(l,t+R);x.arc(midt,t+R,R,Math.PI,0);x.lineTo(l+2*R,b-q);x.arcTo(l+2*R,b,l+2*R-q,b,q);x.lineTo(l+q,b);x.arcTo(l,b,l,b-q,q);x.closePath()};
+  bue(14);x.fillStyle=K.messing;x.fill();bue(10);x.fillStyle=K.flate;x.fill();
+  x.save();bue(0);x.clip();x.fillStyle=K.tegnflate;x.fillRect(ax,ay,aw,ah);
+  if(motiv.tegning) x.drawImage(motiv.tegning,ax,ay,aw,ah);
+  else{
+    const fr=document.createElement("div"), im=motiv.foto, f=im.naturalWidth/im.naturalHeight; fr.append(im); im.dataset.box=boxAttr(r); im.dataset.arch=JSON.stringify(r.ramme||{});
+    if(placeArch(im,aw,ah,f)){
+      const p=(e,k)=>parseFloat(e.style[k])/100, w=p(im,"width")*aw, h=w/f, l=ax+p(im,"left")*aw, sp=fr.querySelector(".speil");
+      if(sp){const y=ay+p(sp,"top")*ah;x.save();x.translate(0,2*y+h);x.scale(1,-1);x.drawImage(im,l,y,w,h);x.restore()}
+      x.drawImage(im,l,ay+p(im,"top")*ah,w,h);
+    }else{const w=Math.max(aw,ah*f),h=w/f;x.drawImage(im,midt-w/2,ay+(ah-h)/2,w,h)}
+  }
+  x.restore();
+  let y=ay+ah+96;
+  if(over){sperret(over.toUpperCase(),`500 28px ${br}`,midt,y,K.messing,4.5);y+=50}
+  x.textAlign="center";x.fillStyle=K.ink;x.font=`italic 500 ${ts}px ${disp}`;y+=ts*.62;tl.forEach((l,n)=>skrift(l,midt,y+n*ts*1.04,1.4));y+=(tl.length-1)*ts*1.04+ts*.42;
+  if(fl.length){y+=14;x.font=`400 34px ${br}`;x.fillStyle=K.svak;fl.forEach(l=>{y+=46;x.fillText(l,midt,y-12)})}
+  if(meta){y+=52;x.font=`500 32px ${br}`;x.fillStyle=K.messing;x.fillText(meta,midt,y-10)}
+  y+=40;x.fillStyle=K.messing;x.fillRect(K.kant,y,bredde,2);y+=16;x.textAlign="left";
+  rad.forEach((q,n)=>{
+    if(n){x.fillStyle=K.linje;x.fillRect(K.kant,y,bredde,1.5)}
+    let b=y+52; x.font=fM;x.fillStyle=K.ink;x.textAlign="right";x.fillText(q.m,K.kant+mb,b);x.textAlign="left";
+    q.l.forEach((l,k)=>{x.font=fN;x.fillStyle=K.ink;x.fillText(l,nx,b);if(q.ved&&k===q.l.length-1){x.font=fS;x.fillStyle=K.svak;x.fillText(q.s,nx+q.ved,b)}b+=48});
+    b-=8; q.u.forEach(l=>{x.font=fS;x.fillStyle=K.svak;x.fillText(l,nx,b);b+=40});
+    y+=q.h});
+  if(sl.length){
+    x.fillStyle=K.messing;x.fillRect(K.kant,y,bredde,2);y+=64;
+    sl.forEach((l,n)=>{if(sx){x.font=`italic 500 38px ${disp}`;x.fillStyle=K.messing;skrift(String(n+1),K.kant,y+14,1)}
+      x.font=`400 34px ${br}`;x.fillStyle=K.ink;l.forEach(t=>{x.fillText(t,K.kant+sx,y+14);y+=46});y+=16});
+  }
+  const blob=await new Promise(ok=>c.toBlob(ok,"image/jpeg",.93)); if(!blob) throw new Error("bilde");
+  return new File([blob],r.navn.replace(/[\\/:*?"<>|]/g,"")+".jpg",{type:"image/jpeg"});
+}
+/* Kortet lages med en gang fingeren treffer knappen, siden iPhone bare åpner delemenyen like etter et trykk. */
+let kortKlart=null;
+function hentKort(r){const k=[r.id,serv,r.oppdatert,r.bilde].join("|");if(kortKlart?.k!==k){const p=lagKort(r);kortKlart={k,p};p.catch(()=>{if(kortKlart?.p===p)kortKlart=null})}return kortKlart.p}
+function lastNed(fil){const a=document.createElement("a"),u=URL.createObjectURL(fil);a.href=u;a.download=fil.name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),60000);toast("Bildet er lastet ned")}
+async function delFil(fil){
+  if(!navigator.canShare?.({files:[fil]})) return lastNed(fil);
+  try{await navigator.share({files:[fil]})}
+  catch(e){if(e.name==="AbortError"||e.name==="InvalidStateError")return;if(e.name==="NotAllowedError")toast("Bildet er klart",()=>delFil(fil),"Del");else lastNed(fil)}
+}
 async function shareDrink(id){
   const r=state.recipes.find(x=>x.id===id); if(!r) return;
-  const url=location.origin+location.pathname.replace(/index\.html$/,"")+"#drink="+encodeURIComponent(id);
-  if(navigator.share){try{await navigator.share({title:r.navn,text:r.navn,url});return}catch(e){if(e.name==="AbortError")return}}
-  try{await navigator.clipboard.writeText(url);toast("Lenken er kopiert")}catch{prompt("Kopier lenken",url)}
+  let fil; try{fil=await hentKort(r)}catch{toast("Kunne ikke lage bildet. Prøv igjen.");return}
+  await delFil(fil);
 }
+$("#sheet").addEventListener("pointerdown",e=>{const b=e.target.closest("[data-act=share]"),r=b&&state.recipes.find(x=>x.id===b.dataset.id);if(r)hentKort(r).catch(()=>{})});
+/* Lenker til én oppskrift (…/#drink=<id>) som er delt før, virker fortsatt. */
 let linkId=null;
 function readLink(){
   const m=location.hash.match(/^#drink=(.+)$/); if(!m) return;
@@ -1135,7 +1216,7 @@ function showRecipe(id){
       <h2>${esc(kortNavn(r)[0])}</h2><div class="linje">${kortLinje(r,true)}</div>
       <button class="star" data-fav="${esc(r.id)}" aria-pressed="${!!r.favoritt}" aria-label="${r.favoritt?"Fjern fra favoritter":"Legg til i favoritter"}">★</button>
       <button class="x" data-act="close" aria-label="Lukk">✕</button>
-      <div class="headbtns"><button class="btn makebtn" data-act="make" data-id="${esc(r.id)}">Lag drinken</button><button class="sharebtn" data-act="share" data-id="${esc(r.id)}" aria-label="Del oppskriften" title="Del oppskriften"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3.5M8 7l4-4 4 4M7 11H5.5v9.5h13V11H17"/></svg></button></div></div>
+      <div class="headbtns"><button class="btn makebtn" data-act="make" data-id="${esc(r.id)}">Lag drinken</button><button class="sharebtn" data-act="share" data-id="${esc(r.id)}" aria-label="Del oppskriften som bilde" title="Del som bilde"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3.5M8 7l4-4 4 4M7 11H5.5v9.5h13V11H17"/></svg></button></div></div>
     <div class="sheet-body">
       <div>
         <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:6px">
