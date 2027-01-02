@@ -4125,7 +4125,7 @@
     "valgfri": false
    }
   ],
-  "metode": "Ha alt i en gryte og varm på 4/10 uten å koke, mens du rører til sukkeret er løst.\nSkru ned til 2/10 og la det trekke under lokk.\nLa det kjøle seg ned på benken.\nSil til sirupen er helt flytende.",
+  "metode": "Ha alt i en gryte og varm på 4/10 uten å koke, mens du rører til sukkeret er løst.\nSkru ned til 2/10 og la det trekke i 10 min.\nLa det kjøle seg ned på benken.\nSil til sirupen er helt flytende.",
   "notater": "Ikke notert: hvor lenge den trakk på 2/10.",
   "kilde": "Lagt inn 01.01.2027",
   "provd": true,
@@ -4135,14 +4135,14 @@
   ],
   "frukt": true,
   "gir": 150,
+  "oppdatert": "2027-01-02T00:26:53.732Z",
   "bilde": "images/appelsinsirup.jpg",
   "fokus": {
    "x0": 0.34,
    "y0": 0.455,
    "x1": 0.77,
    "y1": 0.77
-  },
-  "oppdatert": "2027-01-02T00:26:33.962Z"
+  }
  },
  "e18-margarita": {
   "navn": "E18 Margarita",
