@@ -4093,42 +4093,35 @@
   "glass": "",
   "garnityr": "",
   "porsjoner": 1,
-  "bilde": "images/appelsinsirup.jpg",
-  "fokus": {
-   "x0": 0.34,
-   "y0": 0.455,
-   "x1": 0.77,
-   "y1": 0.77
-  },
   "ingredienser": [
    {
+    "navn": "Appelsin",
+    "mengde": 20,
     "enhet": "g",
     "kat": "Frukt & juice",
-    "mengde": 20,
-    "navn": "Appelsin",
     "valgfri": false,
     "merke": "skall, bare det ytterste uten det hvite"
    },
    {
+    "navn": "Appelsin",
+    "mengde": 80,
     "enhet": "g",
     "kat": "Frukt & juice",
-    "mengde": 80,
-    "navn": "Appelsin",
     "valgfri": false,
     "merke": "fruktkjøtt"
    },
    {
+    "navn": "Sukker",
+    "mengde": 100,
     "enhet": "g",
     "kat": "Annet",
-    "mengde": 100,
-    "navn": "Sukker",
     "valgfri": false
    },
    {
+    "navn": "Vann",
+    "mengde": 100,
     "enhet": "g",
     "kat": "Annet",
-    "mengde": 100,
-    "navn": "Vann",
     "valgfri": false
    }
   ],
@@ -4141,7 +4134,15 @@
    "appelsin"
   ],
   "frukt": true,
-  "gir": 150
+  "gir": 150,
+  "bilde": "images/appelsinsirup.jpg",
+  "fokus": {
+   "x0": 0.34,
+   "y0": 0.455,
+   "x1": 0.77,
+   "y1": 0.77
+  },
+  "oppdatert": "2027-01-02T00:26:33.962Z"
  },
  "e18-margarita": {
   "navn": "E18 Margarita",
